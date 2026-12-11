@@ -1,0 +1,287 @@
+/* Crumbform · local type, shared colour and lighting */
+@font-face{font-family:"Instrument Serif";src:url(../assets/fonts/InstrumentSerif-Regular.ttf);font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(../assets/fonts/InstrumentSerif-Italic.ttf);font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:100 1000;src:url(../assets/fonts/DMSans.ttf);font-display:swap}
+@font-face{font-family:"DM Mono";src:url(../assets/fonts/DMMono-Regular.ttf);font-display:swap}
+@font-face{font-family:"DM Mono";font-weight:500;src:url(../assets/fonts/DMMono-Medium.ttf);font-display:swap}
+
+:root:not([data-theme=dark]) {
+  --paper: #fff9f3;
+  --cream: #fcf3ef;
+  --ink: #491127;
+  --muted: #70545b;
+  --rose: #932040;
+  --line: #dfcac8;
+  --theme-background: var(--paper);
+  --theme-text: var(--ink);
+  --theme-surface: var(--paper);
+  --theme-border: var(--line);
+  --theme-muted: var(--muted);
+  --theme-focus: #ad1f4f;
+  --theme-accent: var(--rose);
+  --theme-footer-background: #421026;
+  --theme-footer-muted: #edc2c7;
+  --theme-selection-background: #f3bbc7;
+  --theme-action-background: var(--ink);
+}
+
+.header .wordmark {
+  display: inline-flex;
+  gap: .25em;
+  align-items: center;
+  font: 400 2.3rem/1 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.045em;
+}
+.header .wordmark img { width: 1em; height: 1em; }
+.desktop-nav a, .header-cta, .footer-links, .pill {font-size: .93rem; font-weight: 500}
+.header .header-cta {padding: 12px 23px; border-color: currentColor}
+.header .header-cta:hover {background: var(--rose); color: var(--paper)}
+.desktop-nav a[aria-current="page"] {color: var(--rose)}
+.footer {background: var(--theme-footer-background)}
+.footer-tag, .footer-bottom, .eyebrow, .cake-meta small, .atelier-chapter-num,
+.atelier-image-footer, .studio-topline {font-size: .75rem; letter-spacing:.095em}
+.footer-links {line-height:1.7}
+.section-header>p, .menu-intro p, .atelier-heading>p,
+.studio-intro > p:not(.studio-disclaimer), .studio-step > p, .dialog-details>p,
+.cake-customizer .intro p {font-size:1rem; line-height:1.62; color:var(--muted)}
+.link-line {display:inline-flex; align-items:center; font-weight:500; text-decoration:underline; text-underline-offset:6px; min-height:44px}
+.link-line:hover {color:var(--rose)}
+/* The cake and its pool of light share a continuous sweep of colour. */
+.hero {
+  --wash: #f8d6db;
+  --lit: #ffefe6;
+  --floor: #eeb2be;
+  --feature: #8d1639;
+  position:relative;
+  isolation:isolate;
+  grid-template-columns: 45% 55%;
+  align-items:center;
+  min-height: min(860px, calc(100svh - 76px));
+  padding-inline:max(6vw, calc((100vw - 1520px)/2));
+  color:var(--ink);
+  background-color:var(--wash);
+  transition:background-color .55s;
+}
+.hero[data-feature=fig-leaf] {--wash:#e1e5cb; --floor:#c0caa0; --feature:#425924}
+.hero[data-feature=violet-milk] {--wash:#e7ddf2; --floor:#cab5e2; --feature:#6c428d}
+.hero:before, .hero:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+.hero:before {
+  background:radial-gradient(ellipse at 76% 45%,rgba(255,252,243,.76),transparent 47%),
+             linear-gradient(119deg,rgba(255,253,241,.54),transparent 69%);
+}
+.hero:after {
+  inset:74% -13% -48% 7%;
+  border-radius:55% 49% 0 0;
+  transform:rotate(-7deg);
+  background:linear-gradient(168deg, rgba(255,255,255,.2),transparent 55%),var(--floor);
+  opacity:.52;
+  transition:background-color .6s;
+  mask-image:linear-gradient(90deg,transparent,black 55%);
+}
+.hero .hero-copy {position:relative; z-index:1; padding:64px 0 86px; margin-left:min(2vw,28px)}
+.hero .hero-kicker {
+  color:var(--feature); font:500 .8rem/1.45 "DM Mono",monospace; text-transform:uppercase;
+  letter-spacing:.13em; display:flex; align-items:center; gap:14px;
+}
+.hero-kicker:before {content:""; height:1px; width:38px; background:currentColor}
+.hero .hero-copy h1 {
+  font:400 clamp(5.6rem,10.5vw,10.4rem)/.87 "Instrument Serif",Georgia,serif;
+  margin: .22em 0 .24em -.025em;
+  letter-spacing:-.05em;
+}
+.hero .hero-copy h1 em {color:var(--feature); transition:color .5s; letter-spacing:-.045em}
+.hero .hero-copy>p {font-size:clamp(1rem,1.23vw,1.19rem); line-height:1.62; max-width:24em; color:#5d3843; margin:0 0 2rem}
+.hero-actions {display:flex; align-items:center; gap:clamp(18px,2.5vw,45px); flex-wrap:wrap}
+.hero .pill-dark {background:var(--feature); color:#fff9f3; padding:1.1em 2em; font-size:1rem; font-weight:600}
+.hero .pill-dark:hover {background:var(--ink)}
+.hero .hero-visual {
+  width:100%; min-height:0; height:min(800px,calc(100svh - 88px),59vw);
+  min-height:520px;
+  background:transparent; overflow:visible;
+  display:grid; place-items:center; position:relative;
+}
+.hero .hero-visual::after {display:none}
+.hero .hero-visual img, .hero .hero-parallax-layer > img {
+  object-fit:contain; object-position:center; filter:drop-shadow(7px 21px 14px rgba(83,31,39,.095));
+  height:100%; width:100%; max-height:100%; transform:none;
+}
+.hero .hero-visual > img, .hero .hero-parallax-layer {
+  position:absolute; inset:0 0 54px; width:100%; height:calc(100% - 54px);
+}
+.hero .hero-visual::before {
+  content:""; position:absolute; bottom:calc(54px + 10%); width:44%; height:6%;
+  background:#73302d47; border-radius:50%; filter:blur(16px); transform:rotate(-4deg);
+}
+.hero .hero-visual-caption {
+  position:absolute; bottom:2%; left:0; right:0; display:flex; justify-content:center;
+  align-items:center; gap:20px; color:var(--ink);
+  font:italic 400 1.7rem/1.1 "Instrument Serif",Georgia,serif; letter-spacing:-.02em;
+}
+.showcase-picker {display:flex; align-items:center}
+.showcase-picker button {background:none; border:none; padding:0; width:44px; display:grid; place-items:center}
+.showcase-picker button:before {
+  content:""; width:26px; height:26px; border-radius:50%;
+  background:var(--sample); box-shadow:inset 0 0 0 1px #43153642; transition:scale .2s;
+}
+.showcase-picker button:hover:before {scale:1.1}
+.showcase-picker [aria-pressed=true]:before {outline:1.5px solid var(--ink); outline-offset:4px}
+.showcase-picker [data-feature=ribbon-club] {--sample:#ee8da8}
+.showcase-picker [data-feature=fig-leaf] {--sample:#a1b67b}
+.showcase-picker [data-feature=violet-milk] {--sample:#b89add}
+.statement .eyebrow {font-size:.8rem}
+.statement p {margin: .4em auto .35em}
+.statement em,.atelier-heading h2 em,.studio-intro h1 em {color:var(--rose)}
+.atelier {background:#f1dfd9}
+.atelier-frame {background:#48192a}
+.atelier-frame .atelier-photo {object-fit:contain; padding:6%}
+.atelier-chapter-num {color:#84223e}
+.atelier-chapter:not(.is-current) {opacity:.62}
+.atelier-chapter p {color:#5d4246}
+.section-pad {padding-block:clamp(60px,6vw,98px)}
+/* Each collection card and its detail view share the same tinted set. */
+.cake-image, .cake-dialog .dialog-img, #inspiration-gallery .inspiration-slide,
+.enquiry-cake-preview img, .enquiry-favourite img {
+  background:radial-gradient(ellipse at 50% 40%,#fffaf2cc,transparent 75%),
+   color-mix(in srgb, var(--tone,#e7b8b6) 47%, #faeae2);
+}
+#gallery.collection-sequence__gallery .cake-image img,
+.cake-image img, .cake-dialog .dialog-img img,
+#inspiration-gallery .inspiration-slide img {
+  object-fit:contain; background:none; padding:3%; filter:drop-shadow(0 9px 10px rgba(83,31,39,.1));
+}
+#inspiration-gallery .inspiration-slide img {padding:10% 4% 13%}
+.cake-dialog .dialog-details {gap:.65rem}
+.cake-dialog .dialog-details h2 {font-size:clamp(2.65rem,4.7vw,4.75rem); margin:.2em 0}
+.cake-dialog .dialog-note {font-size:.85rem!important}
+.dialog-close {display:grid; place-items:center; width:44px; padding:0}
+.cake-dialog .remix {margin-top:.25rem}
+.filters button,.collection-tools button,.menu .menu-switch button,.studio-chip span,
+.studio-field,.studio-next,.studio-back,.studio-field :is(input,select,textarea) {font-size:.94rem}
+.menu,.studio#cake-studio {
+  background:#f6e7e3;
+  --flavour-ink:var(--ink); --flavour-rose:var(--rose);
+  --flavour-paper:var(--paper); --flavour-line:var(--line);
+}
+.menu .menu-aside,.menu .menu-footnote,.studio-footnote,.studio-disclaimer {font-size:.875rem; color:#71545a}
+.menu #menu-list .menu-count {font-size:0; width:18px; height:18px; border-radius:50%; background:var(--sample)}
+.menu #menu-list .menu-price {font-size:.95rem}
+.menu #menu-list .flavour-choice {min-height:68px; padding-block:14px}
+.menu .menu-intro {align-self:start}
+.studio-panel {background:var(--paper); min-width:0}
+#brief-title {font:400 clamp(3rem,5vw,5rem)/1 "Instrument Serif",serif; margin:0 0 .5em}
+#brief-text {font:400 1rem/1.85 "DM Sans",sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; border-block:1px solid var(--line); padding:1.1em 0}
+.brief-actions {display:flex; flex-wrap:wrap; gap:.75em; margin-top:1.5em}
+.studio-next,.studio-chip input:checked+span {background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.studio-field select,#enquiry-cake-picker select {
+  appearance:none; padding-right:38px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 20px) center,calc(100% - 14px) center;
+  background-size:6px 6px; background-repeat:no-repeat;
+}
+.studio-field small {color:var(--muted)}
+.cake-customizer {
+  --studio-bg:#fbf4ef; --studio-paper:var(--paper); --studio-ink:var(--ink);
+  --studio-muted:var(--muted); --studio-rose:var(--rose); --studio-line:var(--line);
+}
+.cake-customizer .art {background:radial-gradient(ellipse,#fffcf4,#f4dedc); height:clamp(330px,49svh,620px)}
+.cake-customizer .cake-price,.cake-customizer .flavour-edit {background:var(--paper)}
+.cake-customizer .studio-tools button,.cake-customizer .choices button,
+.cake-customizer .input-note,.cake-customizer .cake-price__lines>div,
+.cake-customizer .studio-hint,.cake-customizer .note,.cake-customizer .text-button,
+.cake-customizer .flavour-edit__price,.cake-customizer .colour-editor summary {font-size:.875rem}
+.cake-customizer .studio-tools button[aria-pressed=true], .cake-customizer .studio-tools .studio-finish,
+.cake-customizer .cta,.cake-customizer .choices:not(.swatches) button[aria-pressed=true] {background:var(--ink); color:var(--paper)}
+.cake-customizer h1 em {color:var(--rose)}
+.cake-customizer legend,.cake-customizer .writing label {font-size:1rem}
+.cake-customizer .art svg {height:100%; margin:auto}
+.cake-customizer .preview {min-width:0}
+@media(min-width: 851px){
+  .cake-customizer .preview {padding-right:22px;top:84px}
+  .menu .menu-intro {position:sticky;top:115px}
+}
+@media(max-width: 920px){
+  .hero .hero-copy h1 {font-size:10.5vw}
+  .hero .hero-copy>p {max-width:19em}
+  .hero .hero-copy {margin:0}
+}
+@media(max-width:760px){
+  .hero {display:flex;flex-direction:column;min-height:auto;padding:0 5vw 1.25rem}
+  .hero .hero-copy {align-items:center; text-align:center; padding:2.6rem 0 .75rem}
+  .hero .hero-copy h1 {font-size:clamp(4rem,12vw,5.9rem);line-height:1;margin:.22em 0 .27em}
+  .hero .hero-copy h1 br {display:none}
+  .hero .hero-copy h1 em:before {content:" "}
+  .hero .hero-copy>p {max-width:26em; font-size:1rem; margin-bottom:1.3rem}
+  .hero-actions {justify-content:center}
+  .hero .hero-visual {height:min(95vw,540px);min-height:0}
+  .hero .hero-visual-caption {gap:12px;bottom:0}
+  .hero .pill-dark {padding:1em 1.45em; font-size:.93rem}
+  .header .wordmark {font-size:2rem}
+  .hero .hero-kicker {font-size:.75rem}
+  .hero .hero-kicker:before {display:none}
+  .studio-fields-two {grid-template-columns:1fr}
+  .menu .menu-switch button {padding:11px 14px}
+  .menu #menu-list .flavour-choice {grid-template-columns:16px minmax(0,1fr) auto 26px;gap:9px;padding-inline:0}
+  .menu #menu-list .menu-count {width:14px;height:14px}
+  .menu #menu-list .menu-name {font-size:1.45rem}
+  .footer-logo {font-size:4rem}
+  .footer-links {font-size:.91rem}
+}
+@media(max-width:385px){
+  .hero .hero-copy h1 {font-size:16vw}
+  .hero-actions {font-size:.88rem}
+  .hero .pill-dark {padding-inline:1.15em}
+  .hero .hero-visual-caption {font-size:1.5rem}
+  .menu .menu-switch button {font-size:.83rem}
+}
+.cake-customizer .cake-price {margin:24px 0}
+.cake-customizer .art[data-mode=side] canvas {cursor:crosshair}
+
+.cake-customizer .index,.cake-customizer .kicker,.cake-customizer .appearance-eyebrow,
+.cake-customizer .caption, .cake-customizer .appearance-note,.cake-customizer .flavour-palette small {font-size:.78rem}
+.cake-customizer .preview-foot {padding-block:12px}
+.cake-customizer .studio-tools {padding-top:12px}
+#brief-output button {margin-left:0}
+#brief-output .brief-actions {gap:1rem}
+.hero .hero-visual:before {bottom:calc(54px + 12%);filter:blur(14px)}
+@media(max-width:760px){
+  .hero .hero-visual:before {bottom:calc(54px + 8%)}
+  .cake-customizer .studio-tools {grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}
+  .cake-customizer .studio-tools button {padding-inline:4px}
+  .cake-customizer .art {height:clamp(255px,85vw,420px)}
+  .cake-customizer .preview-head {padding-block:8px}
+  .cake-customizer .preview-head .index {letter-spacing:.04em}
+}
+
+#preview-cost {
+  color:var(--rose); font-size:.9rem; font-weight:600; font-variant-numeric:tabular-nums;
+  text-underline-offset:4px; min-height:44px; display:flex; align-items:center;
+}
+#preview-cost:hover {text-decoration:underline}
+.cake-customizer .preview-head {padding-right:0; flex-wrap:wrap; row-gap:0}
+@media(max-width:500px){
+  .cake-customizer .preview-head {column-gap:6px}
+  .cake-customizer .preview-head .index {font-size:.66rem}
+  #preview-cost, .cake-customizer #surprise {font-size:.8rem}
+}
+
+.menu #menu-list .flavour-selection {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:16px 20px; margin:0; padding:20px 14px;
+  border:0; border-bottom:1px solid var(--line); background:var(--paper);
+  animation:open-palette .35s ease-out;
+}
+.menu #menu-list .flavour-selection:before {display:none}
+.menu #menu-list .flavour-selection__label {font-size:.65rem; margin:0 0 4px}
+.menu #menu-list .flavour-selection__name {font-size:1.85rem; font-style:italic}
+.menu #menu-list .flavour-selection__link {
+  margin:0; flex:1 1 100%; min-height:44px; padding:10px 16px; border-radius:40px; font-size:.95rem
+}
+.flavour-samples {display:flex; gap:10px; text-align:center; font-size:.75rem}
+.flavour-samples span:before {content:""; display:block; width:32px; height:32px; border-radius:50%; margin:0 auto 5px; background:var(--sample); box-shadow:inset 0 0 0 1px #45192624}
+@keyframes open-palette {from {opacity:0; transform:translateY(-5px)} to {opacity:1; transform:none}}

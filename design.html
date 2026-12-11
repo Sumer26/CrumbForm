@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f3">
+  <script src="js/features.js"></script>
+  <script>
+  (() => {
+  if (window.CRUMBFORM_FEATURES?.afterHours !== true) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.style.colorScheme = 'light';
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', '#f6f1e9');
+    return;
+  }
+
+  let preference = null;
+
+    try {
+      const saved = localStorage.getItem('crumbform.theme.v1');
+
+      if (saved === 'light' || saved === 'dark') {
+        preference = saved;
+      }
+    } catch {
+      // Use the system preference if storage is unavailable.
+    }
+
+    const theme = preference ||
+      (matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light');
+
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute(
+        'content',
+        theme === 'dark' ? '#17120f' : '#f6f1e9'
+      );
+  })();
+</script>
+
+  <title>Design your cake | Crumbform</title>
+  <meta name="description" content="Create a cake idea with our live cake customizer.">
+
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/customizer.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/cake-3d.css">
+  <link rel="stylesheet" href="css/flavour-section.css">
+  <link rel="stylesheet" href="css/theme.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three.module.js",
+        "three/addons/": "./js/vendor/"
+      }
+    }
+</script>
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/customizer.js"></script>
+  <link rel="stylesheet" href="css/crumbform.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+<header class="header" id="top">
+  <div class="header-inner wrap">
+    <a
+      href="index.html"
+      class="wordmark"
+      aria-label="Crumbform, home"
+    >
+      <img width="42" height="42" src="assets/mark.svg" alt="">Crumbform
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="cakes.html">The collection</a><a href="flavours.html">Flavours</a><a href="brief.html">Design brief</a>
+    </nav>
+
+    <a class="header-cta" aria-current="page" href="design.html">
+      Open studio
+    </a>
+      <button
+  class="theme-toggle"
+  type="button"
+  aria-label="Switch to dark mode"
+  data-theme-toggle
+  hidden
+>
+  <svg
+    class="theme-toggle__icon"
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="theme-toggle__sun">
+      <circle cx="12" cy="12" r="3.6"></circle>
+      <path d="
+        M12 2v2
+        M12 20v2
+        M2 12h2
+        M20 12h2
+        M4.93 4.93l1.42 1.42
+        M17.65 17.65l1.42 1.42
+        M4.93 19.07l1.42-1.42
+        M17.65 6.35l1.42-1.42
+      "></path>
+    </g>
+
+    <g class="theme-toggle__moon">
+      <path d="
+        M19.6 14.2
+        A7.8 7.8 0 0 1 9.8 4.4
+        A8 8 0 1 0 19.6 14.2Z
+      "></path>
+      <path d="M18 3.2v3.6M16.2 5h3.6"></path>
+    </g>
+  </svg>
+
+  <span class="theme-toggle__tooltip" aria-hidden="true">
+    After-hours at Crumbform.
+  </span>
+  </button>
+
+    <button
+      class="mobile-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <nav
+    class="mobile-nav"
+    id="mobile-nav"
+    aria-label="Mobile navigation"
+    hidden
+  >
+    <a href="index.html">Home</a><a href="cakes.html">The collection</a><a href="flavours.html">Flavours</a><a href="design.html" aria-current="page">Cake studio</a><a href="brief.html">Design brief</a>
+  </nav>
+</header>
+
+
+  <main id="main">
+    <section
+  class="cake-customizer"
+  id="cake-customizer"
+  aria-labelledby="customizer-title"
+>
+  <div class="studio">
+    <header class="intro">
+      <div>
+        <span class="kicker">
+          Cake studio
+        </span>
+        <h1 id="customizer-title">
+          Make it <em>yours.</em>
+        </h1>
+      </div>
+
+      <p>
+        Choose a silhouette. Play with the finishing touches.
+        Watch your idea take shape.
+      </p>
+    </header>
+
+    <div class="layout">
+      <div class="preview" id="preview">
+        <div class="preview-head">
+          <span class="index">Live preview</span>
+          <a href="#estimate" id="preview-cost" title="View itemised demo estimate"></a>
+          <button
+            type="button"
+            class="text-button"
+            id="surprise"
+          >Surprise me</button>
+        </div>
+
+        <div class="art" role="group" aria-label="Interactive cake preview"></div>
+
+        <div class="preview-foot">
+          <p id="design-name"></p>
+          <span class="caption">Crumbform studio</span>
+        </div>
+
+        <div class="utilities">
+          <button
+            type="button"
+            class="text-button"
+            id="reset"
+          >Reset design</button>
+
+          <button
+            type="button"
+            class="text-button"
+            id="share-design"
+          >Copy design link</button>
+        </div>
+
+        <input
+          id="share-url"
+          type="url"
+          aria-label="Shareable design link, including your cake message"
+          readonly
+          hidden
+        >
+      </div>
+
+      <div class="controls">
+        <fieldset><legend><span>01</span>The silhouette</legend><div class="choices"><button type="button" data-key="shape" data-value="Round" aria-pressed="false">Round</button><button type="button" data-key="shape" data-value="Heart" aria-pressed="false">Heart</button><button type="button" data-key="shape" data-value="Square" aria-pressed="false">Square</button></div></fieldset>
+<fieldset><legend><span>02</span>A little more cake</legend><div class="choices"><button type="button" data-key="tiers" data-value="One" aria-pressed="false">One</button><button type="button" data-key="tiers" data-value="Two" aria-pressed="false">Two</button></div></fieldset>
+<fieldset><legend><span>03</span>Your icing palette</legend><div class="choices swatches"><button type="button" data-key="colour" data-value="Ivory" aria-pressed="false"><i style="--swatch:#f1e2c8" aria-hidden="true"></i>Ivory</button><button type="button" data-key="colour" data-value="Rose" aria-pressed="false"><i style="--swatch:#e4a8b1" aria-hidden="true"></i>Rose</button><button type="button" data-key="colour" data-value="Pistachio" aria-pressed="false"><i style="--swatch:#b8c59e" aria-hidden="true"></i>Pistachio</button><button type="button" data-key="colour" data-value="Lavender" aria-pressed="false"><i style="--swatch:#c1b3d6" aria-hidden="true"></i>Lavender</button><button type="button" data-key="colour" data-value="Cocoa" aria-pressed="false"><i style="--swatch:#895946" aria-hidden="true"></i>Cocoa</button></div></fieldset>
+<fieldset><legend><span>04</span>The finishing touch</legend><div class="choices"><button type="button" data-key="finish" data-value="Smooth" aria-pressed="false">Smooth</button><button type="button" data-key="finish" data-value="Piping" aria-pressed="false">Piping</button><button type="button" data-key="finish" data-value="Chocolate drip" aria-pressed="false">Chocolate drip</button></div></fieldset>
+<fieldset><legend><span>05</span>The decorations</legend><div class="choices"><button type="button" data-key="topping" data-value="None" aria-pressed="false">None</button><button type="button" data-key="topping" data-value="Cherries" aria-pressed="false">Cherries</button><button type="button" data-key="topping" data-value="Candles" aria-pressed="false">Candles</button><button type="button" data-key="topping" data-value="Sprinkles" aria-pressed="false">Sprinkles</button></div></fieldset>
+
+
+        <div class="writing">
+          <label for="cake-message">
+            06 / Say it with cake
+          </label>
+
+          <input
+            id="cake-message"
+            maxlength="28"
+            autocomplete="off"
+            aria-describedby="message-help"
+            placeholder="Your little message…"
+          >
+
+          <div class="input-note">
+            <span id="message-help">
+              A short message looks best.
+            </span>
+            <span id="count"></span>
+          </div>
+        </div>
+
+        <a
+          class="cta"
+          id="enquire"
+
+
+        >
+          Build my brief
+          <span aria-hidden="true"></span>
+        </a>
+
+        <p class="note">
+          Add an occasion and guest count to your design. You can copy or save the finished brief.
+        </p>
+
+        <p class="save-status" id="save-status"></p>
+
+        <p
+          class="save-status"
+          id="announcement"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+  <div class="wrap footer-top">
+    <div>
+      <a href="index.html" class="footer-logo">
+        Crumbform
+      </a>
+
+      <div class="footer-tag">
+        AN INTERACTIVE CAKE STUDIO
+      </div>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a><a href="cakes.html">The collection</a><a href="flavours.html">Flavours</a><a href="design.html" aria-current="page">Cake studio</a><a href="brief.html">Design brief</a>
+    </nav>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>
+      © <span id="year">2026</span>
+      CRUMBFORM STUDIO
+    </span>
+    <span>PORTFOLIO DEMO · NO LIVE ORDERS</span>
+    <a href="#top">BACK TO TOP</a>
+  </div>
+</footer>
+
+
+  <noscript><p class="wrap">Enable JavaScript to explore the collection and design a cake.</p></noscript>
+</body>
+</html>

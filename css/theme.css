@@ -1,0 +1,1275 @@
+/* After-hours at Crumbform — toggle and transition */
+
+/* Higher specificity protects this button from general button styles. */
+.header .theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+
+  appearance: none;
+  border: 1px solid var(--theme-control-border);
+  border-radius: 50%;
+
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  background: var(--theme-raised);
+}
+
+.theme-toggle__icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.theme-toggle__sun,
+.theme-toggle__moon {
+  transform-origin: 12px 12px;
+}
+
+.theme-toggle__sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(-35deg) scale(0.65);
+}
+
+:root[data-theme="dark"] .theme-toggle__sun {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.65);
+}
+
+:root[data-theme="dark"] .theme-toggle__moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Enable motion only after initial theme setup. */
+:root.theme-ready .theme-toggle {
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+:root.theme-ready .theme-toggle__sun,
+:root.theme-ready .theme-toggle__moon {
+  transition:
+    opacity 260ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .header .theme-toggle:hover {
+    transform: translateY(-2px);
+    border-color: var(--theme-accent);
+    background: var(--theme-raised);
+  }
+}
+
+.header .theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.header .theme-toggle:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 4px;
+}
+
+.theme-toggle__tooltip {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 5;
+
+  width: max-content;
+  max-width: min(240px, calc(100vw - 32px));
+  padding: 10px 13px;
+
+  border: 1px solid var(--theme-control-border);
+  border-radius: 5px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  box-shadow: var(--theme-header-shadow);
+
+  font: 400 12px/1.5 'DM Sans', sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 160ms ease;
+}
+
+.theme-toggle:focus-visible .theme-toggle__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .theme-toggle:hover .theme-toggle__tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.theme-toggle[aria-disabled="true"] .theme-toggle__tooltip {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The destination snapshot sits above the previous page.
+   JavaScript animates its circular clipping boundary. */
+html.crumbform-theme-reveal::view-transition-old(root),
+html.crumbform-theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.crumbform-theme-reveal::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.crumbform-theme-reveal::view-transition-new(root) {
+  z-index: 2;
+}
+
+html.crumbform-theme-reveal::view-transition-group(root) {
+  animation: none;
+}
+
+html.crumbform-theme-reveal::view-transition {
+  pointer-events: none;
+}
+
+/* Capture final theme colours instead of intermediate hover fades.
+   Existing scroll transforms and animations are not reset. */
+html.crumbform-theme-reveal,
+html.crumbform-theme-reveal *,
+html.crumbform-theme-reveal *::before,
+html.crumbform-theme-reveal *::after {
+  transition: none !important;
+}
+
+/* Small fallback for browsers without the circular reveal. */
+html.crumbform-theme-fade body,
+html.crumbform-theme-fade .header,
+html.crumbform-theme-fade .mobile-nav,
+html.crumbform-theme-fade .footer {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .theme-toggle,
+  .theme-toggle__sun,
+  .theme-toggle__moon,
+  .theme-toggle__tooltip {
+    transition: none !important;
+  }
+
+  .header .theme-toggle:hover,
+  .header .theme-toggle:active {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   AFTER-HOURS — CAKE DESIGN STUDIO
+   ========================================================= */
+
+html[data-theme="dark"] .cake-customizer {
+  --studio-bg: #17120f;
+  --studio-panel: #241c17;
+  --studio-raised: #30251e;
+  --studio-text: #f5ebdd;
+  --studio-muted: #c9b9a7;
+  --studio-line: #4b392e;
+  --studio-control-line: #947b66;
+  --studio-accent: #e8c49b;
+
+  background: var(--studio-bg);
+  color: var(--studio-text);
+}
+
+/* Headline and supporting copy */
+
+html[data-theme="dark"] .cake-customizer h1 {
+  color: var(--studio-text);
+}
+
+html[data-theme="dark"] .cake-customizer h1 em {
+  color: #d8a397;
+}
+
+html[data-theme="dark"] .cake-customizer :is(
+  .kicker,
+  .index,
+  legend span,
+  .appearance-eyebrow
+) {
+  color: #d5aa78;
+}
+
+html[data-theme="dark"] .cake-customizer :is(
+  .intro p,
+  .caption,
+  .input-note,
+  .note,
+  .save-status,
+  .studio-hint
+) {
+  color: var(--studio-muted);
+}
+
+/* Fine structural dividers */
+
+html[data-theme="dark"] .cake-customizer :is(
+  .layout,
+  .controls,
+  fieldset,
+  .preview-foot,
+  .studio-tools
+) {
+  border-color: var(--studio-line);
+}
+
+html[data-theme="dark"] .cake-customizer :is(
+  legend,
+  .writing label,
+  .preview-foot p
+) {
+  color: var(--studio-text);
+}
+
+/* A warm, dark studio behind the cake.
+   The canvas and cake materials retain their original colours. */
+
+html[data-theme="dark"] .cake-customizer .preview {
+  background: var(--studio-bg);
+}
+
+html[data-theme="dark"] .cake-customizer .art {
+  background:
+    radial-gradient(
+      ellipse at 50% 58%,
+      rgba(143, 101, 65, 0.2) 0%,
+      rgba(83, 57, 38, 0.1) 42%,
+      transparent 72%
+    ),
+    #17120f;
+}
+
+html[data-theme="dark"] .cake-customizer .text-button {
+  color: var(--studio-muted);
+}
+
+html[data-theme="dark"] .cake-customizer .text-button:hover {
+  color: var(--studio-accent);
+}
+
+/* Shape, tiers, finishes and topping choices */
+
+html[data-theme="dark"] .cake-customizer .choices button {
+  background: var(--studio-panel);
+  color: var(--studio-text);
+  border-color: var(--studio-control-line);
+}
+
+html[data-theme="dark"] .cake-customizer
+.choices button[aria-pressed="true"] {
+  background: var(--studio-accent);
+  color: #241916;
+  border-color: var(--studio-accent);
+}
+
+/* Preserve the true icing swatch colours.
+   These override the older swatch rules using !important. */
+
+html[data-theme="dark"] .cake-customizer .swatches button {
+  background: transparent !important;
+  color: var(--studio-muted) !important;
+}
+
+html[data-theme="dark"] .cake-customizer
+.swatches button[aria-pressed="true"] {
+  background: var(--studio-raised) !important;
+  color: var(--studio-text) !important;
+}
+
+html[data-theme="dark"] .cake-customizer .swatches i {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme="dark"] .cake-customizer
+.swatches button[aria-pressed="true"] i {
+  outline-color: var(--studio-accent);
+}
+
+/* Preview toolbar */
+
+html[data-theme="dark"] .cake-customizer .studio-tools button {
+  background: var(--studio-panel);
+  color: var(--studio-text);
+  border-color: var(--studio-control-line);
+}
+
+html[data-theme="dark"] .cake-customizer
+.studio-tools button[aria-pressed="true"],
+html[data-theme="dark"] .cake-customizer
+.studio-tools .studio-finish {
+  background: var(--studio-accent);
+  color: #241916;
+  border-color: var(--studio-accent);
+}
+
+html[data-theme="dark"] .cake-customizer
+.studio-tools button:disabled {
+  background: var(--studio-panel);
+  color: var(--studio-muted);
+  border-color: var(--studio-line);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Flavour and colour editor panels */
+
+html[data-theme="dark"] .cake-customizer .appearance-studio {
+  color: var(--studio-text);
+}
+
+html[data-theme="dark"] .cake-customizer .flavour-edit {
+  background: var(--studio-panel);
+  color: var(--studio-text);
+  border-color: var(--studio-line);
+  border-top-color: var(--flavour-accent, #d5aa78);
+}
+
+html[data-theme="dark"] .cake-customizer .colour-editor {
+  background: var(--studio-panel);
+  color: var(--studio-text);
+  border-color: var(--studio-line);
+}
+
+/* Cover descriptive copy without changing palette chips. */
+
+html[data-theme="dark"] .cake-customizer
+.appearance-studio :is(p, small, label, figcaption) {
+  color: var(--studio-muted);
+}
+
+html[data-theme="dark"] .cake-customizer
+.appearance-studio :is(h2, h3, summary) {
+  color: var(--studio-text);
+}
+
+html[data-theme="dark"] .cake-customizer
+.appearance-studio .appearance-eyebrow {
+  color: #d5aa78;
+}
+
+html[data-theme="dark"] .cake-customizer
+.appearance-studio :is(details, summary) {
+  border-color: var(--studio-line);
+}
+
+html[data-theme="dark"] .cake-customizer
+.appearance-studio summary:hover {
+  color: var(--studio-accent);
+}
+
+/* Flavour cards, category filters and palette actions */
+
+html[data-theme="dark"] .cake-customizer
+.appearance-studio button {
+  background: var(--studio-raised);
+  color: var(--studio-text);
+  border-color: var(--studio-control-line);
+}
+
+html[data-theme="dark"] .cake-customizer
+.appearance-studio button[aria-pressed="true"] {
+  background: #443225;
+  color: var(--studio-text);
+  border-color: var(--studio-accent);
+}
+
+html[data-theme="dark"] .cake-customizer
+.appearance-studio button[aria-pressed="true"] :is(small, span) {
+  color: inherit;
+}
+
+html[data-theme="dark"] .cake-customizer
+.appearance-studio button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Native dropdowns, search, writing and share-link fields */
+
+html[data-theme="dark"] .cake-customizer :is(
+  select,
+  textarea,
+  input:not([type="color"]):not([type="checkbox"]):not([type="radio"])
+) {
+  background: var(--studio-panel);
+  color: var(--studio-text);
+  border-color: var(--studio-control-line);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .cake-customizer :is(
+  input,
+  textarea
+)::placeholder {
+  color: #b7a593;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .cake-customizer select option {
+  background: var(--studio-panel);
+  color: var(--studio-text);
+}
+
+html[data-theme="dark"] .cake-customizer input[type="color"] {
+  background: var(--studio-raised);
+  border-color: var(--studio-control-line);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .cake-customizer #cake-message {
+  background: transparent;
+  color: var(--studio-text);
+  border-bottom-color: var(--studio-control-line);
+}
+
+/* Itemised estimate */
+
+html[data-theme="dark"] .cake-customizer .cake-price {
+  background: var(--studio-panel);
+  color: var(--studio-text);
+  border-color: var(--studio-line);
+}
+
+html[data-theme="dark"] .cake-customizer :is(
+  .cake-price__heading,
+  .cake-price__total
+) {
+  border-color: var(--studio-line);
+}
+
+html[data-theme="dark"] .cake-customizer
+.cake-price__heading > :last-child {
+  color: #d5aa78;
+}
+
+html[data-theme="dark"] .cake-customizer .cake-price__lines dt {
+  color: var(--studio-muted);
+}
+
+html[data-theme="dark"] .cake-customizer :is(
+  .cake-price__lines dd,
+  .cake-price__total strong
+) {
+  color: var(--studio-text);
+}
+
+html[data-theme="dark"] .cake-customizer .cake-price > p {
+  color: var(--studio-muted);
+}
+
+/* Main enquiry action */
+
+html[data-theme="dark"] .cake-customizer .cta {
+  background: var(--studio-accent);
+  color: #241916;
+}
+
+html[data-theme="dark"] .cake-customizer .cta:hover {
+  background: #f1d5b4;
+}
+
+/* Clear keyboard focus throughout the studio */
+
+html[data-theme="dark"] .cake-customizer
+:is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #e7bd8b;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  html[data-theme="dark"] .cake-customizer
+  .choices:not(.swatches) button:not([aria-pressed="true"]):hover,
+  html[data-theme="dark"] .cake-customizer
+  .studio-tools button:not(:disabled):not([aria-pressed="true"]):not(.studio-finish):hover,
+  html[data-theme="dark"] .cake-customizer
+  .appearance-studio button:not(:disabled):not([aria-pressed="true"]):hover {
+    background: #403025;
+    border-color: var(--studio-accent);
+    color: var(--studio-text);
+  }
+}
+
+/* =========================================================
+   AFTER-HOURS — FLAVOURS
+   ========================================================= */
+
+html[data-theme="dark"] .menu {
+  background: var(--theme-background);
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .menu :is(h1, h2) {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .menu :is(h1, h2) em {
+  color: var(--theme-rose);
+}
+
+html[data-theme="dark"] .menu-intro p {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .menu-aside {
+  color: var(--theme-muted);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .menu-board {
+  background: var(--theme-section);
+  color: var(--theme-text);
+
+  border: 1px solid var(--theme-border);
+  border-top: 2px solid var(--theme-accent);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* Cream / dry cake categories */
+
+html[data-theme="dark"] .menu-switch {
+  flex-wrap: wrap;
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .menu-switch button {
+  background: transparent;
+  color: var(--theme-muted);
+  border-color: var(--theme-control-border);
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+html[data-theme="dark"] .menu-switch button.selected,
+html[data-theme="dark"] .menu-switch button[aria-pressed="true"] {
+  background: var(--theme-action-background);
+  color: var(--theme-action-text);
+  border-color: var(--theme-action-background);
+}
+
+/* Full-width, quietly interactive menu rows */
+
+html[data-theme="dark"] #menu-list .flavour-choice {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto 32px;
+  align-items: center;
+  gap: 16px;
+
+  width: 100%;
+  min-height: 78px;
+  margin: 0;
+  padding: 18px 12px;
+
+  background: transparent;
+  color: var(--theme-text);
+  border: 0;
+  border-bottom: 1px solid var(--theme-border);
+  border-radius: 0;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+html[data-theme="dark"] #menu-list .menu-count {
+  color: var(--theme-muted);
+  font-size: 10px;
+}
+
+html[data-theme="dark"] #menu-list .menu-name {
+  min-width: 0;
+  color: var(--theme-text);
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+html[data-theme="dark"] #menu-list .menu-price {
+  color: var(--theme-muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html[data-theme="dark"] #menu-list .flavour-choice__mark {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--theme-control-border);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--theme-accent);
+  font: 400 18px/1 'DM Sans', sans-serif;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+html[data-theme="dark"] #menu-list
+.flavour-choice[aria-pressed="true"] {
+  background: var(--theme-raised);
+  box-shadow: inset 2px 0 0 var(--theme-accent);
+}
+
+html[data-theme="dark"] #menu-list
+.flavour-choice[aria-pressed="true"] .menu-price {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] #menu-list
+.flavour-choice[aria-pressed="true"] .flavour-choice__mark {
+  background: var(--theme-action-background);
+  color: var(--theme-action-text);
+  border-color: var(--theme-action-background);
+}
+
+html[data-theme="dark"] #menu-list .flavour-choice:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--theme-focus);
+  outline-offset: -2px;
+}
+
+/* Selected flavour summary */
+
+html[data-theme="dark"] .menu .flavour-selection {
+  margin-top: 28px;
+  padding: 24px;
+
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+}
+
+html[data-theme="dark"] .menu .flavour-selection__label {
+  margin: 0 0 10px;
+  color: var(--theme-accent);
+  font: 500 10px/1.6 'DM Mono', monospace;
+  letter-spacing: 0.14em;
+}
+
+html[data-theme="dark"] .menu .flavour-selection__name {
+  margin: 0 0 12px;
+  color: var(--theme-text);
+  font: 400 clamp(28px, 3vw, 38px)/1.1
+    'Instrument Serif', Georgia, serif;
+}
+
+html[data-theme="dark"] .menu .flavour-selection__note,
+html[data-theme="dark"] .menu .menu-footnote {
+  color: var(--theme-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+html[data-theme="dark"] .menu .flavour-selection__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 12px 18px;
+
+  background: var(--theme-action-background);
+  color: var(--theme-action-text);
+  border: 1px solid var(--theme-action-background);
+  border-radius: 3px;
+
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* =========================================================
+   AFTER-HOURS — COLLECTION FILTER CONTRAST
+   ========================================================= */
+
+html[data-theme="dark"] .filters button {
+  background: transparent;
+  color: var(--theme-muted);
+  border-color: var(--theme-control-border);
+}
+
+html[data-theme="dark"] .filters button:is(
+  .selected,
+  .active,
+  .is-active,
+  [aria-pressed="true"],
+  [aria-selected="true"]
+) {
+  background: var(--theme-action-background);
+  color: var(--theme-action-text);
+  border-color: var(--theme-action-background);
+}
+
+html[data-theme="dark"] .filters button span {
+  color: inherit;
+  opacity: 1;
+}
+
+/* Restrained hover feedback */
+
+@media (hover: hover) {
+  html[data-theme="dark"] #menu-list .flavour-choice:hover {
+    background: var(--theme-raised);
+  }
+
+  html[data-theme="dark"] .menu-switch button:hover,
+  html[data-theme="dark"] .filters button:hover {
+    background: var(--theme-raised);
+    color: var(--theme-text);
+    border-color: var(--theme-accent);
+  }
+
+  html[data-theme="dark"] .menu-switch button.selected:hover,
+  html[data-theme="dark"] .menu-switch
+  button[aria-pressed="true"]:hover,
+  html[data-theme="dark"] .filters button:is(
+    .selected,
+    .active,
+    .is-active,
+    [aria-pressed="true"],
+    [aria-selected="true"]
+  ):hover {
+    background: var(--theme-action-background);
+    color: var(--theme-action-text);
+  }
+
+  html[data-theme="dark"] .menu .flavour-selection__link:hover {
+    background: #f1d5b4;
+    border-color: #f1d5b4;
+  }
+}
+
+@media (max-width: 480px) {
+  html[data-theme="dark"] #menu-list .flavour-choice {
+    grid-template-columns: 18px minmax(0, 1fr) auto 28px;
+    gap: 9px;
+    padding: 16px 8px;
+  }
+
+  html[data-theme="dark"] #menu-list .menu-name {
+    font-size: 24px;
+  }
+
+  html[data-theme="dark"] #menu-list .menu-price {
+    font-size: 12px;
+  }
+
+  html[data-theme="dark"] #menu-list .flavour-choice__mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  html[data-theme="dark"] .menu .flavour-selection {
+    padding: 20px;
+  }
+}
+
+/* =========================================================
+   AFTER-HOURS — ENQUIRY AND CONSULTATION
+   ========================================================= */
+
+/* Avoid affecting the cake designer's nested .studio element. */
+html[data-theme="dark"] .studio:has(.studio-grid),
+html[data-theme="dark"] .contact {
+  background: var(--theme-background);
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .studio-intro :is(h1, h2),
+html[data-theme="dark"] .contact :is(h1, h2) {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .studio-intro :is(h1, h2) em,
+html[data-theme="dark"] .contact :is(h1, h2) em {
+  color: var(--theme-rose);
+}
+
+html[data-theme="dark"]
+.studio-intro > p:not(.studio-disclaimer),
+html[data-theme="dark"] .studio-disclaimer,
+html[data-theme="dark"] .contact p {
+  color: var(--theme-muted);
+}
+
+/* The consultation panel */
+
+html[data-theme="dark"] .studio-panel {
+  background: var(--theme-section);
+  color: var(--theme-text);
+
+  border: 1px solid var(--theme-border);
+  border-top: 2px solid var(--theme-accent);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="dark"] .studio-topline {
+  color: var(--theme-accent);
+}
+
+html[data-theme="dark"] .studio-progress {
+  background: var(--theme-border);
+}
+
+html[data-theme="dark"] .studio-progress span {
+  background: var(--theme-accent);
+}
+
+html[data-theme="dark"] .studio-step legend {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .studio-step > p,
+html[data-theme="dark"] .studio-footnote {
+  color: var(--theme-muted);
+}
+
+/* Occasion choices */
+
+html[data-theme="dark"] .studio-chip span {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-control-border);
+}
+
+html[data-theme="dark"] .studio-chip input:checked + span {
+  background: var(--theme-action-background);
+  color: var(--theme-action-text);
+  border-color: var(--theme-action-background);
+}
+
+html[data-theme="dark"] .studio-chip input:focus-visible + span,
+html[data-theme="dark"] .studio-style input:focus-visible + span {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] .studio-chip input:disabled + span {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Labels, dates, dropdowns and message fields */
+
+html[data-theme="dark"] .studio-field {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .studio-field small {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"]
+.studio-field :is(input, select, textarea) {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-control-border);
+  color-scheme: dark;
+  caret-color: var(--theme-accent);
+
+  /* Keep mobile inputs comfortably readable. */
+  font-size: 16px;
+}
+
+html[data-theme="dark"]
+.studio-field :is(input, textarea)::placeholder {
+  color: #b7a593;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .studio-field select option {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"]
+.studio-field :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"]
+.studio-field :is(input, select, textarea):user-invalid,
+html[data-theme="dark"]
+.studio-field :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: #efa49a;
+}
+
+html[data-theme="dark"]
+.studio-field :is(input, select, textarea):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Cake inspiration cards — photographs remain unchanged. */
+
+html[data-theme="dark"] .studio-style > span {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .studio-style b {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .studio-style input:checked + span {
+  background: var(--theme-raised);
+  border-color: var(--theme-accent);
+}
+
+/* Review summary */
+
+html[data-theme="dark"] .studio-summary {
+  background: var(--theme-surface);
+  color: var(--theme-muted);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .studio-summary strong {
+  color: var(--theme-text);
+}
+
+/* Form navigation */
+
+html[data-theme="dark"] .studio-back {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .studio-next {
+  background: var(--theme-action-background);
+  color: var(--theme-action-text);
+}
+
+html[data-theme="dark"] .studio-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+html[data-theme="dark"]
+.studio-actions button:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 4px;
+}
+
+/* Older contact form, if still used */
+
+html[data-theme="dark"] .contact-number {
+  color: var(--theme-text);
+  border-color: var(--theme-control-border);
+}
+
+html[data-theme="dark"] .enquiry-form label {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"]
+.enquiry-form :is(input, textarea, select) {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-control-border);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .enquiry-form select option {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"]
+.enquiry-form :is(input, textarea)::placeholder {
+  color: #b7a593;
+}
+
+html[data-theme="dark"]
+.enquiry-form :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] .enquiry-form button {
+  background: var(--theme-action-background);
+  color: var(--theme-action-text);
+}
+
+@media (hover: hover) {
+  html[data-theme="dark"]
+  .studio-chip:hover input:not(:checked):not(:disabled) + span {
+    background: var(--theme-raised);
+    border-color: var(--theme-accent);
+  }
+
+  html[data-theme="dark"]
+  .studio-style:hover > span {
+    border-color: var(--theme-accent);
+  }
+
+  html[data-theme="dark"] .studio-back:hover {
+    color: var(--theme-accent);
+  }
+
+  html[data-theme="dark"] .studio-next:not(:disabled):hover {
+    background: #f1d5b4;
+    color: var(--theme-action-text);
+  }
+}
+
+/* =========================================================
+   AFTER-HOURS — HOME ATELIER
+   ========================================================= */
+
+html[data-theme="dark"] .atelier {
+  background: var(--theme-section);
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .atelier-heading h2,
+html[data-theme="dark"] .atelier-chapter h3 {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .atelier-heading h2 em,
+html[data-theme="dark"] .atelier-chapter h3 em {
+  color: var(--theme-rose);
+}
+
+html[data-theme="dark"] .atelier-heading p,
+html[data-theme="dark"] .atelier-chapter p {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .atelier .eyebrow,
+html[data-theme="dark"] .atelier-chapter-num {
+  color: var(--theme-accent);
+}
+
+html[data-theme="dark"] .atelier-chapter {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .atelier-frame {
+  background: #130f0d;
+  border-color: var(--theme-border);
+}
+
+/* Captions sit over photography, so retain their light colour. */
+html[data-theme="dark"] .atelier-image-footer {
+  color: #fff8ee;
+}
+
+html[data-theme="dark"] .atelier-meter {
+  background: var(--theme-border);
+}
+
+html[data-theme="dark"] #atelier-meter-fill {
+  background: var(--theme-accent);
+}
+
+html[data-theme="dark"] .atelier-chapter-link {
+  color: var(--theme-text);
+  border-color: var(--theme-control-border);
+}
+
+html[data-theme="dark"] .atelier-chapter-link:hover {
+  color: var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+html[data-theme="dark"] .atelier-chapter-link:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 5px;
+}
+
+/* Enquiry page — after-hours theme */
+html[data-theme="dark"] #cake-studio {
+  background: #17120f;
+  color: #f5ebdd;
+}
+
+html[data-theme="dark"] #cake-studio .studio-panel {
+  background: #241c17;
+  color: #f5ebdd;
+  border: 1px solid #4b392e;
+  border-top: 2px solid #d5aa78;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 18%);
+}
+
+html[data-theme="dark"] #cake-studio :is(
+  h1, legend, .studio-field, .studio-style b
+) {
+  color: #f5ebdd;
+}
+
+html[data-theme="dark"] #cake-studio h1 em {
+  color: #d8a397;
+}
+
+html[data-theme="dark"] #cake-studio :is(
+  .studio-intro > p,
+  .studio-step > p,
+  .studio-disclaimer,
+  .studio-footnote,
+  .studio-field small
+) {
+  color: #c9b9a7;
+}
+
+html[data-theme="dark"] #cake-studio :is(
+  .eyebrow, .studio-topline
+) {
+  color: #d5aa78;
+}
+
+html[data-theme="dark"] #cake-studio .studio-progress {
+  background: #4b392e;
+}
+
+html[data-theme="dark"] #cake-studio .studio-progress > span {
+  background: #d5aa78;
+}
+
+html[data-theme="dark"] #cake-studio .studio-chip > span,
+html[data-theme="dark"] #cake-studio .studio-style > span {
+  background: #2b211c;
+  color: #f5ebdd;
+  border-color: #947b66;
+}
+
+html[data-theme="dark"] #cake-studio
+.studio-chip input:checked + span {
+  background: #e8c49b;
+  border-color: #e8c49b;
+  color: #241916;
+}
+
+html[data-theme="dark"] #cake-studio
+.studio-style input:checked + span {
+  background: #352820;
+  border-color: #e8c49b;
+}
+
+html[data-theme="dark"] #cake-studio
+.studio-field :is(input, select, textarea) {
+  background: #2b211c;
+  color: #f5ebdd;
+  border-color: #947b66;
+  color-scheme: dark;
+  caret-color: #e8c49b;
+}
+
+html[data-theme="dark"] #cake-studio
+.studio-field :is(input, textarea)::placeholder {
+  color: #b7a593;
+  opacity: 1;
+}
+
+html[data-theme="dark"] #cake-studio :is(option, optgroup) {
+  background: #2b211c;
+  color: #f5ebdd;
+}
+
+html[data-theme="dark"] #cake-studio .studio-summary {
+  background: #30251e;
+  color: #c9b9a7;
+  border-color: #4b392e;
+}
+
+html[data-theme="dark"] #cake-studio .studio-summary strong {
+  color: #f5ebdd;
+}
+
+html[data-theme="dark"] #cake-studio .studio-next {
+  background: #e8c49b;
+  border-color: #e8c49b;
+  color: #241916;
+}
+
+html[data-theme="dark"] #cake-studio .studio-back {
+  color: #f5ebdd;
+}
+
+html[data-theme="dark"] #cake-studio
+:is(button, input, select, textarea, a):focus-visible,
+html[data-theme="dark"] #cake-studio
+:is(.studio-chip, .studio-style) input:focus-visible + span {
+  outline: 2px solid #e7bd8b;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  html[data-theme="dark"] #cake-studio
+  .studio-chip input:not(:checked) + span:hover {
+    background: #352820;
+    border-color: #d5aa78;
+  }
+
+  html[data-theme="dark"] #cake-studio .studio-next:hover {
+    background: #f1d5b4;
+  }
+}

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f3">
+  <script src="js/features.js"></script>
+  <script>
+  (() => {
+  if (window.CRUMBFORM_FEATURES?.afterHours !== true) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.style.colorScheme = 'light';
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', '#f6f1e9');
+    return;
+  }
+
+  let preference = null;
+
+    try {
+      const saved = localStorage.getItem('crumbform.theme.v1');
+
+      if (saved === 'light' || saved === 'dark') {
+        preference = saved;
+      }
+    } catch {
+      // Use the system preference if storage is unavailable.
+    }
+
+    const theme = preference ||
+      (matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light');
+
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute(
+        'content',
+        theme === 'dark' ? '#17120f' : '#f6f1e9'
+      );
+  })();
+</script>
+
+  <title>Design brief | Crumbform</title>
+  <meta name="description" content="Put together a personal design brief and save it on your device.">
+
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/enquiry-cakes.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/cakes.css">
+  <link rel="stylesheet" href="css/theme.css">
+
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/contact.js"></script>
+  <link rel="stylesheet" href="css/crumbform.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+<header class="header" id="top">
+  <div class="header-inner wrap">
+    <a
+      href="index.html"
+      class="wordmark"
+      aria-label="Crumbform, home"
+    >
+      <img width="42" height="42" src="assets/mark.svg" alt="">Crumbform
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="cakes.html">The collection</a><a href="flavours.html">Flavours</a><a href="brief.html" aria-current="page">Design brief</a>
+    </nav>
+
+    <a class="header-cta" href="design.html">
+      Open studio
+    </a>
+    <button
+  class="theme-toggle"
+  type="button"
+  aria-label="Switch to dark mode"
+  data-theme-toggle
+  hidden
+>
+  <svg
+    class="theme-toggle__icon"
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="theme-toggle__sun">
+      <circle cx="12" cy="12" r="3.6"></circle>
+      <path d="
+        M12 2v2
+        M12 20v2
+        M2 12h2
+        M20 12h2
+        M4.93 4.93l1.42 1.42
+        M17.65 17.65l1.42 1.42
+        M4.93 19.07l1.42-1.42
+        M17.65 6.35l1.42-1.42
+      "></path>
+    </g>
+
+    <g class="theme-toggle__moon">
+      <path d="
+        M19.6 14.2
+        A7.8 7.8 0 0 1 9.8 4.4
+        A8 8 0 1 0 19.6 14.2Z
+      "></path>
+      <path d="M18 3.2v3.6M16.2 5h3.6"></path>
+    </g>
+  </svg>
+
+  <span class="theme-toggle__tooltip" aria-hidden="true">
+    After-hours at Crumbform.
+  </span>
+</button>
+
+    <button
+      class="mobile-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <nav
+    class="mobile-nav"
+    id="mobile-nav"
+    aria-label="Mobile navigation"
+    hidden
+  >
+    <a href="index.html">Home</a><a href="cakes.html">The collection</a><a href="flavours.html">Flavours</a><a href="design.html">Cake studio</a><a href="brief.html" aria-current="page">Design brief</a>
+  </nav>
+</header>
+
+
+  <main id="main">
+    <section class="studio section-pad" id="cake-studio" aria-labelledby="studio-title">
+      <div class="wrap studio-grid">
+
+        <div class="studio-intro">
+          <span class="eyebrow">The design brief</span>
+          <h1 id="studio-title">Bring it<br><em>together.</em></h1>
+          <p>Pair a design with a flavour and a few notes about the occasion. Your brief stays on this device.</p>
+
+          <div class="studio-image" id="inspiration-gallery">
+            <div class="inspiration-slide">
+              <img
+                src="assets/ribbon-club.webp"
+                alt="Ribbon Club, a two-tier rose cake with pearl garlands"
+              >
+              <span class="studio-image-caption">
+                <span>Romance</span>
+                <strong>Ribbon Club</strong>
+              </span>
+            </div>
+            <button
+              type="button"
+              class="inspiration-open"
+              aria-label="View Ribbon Club cake details"
+              aria-haspopup="dialog"
+              aria-controls="cake-dialog"
+            >
+              <span>View cake details</span>
+            </button>
+          </div>
+
+
+          <p class="studio-disclaimer">
+            Open a cake to add it to your brief. The slideshow keeps your selection intact.
+          </p>
+        </div>
+
+        <div class="studio-panel">
+          <div class="studio-topline">
+            <span id="studio-step-indicator">01 / 03</span>
+            <span>YOUR DESIGN BRIEF</span>
+          </div>
+
+          <div class="studio-progress" aria-hidden="true">
+            <span id="studio-progress-bar"></span>
+          </div>
+
+          <form id="studio-form" novalidate>
+
+            <!-- STEP 1: OCCASION -->
+            <fieldset class="studio-step is-current" data-studio-step="0">
+              <legend>What's the occasion?</legend>
+              <p>Every celebration has a different feeling.</p>
+
+              <div class="studio-choice-grid">
+                <label class="studio-chip">
+                  <input type="radio" name="studio-occasion" value="Birthday" checked>
+                  <span>Birthday</span>
+                </label>
+                <label class="studio-chip">
+                  <input type="radio" name="studio-occasion" value="Anniversary">
+                  <span>Anniversary</span>
+                </label>
+                <label class="studio-chip">
+                  <input type="radio" name="studio-occasion" value="Wedding / Engagement">
+                  <span>Wedding / Engagement</span>
+                </label>
+                <label class="studio-chip">
+                  <input type="radio" name="studio-occasion" value="Just because">
+                  <span>Just because</span>
+                </label>
+                <label class="studio-chip">
+                  <input type="radio" name="studio-occasion" value="Other celebration">
+                  <span>Something else</span>
+                </label>
+              </div>
+
+              <div class="studio-fields-two">
+                <label class="studio-field">
+                  Date needed <small>(optional)</small>
+                  <input type="date" name="studio-date" id="studio-date">
+                </label>
+
+                <label class="studio-field">
+                  Guests <small>(estimate)</small>
+                  <select name="studio-guests">
+                    <option value="Not sure yet">Not sure yet</option>
+                    <option>Up to 6</option>
+                    <option>7–12</option>
+                    <option>13–20</option>
+                    <option>More than 20</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- STEP 2: DESIGN DIRECTION -->
+            <fieldset class="studio-step" data-studio-step="1" hidden>
+              <legend>Choose a design.</legend>
+              <p>Pick a reference from the collection, your shortlist or the studio.</p>
+              <div id="enquiry-cake-picker"></div>
+            </fieldset>
+
+            <fieldset class="studio-step" data-studio-step="2" hidden>
+              <legend>Finishing notes.</legend>
+              <p>Choose a flavour and add the details you want to remember.</p>
+              <label class="studio-field">Flavour
+                <select name="studio-flavour">
+                  <option>Undecided</option>
+                </select>
+              </label>
+              <label class="studio-field">Project title <small>(optional)</small>
+                <input name="studio-name" type="text" placeholder="Garden party" maxlength="80" autocomplete="off">
+              </label>
+              <label class="studio-field">Design notes <small>(optional)</small>
+                <textarea
+                  name="studio-notes"
+                  rows="3"
+                  maxlength="900"
+                  placeholder="Colours, lettering, flowers…"
+                ></textarea>
+              </label>
+
+              <div
+                class="studio-summary"
+                id="studio-summary"
+                aria-live="polite"
+              ></div>
+            </fieldset>
+
+            <div class="studio-actions">
+              <button
+                type="button"
+                class="studio-back"
+                id="studio-back"
+                hidden
+              >Back</button>
+
+              <button
+                type="button"
+                class="studio-next"
+                id="studio-next"
+              >
+                Continue <span aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="submit"
+                class="studio-next"
+                id="studio-send"
+                hidden
+              >
+                Create my brief
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <p class="studio-footnote">
+              Portfolio demo · No orders or messages are sent.
+            </p>
+          </form>
+          <section id="brief-output" aria-labelledby="brief-title" hidden>
+            <h2 id="brief-title" tabindex="-1">Your brief is ready.</h2>
+            <pre id="brief-text"></pre>
+            <div class="brief-actions">
+              <button class="studio-next" id="copy-brief" type="button">Copy text</button>
+              <button class="studio-next" id="download-brief" type="button">Save as text</button>
+              <button class="studio-back" id="edit-brief" type="button">Edit brief</button>
+            </div>
+            <p role="status" id="brief-status"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="cake-dialog" id="cake-dialog" aria-labelledby="dialog-title">
+  <button class="dialog-close" type="button" aria-label="Close cake details">
+    ×
+  </button>
+
+  <div class="dialog-img">
+    <img id="dialog-image" alt="">
+  </div>
+
+  <div class="dialog-details">
+    <span class="eyebrow" id="dialog-category"></span>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-desc"></p>
+    <p class="dialog-note">
+      Use this design as a reference in your brief.
+    </p>
+    <a
+      class="pill pill-dark"
+      id="dialog-link"
+
+
+    >Use in my brief</a>
+  </div>
+</dialog>
+
+  </main>
+
+  <footer class="footer">
+  <div class="wrap footer-top">
+    <div>
+      <a href="index.html" class="footer-logo">
+        Crumbform
+      </a>
+
+      <div class="footer-tag">
+        AN INTERACTIVE CAKE STUDIO
+      </div>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a><a href="cakes.html">The collection</a><a href="flavours.html">Flavours</a><a href="design.html">Cake studio</a><a href="brief.html" aria-current="page">Design brief</a>
+    </nav>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>
+      © <span id="year">2026</span>
+      CRUMBFORM STUDIO
+    </span>
+    <span>PORTFOLIO DEMO · NO LIVE ORDERS</span>
+    <a href="#top">BACK TO TOP</a>
+  </div>
+</footer>
+
+
+  <noscript><p class="wrap">Enable JavaScript to explore the collection and design a cake.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f3">
+  <script src="js/features.js"></script>
+
+  <script>
+  (() => {
+  if (window.CRUMBFORM_FEATURES?.afterHours !== true) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.style.colorScheme = 'light';
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', '#f6f1e9');
+    return;
+  }
+
+  let preference = null;
+
+    try {
+      const saved = localStorage.getItem('crumbform.theme.v1');
+
+      if (saved === 'light' || saved === 'dark') {
+        preference = saved;
+      }
+    } catch {
+      // Use the system preference if storage is unavailable.
+    }
+
+    const theme = preference ||
+      (matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light');
+
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute(
+        'content',
+        theme === 'dark' ? '#17120f' : '#f6f1e9'
+      );
+  })();
+</script>
+
+  <title>Flavours | Crumbform</title>
+  <meta name="description" content="Explore twenty cake flavours and their colour palettes.">
+
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/flavours.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/flavour-section.css">
+  <link rel="stylesheet" href="css/theme.css">
+
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/flavours.js"></script>
+  <link rel="stylesheet" href="css/crumbform.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+<header class="header" id="top">
+  <div class="header-inner wrap">
+    <a
+      href="index.html"
+      class="wordmark"
+      aria-label="Crumbform, home"
+    >
+      <img width="42" height="42" src="assets/mark.svg" alt="">Crumbform
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="cakes.html">The collection</a><a href="flavours.html" aria-current="page">Flavours</a><a href="brief.html">Design brief</a>
+    </nav>
+
+    <a class="header-cta" href="design.html">
+      Open studio
+    </a>
+      <button
+  class="theme-toggle"
+  type="button"
+  aria-label="Switch to dark mode"
+  data-theme-toggle
+  hidden
+>
+  <svg
+    class="theme-toggle__icon"
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="theme-toggle__sun">
+      <circle cx="12" cy="12" r="3.6"></circle>
+      <path d="
+        M12 2v2
+        M12 20v2
+        M2 12h2
+        M20 12h2
+        M4.93 4.93l1.42 1.42
+        M17.65 17.65l1.42 1.42
+        M4.93 19.07l1.42-1.42
+        M17.65 6.35l1.42-1.42
+      "></path>
+    </g>
+
+    <g class="theme-toggle__moon">
+      <path d="
+        M19.6 14.2
+        A7.8 7.8 0 0 1 9.8 4.4
+        A8 8 0 1 0 19.6 14.2Z
+      "></path>
+      <path d="M18 3.2v3.6M16.2 5h3.6"></path>
+    </g>
+  </svg>
+
+  <span class="theme-toggle__tooltip" aria-hidden="true">
+    After-hours at Crumbform.
+  </span>
+</button>
+
+    <button
+      class="mobile-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <nav
+    class="mobile-nav"
+    id="mobile-nav"
+    aria-label="Mobile navigation"
+    hidden
+  >
+    <a href="index.html">Home</a><a href="cakes.html">The collection</a><a href="flavours.html" aria-current="page">Flavours</a><a href="design.html">Cake studio</a><a href="brief.html">Design brief</a>
+  </nav>
+</header>
+
+
+  <main id="main">
+    <section class="menu section-pad" id="menu">
+      <div class="wrap menu-grid">
+        <div class="menu-intro reveal">
+          <div class="eyebrow">The flavour library</div>
+          <h1>Pick a flavour.<br><em>Find a colour.</em></h1>
+          <p>Each flavour has a palette for the icing, piping, drip and lettering. Choose one to try it in the studio.</p>
+          <div class="menu-aside">Sample prices in Canadian dollars for plain cakes. The studio calculates decorated cakes separately.</div>
+        </div>
+        <div class="menu-board reveal">
+          <div class="menu-switch">
+            <button data-menu="cream" class="selected" aria-pressed="true">Layer cakes</button>
+            <button data-menu="dry" aria-pressed="false">Tea cakes</button>
+          </div>
+          <div id="menu-list" class="menu-list"></div>
+          <p class="menu-footnote">Concept menu · Demo pricing in CAD</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+  <div class="wrap footer-top">
+    <div>
+      <a href="index.html" class="footer-logo">
+        Crumbform
+      </a>
+
+      <div class="footer-tag">
+        AN INTERACTIVE CAKE STUDIO
+      </div>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a><a href="cakes.html">The collection</a><a href="flavours.html" aria-current="page">Flavours</a><a href="design.html">Cake studio</a><a href="brief.html">Design brief</a>
+    </nav>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>
+      © <span id="year">2026</span>
+      CRUMBFORM STUDIO
+    </span>
+    <span>PORTFOLIO DEMO · NO LIVE ORDERS</span>
+    <a href="#top">BACK TO TOP</a>
+  </div>
+</footer>
+
+
+  <noscript><p class="wrap">Enable JavaScript to explore the collection and design a cake.</p></noscript>
+</body>
+</html>
