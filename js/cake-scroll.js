@@ -24,8 +24,8 @@
           height: 300vh;
           height: 300svh;
           overflow: visible;
-          background: #f3e5de;
-          color: #441329;
+          background: var(--assembly-background, #f3e5de);
+          color: var(--assembly-ink, #441329);
         }
 
         * { box-sizing: border-box; }
@@ -44,9 +44,9 @@
           background:
             radial-gradient(
               ellipse at 69% 39%,
-              #fff6ed 0%,
-              #f7e9df 48%,
-              #e7ccc3 100%
+              var(--assembly-light, #fff6ed) 0%,
+              var(--assembly-mid, #f7e9df) 48%,
+              var(--assembly-edge, #e7ccc3) 100%
             );
         }
 
@@ -67,7 +67,7 @@
           display: flex;
           justify-content: space-between;
           gap: 20px;
-          color: #776453;
+          color: var(--assembly-muted, #776453);
           z-index: 3;
         }
 
@@ -82,7 +82,7 @@
           line-height: .8;
           letter-spacing: -.06em;
           white-space: nowrap;
-          color: #886548;
+          color: var(--assembly-watermark, #886548);
           opacity: .065;
           pointer-events: none;
           user-select: none;
@@ -98,7 +98,7 @@
         .eyebrow {
           display: block;
           margin-bottom: 25px;
-          color: #8a6249;
+          color: var(--assembly-accent, #8a6249);
         }
 
         h2 {
@@ -111,7 +111,7 @@
         }
 
         h2 em {
-          color: #9f2548;
+          color: var(--assembly-accent, #9f2548);
           font-weight: 400;
         }
 
@@ -121,21 +121,21 @@
           font-family: "DM Sans", Arial, sans-serif;
           font-size: 14px;
           line-height: 1.8;
-          color: #766455;
+          color: var(--assembly-muted, #766455);
         }
 
         .skip {
           display: inline-block;
           margin-top: 28px;
           padding-block: 8px;
-          color: #654b39;
+          color: var(--assembly-link, #654b39);
           font-family: "DM Sans", Arial, sans-serif;
           font-size: 12px;
           text-underline-offset: 5px;
         }
 
         .skip:focus-visible {
-          outline: 2px solid #654b39;
+          outline: 2px solid var(--assembly-link, #654b39);
           outline-offset: 5px;
         }
 
@@ -154,7 +154,7 @@
           bottom: 3%;
           height: 5%;
           border-radius: 50%;
-          background: #50331e;
+          background: var(--assembly-shadow, #50331e);
           opacity: .18;
           filter: blur(17px);
         }
@@ -193,21 +193,21 @@
           justify-content: space-between;
           align-items: center;
           gap: 24px;
-          color: #776453;
+          color: var(--assembly-muted, #776453);
           z-index: 3;
         }
 
         .progress {
           width: min(190px, 28vw);
           height: 2px;
-          background: #b6a18c55;
+          background: var(--assembly-track, #b6a18c55);
         }
 
         .progress span {
           display: block;
           width: 100%;
           height: 100%;
-          background: #946448;
+          background: var(--assembly-accent, #946448);
           transform: scaleX(0);
           transform-origin: left;
         }

@@ -1,8 +1,7 @@
-const STORAGE_KEY = 'crumbform.theme.v1';
+const { storageKey: STORAGE_KEY, system: systemTheme, readPreference, apply } = window.CrumbformTheme;
 const root = document.documentElement;
 const buttons = [...document.querySelectorAll('[data-theme-toggle]')];
 
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let manualPreference = readPreference();
@@ -11,61 +10,20 @@ let pendingAutomaticTheme = null;
 let activeTransition = null;
 let activeAnimation = null;
 
-function readPreference() {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY);
-
-    return value === 'light' || value === 'dark'
-      ? value
-      : null;
-  } catch {
-    return null;
-  }
-}
-
 function preferredTheme() {
   return manualPreference ||
     (systemTheme.matches ? 'dark' : 'light');
 }
 
-function updateButtons(theme) {
-  const dark = theme === 'dark';
-
-  buttons.forEach(button => {
-    button.setAttribute(
-      'aria-label',
-      dark ? 'Switch to light mode' : 'Switch to dark mode'
-    );
-
-    const tooltip = button.querySelector('.theme-toggle__tooltip');
-
-    if (tooltip) {
-      tooltip.textContent = dark
-        ? 'Back to the daylight.'
-        : 'After-hours at Crumbform.';
-    }
-  });
-}
-
 function applyTheme(theme) {
-  const changed = root.dataset.theme !== theme;
+  apply(theme);
 
-  root.dataset.theme = theme;
-  root.style.colorScheme = theme;
-
-  document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute(
-      'content',
-      theme === 'dark' ? '#17120f' : '#f6f1e9'
-    );
-
-  updateButtons(theme);
-
-  if (changed) {
-    window.dispatchEvent(new CustomEvent('crumbform:themechange', {
-      detail: { theme }
-    }));
-  }
+  const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  buttons.forEach(button => {
+    button.setAttribute('aria-label', label);
+    const tooltip = button.querySelector('.theme-toggle__tooltip');
+    if (tooltip) tooltip.textContent = label;
+  });
 }
 
 function applyAutomaticTheme(theme) {
@@ -162,7 +120,7 @@ async function switchTheme(theme, button) {
             ]
           },
           {
-            duration: 780,
+            duration: 440,
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             pseudoElement: '::view-transition-new(root)',
             fill: 'both'
@@ -247,6 +205,13 @@ window.addEventListener('storage', event => {
 
   manualPreference = readPreference();
   applyAutomaticTheme(preferredTheme());
+});
+
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    manualPreference = readPreference();
+    applyAutomaticTheme(preferredTheme());
+  }
 });
 
 reducedMotion.addEventListener('change', event => {

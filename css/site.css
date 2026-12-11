@@ -448,33 +448,33 @@ body {
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --theme-background: #17120f;
-  --theme-section: #201815;
-  --theme-surface: #2b211c;
-  --theme-raised: #352820;
+  --theme-background: #171219;
+  --theme-section: #211a22;
+  --theme-surface: #29212a;
+  --theme-raised: #392b37;
 
-  --theme-text: #f5ebdd;
-  --theme-muted: #c9b9a7;
-  --theme-border: #4b392e;
-  --theme-control-border: #947b66;
+  --theme-text: #fff2e9;
+  --theme-muted: #d6bdc9;
+  --theme-border: #513e4c;
+  --theme-control-border: #977e8f;
 
-  --theme-accent: #d5aa78;
-  --theme-rose: #d8a397;
-  --theme-focus: #e7bd8b;
+  --theme-accent: #f3adbf;
+  --theme-rose: #f3adbf;
+  --theme-focus: #ffd294;
 
-  --theme-action-background: #e8c49b;
-  --theme-action-text: #241916;
+  --theme-action-background: #f3b0c4;
+  --theme-action-text: #341627;
 
-  --theme-header-glass: rgba(23, 18, 15, 0.96);
+  --theme-header-glass: rgba(23, 18, 25, 0.96);
   --theme-header-shadow: 0 9px 28px rgba(0, 0, 0, 0.18);
 
-  --theme-footer-background: #130f0d;
-  --theme-footer-text: #f5ebdd;
-  --theme-footer-muted: #c9b9a7;
-  --theme-footer-border: #4b392e;
+  --theme-footer-background: #100d12;
+  --theme-footer-text: #fff2e9;
+  --theme-footer-muted: #d6bdc9;
+  --theme-footer-border: #513e4c;
 
-  --theme-selection-background: #d5aa78;
-  --theme-selection-text: #17120f;
+  --theme-selection-background: #f3adbf;
+  --theme-selection-text: #171219;
 
   /* Connect existing variable-based components. */
   --cream: var(--theme-background);
@@ -485,8 +485,8 @@ body {
   --line: var(--theme-border);
   --warm-line: var(--theme-border);
   --rose: var(--theme-rose);
-  --blush: #d9b5a7;
-  --plum: #d5aa78;
+  --blush: #e5aaba;
+  --plum: #f3adbf;
 }
 
 /* Base page */
@@ -656,12 +656,12 @@ body {
 }
 
 .footer :is(a, button):focus-visible {
-  outline-color: #e7bd8b;
+  outline-color: var(--theme-focus);
 }
 
 .footer-links a:hover,
 .footer-bottom a:hover {
-  color: #e7bd8b;
+  color: var(--theme-focus);
 }
 
 /* Respect reduced motion for shared hover effects. */

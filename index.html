@@ -5,44 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9f3">
   <script src="js/features.js"></script>
-  <!-- Apply the theme before styles render. Do not defer this script. -->
-<script>
-  (() => {
-  if (window.CRUMBFORM_FEATURES?.afterHours !== true) {
-    document.documentElement.dataset.theme = 'light';
-    document.documentElement.style.colorScheme = 'light';
-    document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', '#f6f1e9');
-    return;
-  }
-
-  let preference = null;
-
-    try {
-      const saved = localStorage.getItem('crumbform.theme.v1');
-
-      if (saved === 'light' || saved === 'dark') {
-        preference = saved;
-      }
-    } catch {
-      // Continue with the system preference when storage is unavailable.
-    }
-
-    const theme = preference ||
-      (matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light');
-
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-
-    document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute(
-        'content',
-        theme === 'dark' ? '#17120f' : '#f6f1e9'
-      );
-  })();
-</script>
 
   <title>Crumbform — Interactive Cake Studio</title>
   <meta name="description" content="Design cakes in 3D. Choose your palette, add decorations and export your own illustrated design sheet.">
@@ -52,7 +14,6 @@
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/home-motion.css">
-  <link rel="stylesheet" href="css/theme.css">
 
   <script type="module" src="js/theme.js"></script>
   <script type="module" src="js/site.js"></script>
@@ -61,6 +22,7 @@
   <script type="module" src="js/cake-scroll.js"></script>
 
   <link rel="stylesheet" href="css/crumbform.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 
 <body>
@@ -128,7 +90,7 @@
   </svg>
 
   <span class="theme-toggle__tooltip" aria-hidden="true">
-    After-hours at Crumbform.
+    Switch to dark mode
   </span>
 </button>
     <button
