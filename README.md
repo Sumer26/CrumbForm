@@ -25,11 +25,11 @@ The collection artwork is a visual reference. Its fine decoration is rendered se
 
 ## Privacy
 
-Favourites and the last design are stored in this browser. A copied design URL includes its message and decoration coordinates in the fragment. Anyone with the URL can read them. The brief and PDF are created locally. No contact information is requested.
+The theme switch is in the header on every page. Crumbform follows your device until you choose a theme. The preference, favourites and last design are stored in this browser. A copied design URL includes its message and decoration coordinates in the fragment. Anyone with the URL can read them. The brief and PDF are created locally. No contact information is requested.
 
 ## Checks and credits
 
-With Node 24, run `node tests/links.mjs` to check local references and page navigation. Run `node tests/studio.mjs` to test the collection assets, editor presets, colour contrast and itemised totals. Run `node tests/geometry.mjs` to construct all 30 shape, tier and finish combinations with a test renderer. This checks the meshes without drawing pixels. For visual testing, try a WebGL 2 browser and a browser with it disabled. Verify rotation, top and side placement, undo, export and the brief.
+Run `node tests/theme.mjs` to check theme preference, page entry points and colour contrast. With Node 24, run `node tests/links.mjs` to check local references and page navigation. Run `node tests/studio.mjs` to test the collection assets, editor presets, colour contrast and itemised totals. Run `node tests/geometry.mjs` to construct all 30 shape, tier and finish combinations with a test renderer. This checks the meshes without drawing pixels. For visual testing, try a WebGL 2 browser and a browser with it disabled. Verify rotation, top and side placement, undo, export and the brief.
 
 The self-hosted Three.js r170, OrbitControls and jsPDF 4.2.1 distributions include their licence notices under `js/vendor/`. DM Sans, DM Mono and Instrument Serif ship with their Open Font Licences in `assets/fonts/`.
 

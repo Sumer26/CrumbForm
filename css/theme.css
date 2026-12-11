@@ -39,22 +39,22 @@
   transform-origin: 12px 12px;
 }
 
-.theme-toggle__sun {
+.theme-toggle__moon {
   opacity: 1;
   transform: rotate(0deg) scale(1);
 }
 
-.theme-toggle__moon {
+.theme-toggle__sun {
   opacity: 0;
   transform: rotate(-35deg) scale(0.65);
 }
 
-:root[data-theme="dark"] .theme-toggle__sun {
+:root[data-theme="dark"] .theme-toggle__moon {
   opacity: 0;
   transform: rotate(45deg) scale(0.65);
 }
 
-:root[data-theme="dark"] .theme-toggle__moon {
+:root[data-theme="dark"] .theme-toggle__sun {
   opacity: 1;
   transform: rotate(0deg) scale(1);
 }
@@ -200,1076 +200,242 @@ html.crumbform-theme-fade .footer {
   }
 }
 
-/* =========================================================
-   AFTER-HOURS — CAKE DESIGN STUDIO
-   ========================================================= */
-
-html[data-theme="dark"] .cake-customizer {
-  --studio-bg: #17120f;
-  --studio-panel: #241c17;
-  --studio-raised: #30251e;
-  --studio-text: #f5ebdd;
-  --studio-muted: #c9b9a7;
-  --studio-line: #4b392e;
-  --studio-control-line: #947b66;
-  --studio-accent: #e8c49b;
-
-  background: var(--studio-bg);
-  color: var(--studio-text);
+/* Dark surfaces use the shared tokens in site.css. Product pigments belong to the design. */
+:root[data-theme="dark"] {
+  accent-color: var(--theme-accent);
+  --night-highlight: #ffccdc;
+  --night-stage: #322631;
+  --night-error: #ffc1b7;
 }
-
-/* Headline and supporting copy */
-
-html[data-theme="dark"] .cake-customizer h1 {
-  color: var(--studio-text);
+:root[data-theme="dark"] .header .wordmark img { content: url("../assets/mark-night.svg"); }
+:root[data-theme="dark"] .header .theme-toggle { background: var(--theme-surface); color: var(--theme-rose); }
+:root[data-theme="dark"] .header .header-cta:hover,
+:root[data-theme="dark"] .pill-dark {
+  background: var(--theme-action-background);
+  border-color: var(--theme-action-background);
+  color: var(--theme-action-text);
 }
+:root[data-theme="dark"] .pill-dark:hover { background: var(--night-highlight); }
+:root[data-theme="dark"] .site-scrollbar { background: var(--theme-accent); }
 
-html[data-theme="dark"] .cake-customizer h1 em {
-  color: #d8a397;
-}
-
-html[data-theme="dark"] .cake-customizer :is(
-  .kicker,
-  .index,
-  legend span,
-  .appearance-eyebrow
-) {
-  color: #d5aa78;
-}
-
-html[data-theme="dark"] .cake-customizer :is(
-  .intro p,
-  .caption,
-  .input-note,
-  .note,
-  .save-status,
-  .studio-hint
-) {
-  color: var(--studio-muted);
-}
-
-/* Fine structural dividers */
-
-html[data-theme="dark"] .cake-customizer :is(
-  .layout,
-  .controls,
-  fieldset,
-  .preview-foot,
-  .studio-tools
-) {
-  border-color: var(--studio-line);
-}
-
-html[data-theme="dark"] .cake-customizer :is(
-  legend,
-  .writing label,
-  .preview-foot p
-) {
-  color: var(--studio-text);
-}
-
-/* A warm, dark studio behind the cake.
-   The canvas and cake materials retain their original colours. */
-
-html[data-theme="dark"] .cake-customizer .preview {
-  background: var(--studio-bg);
-}
-
-html[data-theme="dark"] .cake-customizer .art {
-  background:
-    radial-gradient(
-      ellipse at 50% 58%,
-      rgba(143, 101, 65, 0.2) 0%,
-      rgba(83, 57, 38, 0.1) 42%,
-      transparent 72%
-    ),
-    #17120f;
-}
-
-html[data-theme="dark"] .cake-customizer .text-button {
-  color: var(--studio-muted);
-}
-
-html[data-theme="dark"] .cake-customizer .text-button:hover {
-  color: var(--studio-accent);
-}
-
-/* Shape, tiers, finishes and topping choices */
-
-html[data-theme="dark"] .cake-customizer .choices button {
-  background: var(--studio-panel);
-  color: var(--studio-text);
-  border-color: var(--studio-control-line);
-}
-
-html[data-theme="dark"] .cake-customizer
-.choices button[aria-pressed="true"] {
-  background: var(--studio-accent);
-  color: #241916;
-  border-color: var(--studio-accent);
-}
-
-/* Preserve the true icing swatch colours.
-   These override the older swatch rules using !important. */
-
-html[data-theme="dark"] .cake-customizer .swatches button {
-  background: transparent !important;
-  color: var(--studio-muted) !important;
-}
-
-html[data-theme="dark"] .cake-customizer
-.swatches button[aria-pressed="true"] {
-  background: var(--studio-raised) !important;
-  color: var(--studio-text) !important;
-}
-
-html[data-theme="dark"] .cake-customizer .swatches i {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-}
-
-html[data-theme="dark"] .cake-customizer
-.swatches button[aria-pressed="true"] i {
-  outline-color: var(--studio-accent);
-}
-
-/* Preview toolbar */
-
-html[data-theme="dark"] .cake-customizer .studio-tools button {
-  background: var(--studio-panel);
-  color: var(--studio-text);
-  border-color: var(--studio-control-line);
-}
-
-html[data-theme="dark"] .cake-customizer
-.studio-tools button[aria-pressed="true"],
-html[data-theme="dark"] .cake-customizer
-.studio-tools .studio-finish {
-  background: var(--studio-accent);
-  color: #241916;
-  border-color: var(--studio-accent);
-}
-
-html[data-theme="dark"] .cake-customizer
-.studio-tools button:disabled {
-  background: var(--studio-panel);
-  color: var(--studio-muted);
-  border-color: var(--studio-line);
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* Flavour and colour editor panels */
-
-html[data-theme="dark"] .cake-customizer .appearance-studio {
-  color: var(--studio-text);
-}
-
-html[data-theme="dark"] .cake-customizer .flavour-edit {
-  background: var(--studio-panel);
-  color: var(--studio-text);
-  border-color: var(--studio-line);
-  border-top-color: var(--flavour-accent, #d5aa78);
-}
-
-html[data-theme="dark"] .cake-customizer .colour-editor {
-  background: var(--studio-panel);
-  color: var(--studio-text);
-  border-color: var(--studio-line);
-}
-
-/* Cover descriptive copy without changing palette chips. */
-
-html[data-theme="dark"] .cake-customizer
-.appearance-studio :is(p, small, label, figcaption) {
-  color: var(--studio-muted);
-}
-
-html[data-theme="dark"] .cake-customizer
-.appearance-studio :is(h2, h3, summary) {
-  color: var(--studio-text);
-}
-
-html[data-theme="dark"] .cake-customizer
-.appearance-studio .appearance-eyebrow {
-  color: #d5aa78;
-}
-
-html[data-theme="dark"] .cake-customizer
-.appearance-studio :is(details, summary) {
-  border-color: var(--studio-line);
-}
-
-html[data-theme="dark"] .cake-customizer
-.appearance-studio summary:hover {
-  color: var(--studio-accent);
-}
-
-/* Flavour cards, category filters and palette actions */
-
-html[data-theme="dark"] .cake-customizer
-.appearance-studio button {
-  background: var(--studio-raised);
-  color: var(--studio-text);
-  border-color: var(--studio-control-line);
-}
-
-html[data-theme="dark"] .cake-customizer
-.appearance-studio button[aria-pressed="true"] {
-  background: #443225;
-  color: var(--studio-text);
-  border-color: var(--studio-accent);
-}
-
-html[data-theme="dark"] .cake-customizer
-.appearance-studio button[aria-pressed="true"] :is(small, span) {
-  color: inherit;
-}
-
-html[data-theme="dark"] .cake-customizer
-.appearance-studio button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* Native dropdowns, search, writing and share-link fields */
-
-html[data-theme="dark"] .cake-customizer :is(
-  select,
-  textarea,
-  input:not([type="color"]):not([type="checkbox"]):not([type="radio"])
-) {
-  background: var(--studio-panel);
-  color: var(--studio-text);
-  border-color: var(--studio-control-line);
-  color-scheme: dark;
-}
-
-html[data-theme="dark"] .cake-customizer :is(
-  input,
-  textarea
-)::placeholder {
-  color: #b7a593;
-  opacity: 1;
-}
-
-html[data-theme="dark"] .cake-customizer select option {
-  background: var(--studio-panel);
-  color: var(--studio-text);
-}
-
-html[data-theme="dark"] .cake-customizer input[type="color"] {
-  background: var(--studio-raised);
-  border-color: var(--studio-control-line);
-  color-scheme: dark;
-}
-
-html[data-theme="dark"] .cake-customizer #cake-message {
-  background: transparent;
-  color: var(--studio-text);
-  border-bottom-color: var(--studio-control-line);
-}
-
-/* Itemised estimate */
-
-html[data-theme="dark"] .cake-customizer .cake-price {
-  background: var(--studio-panel);
-  color: var(--studio-text);
-  border-color: var(--studio-line);
-}
-
-html[data-theme="dark"] .cake-customizer :is(
-  .cake-price__heading,
-  .cake-price__total
-) {
-  border-color: var(--studio-line);
-}
-
-html[data-theme="dark"] .cake-customizer
-.cake-price__heading > :last-child {
-  color: #d5aa78;
-}
-
-html[data-theme="dark"] .cake-customizer .cake-price__lines dt {
-  color: var(--studio-muted);
-}
-
-html[data-theme="dark"] .cake-customizer :is(
-  .cake-price__lines dd,
-  .cake-price__total strong
-) {
-  color: var(--studio-text);
-}
-
-html[data-theme="dark"] .cake-customizer .cake-price > p {
-  color: var(--studio-muted);
-}
-
-/* Main enquiry action */
-
-html[data-theme="dark"] .cake-customizer .cta {
-  background: var(--studio-accent);
-  color: #241916;
-}
-
-html[data-theme="dark"] .cake-customizer .cta:hover {
-  background: #f1d5b4;
-}
-
-/* Clear keyboard focus throughout the studio */
-
-html[data-theme="dark"] .cake-customizer
-:is(button, a, input, select, textarea, summary):focus-visible {
-  outline: 2px solid #e7bd8b;
-  outline-offset: 4px;
-}
-
-@media (hover: hover) {
-  html[data-theme="dark"] .cake-customizer
-  .choices:not(.swatches) button:not([aria-pressed="true"]):hover,
-  html[data-theme="dark"] .cake-customizer
-  .studio-tools button:not(:disabled):not([aria-pressed="true"]):not(.studio-finish):hover,
-  html[data-theme="dark"] .cake-customizer
-  .appearance-studio button:not(:disabled):not([aria-pressed="true"]):hover {
-    background: #403025;
-    border-color: var(--studio-accent);
-    color: var(--studio-text);
-  }
-}
-
-/* =========================================================
-   AFTER-HOURS — FLAVOURS
-   ========================================================= */
-
-html[data-theme="dark"] .menu {
-  background: var(--theme-background);
+/* The three featured cakes have their own after-hours lighting. */
+:root[data-theme="dark"] .hero {
+  --wash: #211721;
+  --lit: #654053;
+  --floor: #503041;
+  --feature: #ffb6cc;
   color: var(--theme-text);
 }
+:root[data-theme="dark"] .hero[data-feature="fig-leaf"] {
+  --wash: #17201e;
+  --lit: #415644;
+  --floor: #35483b;
+  --feature: #d1e5ad;
+}
+:root[data-theme="dark"] .hero[data-feature="violet-milk"] {
+  --wash: #211b2b;
+  --lit: #514267;
+  --floor: #493950;
+  --feature: #dec6ff;
+}
+:root[data-theme="dark"] .hero::before {
+  background: radial-gradient(ellipse at 76% 42%, var(--lit), transparent 55%);
+}
+:root[data-theme="dark"] .hero::after {
+  background: linear-gradient(165deg, transparent, var(--floor) 75%), var(--floor);
+}
+:root[data-theme="dark"] .hero .hero-copy > p { color: var(--theme-muted); }
+:root[data-theme="dark"] .hero .pill-dark { background: var(--feature); color: var(--theme-action-text); }
+:root[data-theme="dark"] .hero .pill-dark:hover { background: var(--theme-text); }
+:root[data-theme="dark"] .hero-visual::before { background: #0e0a1066; }
+:root[data-theme="dark"] #cake-scroll-story {
+  --assembly-background: var(--theme-section);
+  --assembly-ink: var(--theme-text);
+  --assembly-light: #523847;
+  --assembly-mid: #2f232e;
+  --assembly-edge: var(--theme-background);
+  --assembly-muted: var(--theme-muted);
+  --assembly-accent: var(--theme-rose);
+  --assembly-link: var(--night-highlight);
+  --assembly-watermark: var(--theme-accent);
+  --assembly-shadow: #09070b;
+  --assembly-track: var(--theme-control-border);
+}
+:root[data-theme="dark"] .atelier { background: var(--theme-section); }
+:root[data-theme="dark"] .atelier-heading h2 em,
+:root[data-theme="dark"] .atelier-chapter-num { color: var(--theme-rose); }
+:root[data-theme="dark"] .atelier-heading p,
+:root[data-theme="dark"] .atelier-chapter p { color: var(--theme-muted); }
+:root[data-theme="dark"] .atelier-chapter { border-color: var(--theme-border); }
+:root[data-theme="dark"] .atelier-chapter:not(.is-current) { opacity: .86; }
+:root[data-theme="dark"] .atelier-frame { background: radial-gradient(ellipse at 50% 45%, #4f3544, #241b26); }
+:root[data-theme="dark"] .atelier-meter { background: var(--theme-border); }
+:root[data-theme="dark"] #atelier-meter-fill { background: var(--theme-accent); }
 
-html[data-theme="dark"] .menu :is(h1, h2) {
+/* Tinted stages carry the artwork colours through cards, dialogs and the brief. */
+:root[data-theme="dark"] :is(.cake-image, .cake-dialog .dialog-img, #inspiration-gallery .inspiration-slide,
+  .enquiry-cake-preview img, .enquiry-favourite img) {
+  background: var(--night-stage);
+  background: radial-gradient(ellipse at 50% 40%,
+    color-mix(in srgb, var(--tone, #d59cae) 26%, var(--night-stage)),
+    color-mix(in srgb, var(--tone, #d59cae) 7%, var(--theme-background)) 96%);
+}
+:root[data-theme="dark"] .collection,
+:root[data-theme="dark"] .collection-sequence__stage { background: var(--theme-background); }
+:root[data-theme="dark"] :is(.filters button, .collection-tools__saved, .collection-save,
+  .cake-card .round-arrow, .dialog-close) {
+  border-color: var(--theme-control-border);
   color: var(--theme-text);
 }
-
-html[data-theme="dark"] .menu :is(h1, h2) em {
-  color: var(--theme-rose);
+:root[data-theme="dark"] .filters button span { color: inherit; opacity: 1; }
+:root[data-theme="dark"] :is(.filters button.active, .collection-tools__saved[aria-pressed="true"],
+  .collection-save[aria-pressed="true"], .cake-card.is-saved .round-arrow, .cake-card:hover .round-arrow) {
+  background: var(--theme-action-background);
+  border-color: var(--theme-action-background);
+  color: var(--theme-action-text);
 }
+:root[data-theme="dark"] .dialog-close { background: var(--theme-raised); border: 1px solid var(--theme-control-border); }
+:root[data-theme="dark"] .cake-dialog::backdrop { background: rgb(12 8 14 / 80%); }
+:root[data-theme="dark"] .dialog-details > p { color: var(--theme-muted); }
 
-html[data-theme="dark"] .menu-intro p {
-  color: var(--theme-muted);
-}
-
-html[data-theme="dark"] .menu-aside {
-  color: var(--theme-muted);
-  border-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .menu-board {
+/* Menu swatches keep their individual pigments in both modes. */
+:root[data-theme="dark"] .menu {
   background: var(--theme-section);
-  color: var(--theme-text);
-
-  border: 1px solid var(--theme-border);
-  border-top: 2px solid var(--theme-accent);
-
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  --flavour-ink: var(--theme-text);
+  --flavour-paper: var(--theme-surface);
+  --flavour-line: var(--theme-border);
+  --flavour-rose: var(--theme-rose);
 }
-
-/* Cream / dry cake categories */
-
-html[data-theme="dark"] .menu-switch {
-  flex-wrap: wrap;
-  border-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .menu-switch button {
-  background: transparent;
-  color: var(--theme-muted);
-  border-color: var(--theme-control-border);
-
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
-}
-
-html[data-theme="dark"] .menu-switch button.selected,
-html[data-theme="dark"] .menu-switch button[aria-pressed="true"] {
-  background: var(--theme-action-background);
-  color: var(--theme-action-text);
-  border-color: var(--theme-action-background);
-}
-
-/* Full-width, quietly interactive menu rows */
-
-html[data-theme="dark"] #menu-list .flavour-choice {
-  appearance: none;
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto 32px;
-  align-items: center;
-  gap: 16px;
-
-  width: 100%;
-  min-height: 78px;
-  margin: 0;
-  padding: 18px 12px;
-
-  background: transparent;
-  color: var(--theme-text);
-  border: 0;
-  border-bottom: 1px solid var(--theme-border);
-  border-radius: 0;
-
-  text-align: left;
-  cursor: pointer;
-
-  transition:
-    background-color 180ms ease,
-    box-shadow 180ms ease;
-}
-
-html[data-theme="dark"] #menu-list .menu-count {
-  color: var(--theme-muted);
-  font-size: 10px;
-}
-
-html[data-theme="dark"] #menu-list .menu-name {
-  min-width: 0;
-  color: var(--theme-text);
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: clamp(24px, 2.2vw, 32px);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-html[data-theme="dark"] #menu-list .menu-price {
-  color: var(--theme-muted);
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-html[data-theme="dark"] #menu-list .flavour-choice__mark {
-  display: grid;
-  place-items: center;
-
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--theme-control-border);
-  border-radius: 50%;
-
-  background: transparent;
-  color: var(--theme-accent);
-  font: 400 18px/1 'DM Sans', sans-serif;
-
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
-}
-
-html[data-theme="dark"] #menu-list
-.flavour-choice[aria-pressed="true"] {
-  background: var(--theme-raised);
-  box-shadow: inset 2px 0 0 var(--theme-accent);
-}
-
-html[data-theme="dark"] #menu-list
-.flavour-choice[aria-pressed="true"] .menu-price {
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] #menu-list
-.flavour-choice[aria-pressed="true"] .flavour-choice__mark {
-  background: var(--theme-action-background);
-  color: var(--theme-action-text);
-  border-color: var(--theme-action-background);
-}
-
-html[data-theme="dark"] #menu-list .flavour-choice:focus-visible {
-  position: relative;
-  z-index: 1;
-  outline: 2px solid var(--theme-focus);
-  outline-offset: -2px;
-}
-
-/* Selected flavour summary */
-
-html[data-theme="dark"] .menu .flavour-selection {
-  margin-top: 28px;
-  padding: 24px;
-
+:root[data-theme="dark"] .menu .menu-board {
   background: var(--theme-surface);
-  color: var(--theme-text);
-  border: 1px solid var(--theme-border);
+  border-color: var(--theme-border);
+  box-shadow: 0 15px 45px -30px #08050a;
 }
-
-html[data-theme="dark"] .menu .flavour-selection__label {
-  margin: 0 0 10px;
-  color: var(--theme-accent);
-  font: 500 10px/1.6 'DM Mono', monospace;
-  letter-spacing: 0.14em;
-}
-
-html[data-theme="dark"] .menu .flavour-selection__name {
-  margin: 0 0 12px;
-  color: var(--theme-text);
-  font: 400 clamp(28px, 3vw, 38px)/1.1
-    'Instrument Serif', Georgia, serif;
-}
-
-html[data-theme="dark"] .menu .flavour-selection__note,
-html[data-theme="dark"] .menu .menu-footnote {
-  color: var(--theme-muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-html[data-theme="dark"] .menu .flavour-selection__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 44px;
-  margin-top: 12px;
-  padding: 12px 18px;
-
-  background: var(--theme-action-background);
-  color: var(--theme-action-text);
-  border: 1px solid var(--theme-action-background);
-  border-radius: 3px;
-
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-/* =========================================================
-   AFTER-HOURS — COLLECTION FILTER CONTRAST
-   ========================================================= */
-
-html[data-theme="dark"] .filters button {
-  background: transparent;
-  color: var(--theme-muted);
-  border-color: var(--theme-control-border);
-}
-
-html[data-theme="dark"] .filters button:is(
-  .selected,
-  .active,
-  .is-active,
-  [aria-pressed="true"],
-  [aria-selected="true"]
-) {
+:root[data-theme="dark"] .menu :is(.menu-aside, .menu-footnote) { color: var(--theme-muted); border-color: var(--theme-border); }
+:root[data-theme="dark"] .menu .menu-switch button { color: var(--theme-text); border-color: var(--theme-control-border); }
+:root[data-theme="dark"] .menu .menu-switch button[aria-pressed="true"],
+:root[data-theme="dark"] .menu #menu-list .flavour-choice[aria-pressed="true"] .flavour-choice__mark,
+:root[data-theme="dark"] .menu #menu-list .flavour-selection__link {
   background: var(--theme-action-background);
   color: var(--theme-action-text);
   border-color: var(--theme-action-background);
 }
+:root[data-theme="dark"] .menu #menu-list .menu-price { color: var(--theme-muted); }
+:root[data-theme="dark"] .menu #menu-list .flavour-choice__mark { color: var(--theme-accent); border-color: var(--theme-control-border); }
+:root[data-theme="dark"] .menu #menu-list .flavour-choice::before { background: linear-gradient(100deg, #f3adbf17, transparent); }
+:root[data-theme="dark"] .menu #menu-list .flavour-choice[aria-pressed="true"] { border-color: var(--theme-rose); }
+:root[data-theme="dark"] .menu #menu-list .flavour-selection { background: var(--theme-raised); }
+:root[data-theme="dark"] .flavour-samples { color: var(--theme-muted); }
+:root[data-theme="dark"] .cake-customizer .palette-chip i { outline: 1px solid #ffffff36; }
+:root[data-theme="dark"] .flavour-samples span::before { box-shadow: inset 0 0 0 1px #ffffff36; }
 
-html[data-theme="dark"] .filters button span {
-  color: inherit;
-  opacity: 1;
+/* Studio lighting is outside the cake canvas so a saved design keeps its colours. */
+:root[data-theme="dark"] .cake-customizer {
+  --studio-bg: var(--theme-background);
+  --studio-paper: var(--theme-surface);
+  --studio-ink: var(--theme-text);
+  --studio-rose: var(--theme-rose);
+  --studio-line: var(--theme-border);
+  --studio-muted: var(--theme-muted);
 }
+:root[data-theme="dark"] .cake-customizer .art {
+  background: radial-gradient(ellipse at 52% 44%, #483342 0%, #2a202b 54%, var(--studio-bg) 88%);
+}
+:root[data-theme="dark"] .cake-customizer :is(.flavour-edit, .cake-price, .colour-editor) {
+  background: var(--studio-paper);
+  border-color: var(--studio-line);
+  color: var(--studio-ink);
+}
+:root[data-theme="dark"] .cake-customizer .flavour-edit { border-top-color: var(--flavour-accent, var(--studio-rose)); }
+:root[data-theme="dark"] .cake-customizer .cake-price::before { background: var(--studio-rose); }
+:root[data-theme="dark"] .cake-customizer :is(.flavour-browser, .flavour-palette, .studio-tools,
+  .cake-price__heading, .cake-price__total, .colour-editor__row) { border-color: var(--studio-line); }
+:root[data-theme="dark"] .cake-customizer :is(.text-button, .save-status, .studio-hint,
+  .flavour-edit__price, .appearance-note, .appearance-feedback, .flavour-card__category,
+  .flavour-card__price, .colour-editor__value, .palette-chip, .cake-price > p, .cake-price__lines dt) {
+  color: var(--studio-muted);
+}
+:root[data-theme="dark"] .cake-customizer :is(.kicker, .index, .appearance-eyebrow,
+  .cake-price__heading > :last-child, .text-button:hover) { color: var(--studio-rose); }
+:root[data-theme="dark"] .cake-customizer :is(.appearance-studio summary, .cake-price__lines dd) { color: var(--studio-ink); }
+:root[data-theme="dark"] .cake-customizer :is(.choices button, .studio-tools button, .flavour-card,
+  .flavour-browser__filters button, .colour-editor__reset, .colour-editor__inputs select, .colour-editor__inputs input),
+:root[data-theme="dark"] .cake-customizer :is(#studio-flavour-search, #cake-message, #share-url) {
+  color: var(--studio-ink);
+  background-color: var(--theme-section);
+  border-color: var(--theme-control-border);
+}
+:root[data-theme="dark"] .cake-customizer :is(#cake-message, #share-url) { background-color: transparent; }
+:root[data-theme="dark"] .cake-customizer :is(.choices:not(.swatches) button[aria-pressed="true"],
+  .studio-tools button[aria-pressed="true"], .studio-tools .studio-finish,
+  .flavour-browser__filters button[aria-pressed="true"], .cta, .flavour-palette__apply) {
+  background: var(--theme-action-background);
+  color: var(--theme-action-text);
+  border-color: var(--theme-action-background);
+}
+:root[data-theme="dark"] .cake-customizer .flavour-card[aria-pressed="true"],
+:root[data-theme="dark"] .cake-customizer .swatches button[aria-pressed="true"] {
+  background: var(--theme-raised);
+  border-color: var(--theme-accent);
+  color: var(--theme-text);
+}
+:root[data-theme="dark"] .cake-customizer .palette-chip { font-size: .76rem; }
+:root[data-theme="dark"] .cake-customizer .swatches button[aria-pressed="true"] i { outline-color: var(--theme-text); }
+:root[data-theme="dark"] .cake-customizer .flavour-browser__list { scrollbar-color: var(--theme-control-border) var(--theme-surface); }
+:root[data-theme="dark"] .cake-customizer input::placeholder { color: var(--theme-muted); opacity: 1; }
 
-/* Restrained hover feedback */
+/* The brief uses the same surfaces for every step, including its final text view. */
+:root[data-theme="dark"] #cake-studio { background: var(--theme-section); color: var(--theme-text); }
+:root[data-theme="dark"] #cake-studio .studio-panel {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 20px 70px -50px #08050a;
+}
+:root[data-theme="dark"] #cake-studio :is(.studio-disclaimer, .studio-footnote, .studio-step > p,
+  .studio-field small, .studio-summary, .studio-back, #brief-status) { color: var(--theme-muted); }
+:root[data-theme="dark"] #cake-studio .studio-topline { color: var(--theme-rose); }
+:root[data-theme="dark"] #cake-studio .studio-progress { background: var(--theme-border); }
+:root[data-theme="dark"] #cake-studio .studio-progress span { background: var(--theme-accent); }
+:root[data-theme="dark"] #cake-studio :is(.studio-chip > span, .studio-style > span,
+  .studio-field input, .studio-field textarea, .studio-field select, .enquiry-favourite),
+:root[data-theme="dark"] #cake-studio #enquiry-cake-picker select {
+  background-color: var(--theme-section);
+  color: var(--theme-text);
+  border-color: var(--theme-control-border);
+}
+:root[data-theme="dark"] #cake-studio :is(.studio-chip, .studio-style) input:checked + span,
+:root[data-theme="dark"] #cake-studio .studio-next {
+  background: var(--theme-action-background);
+  color: var(--theme-action-text);
+  border-color: var(--theme-action-background);
+}
+:root[data-theme="dark"] #cake-studio .studio-field ::placeholder { color: var(--theme-muted); opacity: 1; }
+:root[data-theme="dark"] #cake-studio .studio-summary,
+:root[data-theme="dark"] #cake-studio .enquiry-favourite:has(input:checked) {
+  background: var(--theme-raised);
+  border-color: var(--theme-accent);
+}
+:root[data-theme="dark"] #cake-studio .studio-summary strong { color: var(--theme-text); }
+:root[data-theme="dark"] .enquiry-cake-error { color: var(--night-error); border-color: currentColor; background: #3d252d; }
+:root[data-theme="dark"] :is(select option, optgroup) { background: var(--theme-surface); color: var(--theme-text); }
+:root[data-theme="dark"] :is(button, a, input, select, summary, textarea):focus-visible,
+:root[data-theme="dark"] #cake-studio :is(.studio-style, .studio-chip) input:focus-visible + span {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 3px;
+}
 
 @media (hover: hover) {
-  html[data-theme="dark"] #menu-list .flavour-choice:hover {
-    background: var(--theme-raised);
-  }
-
-  html[data-theme="dark"] .menu-switch button:hover,
-  html[data-theme="dark"] .filters button:hover {
+  :root[data-theme="dark"] .filters button:not(.active):hover,
+  :root[data-theme="dark"] .menu .menu-switch button:not(.selected):hover,
+  :root[data-theme="dark"] .cake-customizer .choices button:not([aria-pressed="true"]):hover,
+  :root[data-theme="dark"] .cake-customizer .studio-tools button:not(:disabled):not([aria-pressed="true"]):not(.studio-finish):hover,
+  :root[data-theme="dark"] .cake-customizer .flavour-card:hover,
+  :root[data-theme="dark"] #cake-studio .studio-chip input:not(:checked) + span:hover {
     background: var(--theme-raised);
     color: var(--theme-text);
     border-color: var(--theme-accent);
   }
-
-  html[data-theme="dark"] .menu-switch button.selected:hover,
-  html[data-theme="dark"] .menu-switch
-  button[aria-pressed="true"]:hover,
-  html[data-theme="dark"] .filters button:is(
-    .selected,
-    .active,
-    .is-active,
-    [aria-pressed="true"],
-    [aria-selected="true"]
-  ):hover {
-    background: var(--theme-action-background);
-    color: var(--theme-action-text);
-  }
-
-  html[data-theme="dark"] .menu .flavour-selection__link:hover {
-    background: #f1d5b4;
-    border-color: #f1d5b4;
-  }
-}
-
-@media (max-width: 480px) {
-  html[data-theme="dark"] #menu-list .flavour-choice {
-    grid-template-columns: 18px minmax(0, 1fr) auto 28px;
-    gap: 9px;
-    padding: 16px 8px;
-  }
-
-  html[data-theme="dark"] #menu-list .menu-name {
-    font-size: 24px;
-  }
-
-  html[data-theme="dark"] #menu-list .menu-price {
-    font-size: 12px;
-  }
-
-  html[data-theme="dark"] #menu-list .flavour-choice__mark {
-    width: 28px;
-    height: 28px;
-  }
-
-  html[data-theme="dark"] .menu .flavour-selection {
-    padding: 20px;
-  }
-}
-
-/* =========================================================
-   AFTER-HOURS — ENQUIRY AND CONSULTATION
-   ========================================================= */
-
-/* Avoid affecting the cake designer's nested .studio element. */
-html[data-theme="dark"] .studio:has(.studio-grid),
-html[data-theme="dark"] .contact {
-  background: var(--theme-background);
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] .studio-intro :is(h1, h2),
-html[data-theme="dark"] .contact :is(h1, h2) {
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] .studio-intro :is(h1, h2) em,
-html[data-theme="dark"] .contact :is(h1, h2) em {
-  color: var(--theme-rose);
-}
-
-html[data-theme="dark"]
-.studio-intro > p:not(.studio-disclaimer),
-html[data-theme="dark"] .studio-disclaimer,
-html[data-theme="dark"] .contact p {
-  color: var(--theme-muted);
-}
-
-/* The consultation panel */
-
-html[data-theme="dark"] .studio-panel {
-  background: var(--theme-section);
-  color: var(--theme-text);
-
-  border: 1px solid var(--theme-border);
-  border-top: 2px solid var(--theme-accent);
-
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
-}
-
-html[data-theme="dark"] .studio-topline {
-  color: var(--theme-accent);
-}
-
-html[data-theme="dark"] .studio-progress {
-  background: var(--theme-border);
-}
-
-html[data-theme="dark"] .studio-progress span {
-  background: var(--theme-accent);
-}
-
-html[data-theme="dark"] .studio-step legend {
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] .studio-step > p,
-html[data-theme="dark"] .studio-footnote {
-  color: var(--theme-muted);
-}
-
-/* Occasion choices */
-
-html[data-theme="dark"] .studio-chip span {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-control-border);
-}
-
-html[data-theme="dark"] .studio-chip input:checked + span {
-  background: var(--theme-action-background);
-  color: var(--theme-action-text);
-  border-color: var(--theme-action-background);
-}
-
-html[data-theme="dark"] .studio-chip input:focus-visible + span,
-html[data-theme="dark"] .studio-style input:focus-visible + span {
-  outline: 2px solid var(--theme-focus);
-  outline-offset: 3px;
-}
-
-html[data-theme="dark"] .studio-chip input:disabled + span {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* Labels, dates, dropdowns and message fields */
-
-html[data-theme="dark"] .studio-field {
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] .studio-field small {
-  color: var(--theme-muted);
-}
-
-html[data-theme="dark"]
-.studio-field :is(input, select, textarea) {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-control-border);
-  color-scheme: dark;
-  caret-color: var(--theme-accent);
-
-  /* Keep mobile inputs comfortably readable. */
-  font-size: 16px;
-}
-
-html[data-theme="dark"]
-.studio-field :is(input, textarea)::placeholder {
-  color: #b7a593;
-  opacity: 1;
-}
-
-html[data-theme="dark"] .studio-field select option {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"]
-.studio-field :is(input, select, textarea):focus-visible {
-  outline: 2px solid var(--theme-focus);
-  outline-offset: 3px;
-}
-
-html[data-theme="dark"]
-.studio-field :is(input, select, textarea):user-invalid,
-html[data-theme="dark"]
-.studio-field :is(input, select, textarea)[aria-invalid="true"] {
-  border-color: #efa49a;
-}
-
-html[data-theme="dark"]
-.studio-field :is(input, select, textarea):disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-/* Cake inspiration cards — photographs remain unchanged. */
-
-html[data-theme="dark"] .studio-style > span {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .studio-style b {
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] .studio-style input:checked + span {
-  background: var(--theme-raised);
-  border-color: var(--theme-accent);
-}
-
-/* Review summary */
-
-html[data-theme="dark"] .studio-summary {
-  background: var(--theme-surface);
-  color: var(--theme-muted);
-  border-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .studio-summary strong {
-  color: var(--theme-text);
-}
-
-/* Form navigation */
-
-html[data-theme="dark"] .studio-back {
-  color: var(--theme-muted);
-}
-
-html[data-theme="dark"] .studio-next {
-  background: var(--theme-action-background);
-  color: var(--theme-action-text);
-}
-
-html[data-theme="dark"] .studio-next:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-}
-
-html[data-theme="dark"]
-.studio-actions button:focus-visible {
-  outline: 2px solid var(--theme-focus);
-  outline-offset: 4px;
-}
-
-/* Older contact form, if still used */
-
-html[data-theme="dark"] .contact-number {
-  color: var(--theme-text);
-  border-color: var(--theme-control-border);
-}
-
-html[data-theme="dark"] .enquiry-form label {
-  color: var(--theme-muted);
-}
-
-html[data-theme="dark"]
-.enquiry-form :is(input, textarea, select) {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-control-border);
-  color-scheme: dark;
-}
-
-html[data-theme="dark"] .enquiry-form select option {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"]
-.enquiry-form :is(input, textarea)::placeholder {
-  color: #b7a593;
-}
-
-html[data-theme="dark"]
-.enquiry-form :is(input, textarea, select):focus-visible {
-  outline: 2px solid var(--theme-focus);
-  outline-offset: 3px;
-}
-
-html[data-theme="dark"] .enquiry-form button {
-  background: var(--theme-action-background);
-  color: var(--theme-action-text);
-}
-
-@media (hover: hover) {
-  html[data-theme="dark"]
-  .studio-chip:hover input:not(:checked):not(:disabled) + span {
-    background: var(--theme-raised);
-    border-color: var(--theme-accent);
-  }
-
-  html[data-theme="dark"]
-  .studio-style:hover > span {
-    border-color: var(--theme-accent);
-  }
-
-  html[data-theme="dark"] .studio-back:hover {
-    color: var(--theme-accent);
-  }
-
-  html[data-theme="dark"] .studio-next:not(:disabled):hover {
-    background: #f1d5b4;
-    color: var(--theme-action-text);
-  }
-}
-
-/* =========================================================
-   AFTER-HOURS — HOME ATELIER
-   ========================================================= */
-
-html[data-theme="dark"] .atelier {
-  background: var(--theme-section);
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] .atelier-heading h2,
-html[data-theme="dark"] .atelier-chapter h3 {
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] .atelier-heading h2 em,
-html[data-theme="dark"] .atelier-chapter h3 em {
-  color: var(--theme-rose);
-}
-
-html[data-theme="dark"] .atelier-heading p,
-html[data-theme="dark"] .atelier-chapter p {
-  color: var(--theme-muted);
-}
-
-html[data-theme="dark"] .atelier .eyebrow,
-html[data-theme="dark"] .atelier-chapter-num {
-  color: var(--theme-accent);
-}
-
-html[data-theme="dark"] .atelier-chapter {
-  border-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .atelier-frame {
-  background: #130f0d;
-  border-color: var(--theme-border);
-}
-
-/* Captions sit over photography, so retain their light colour. */
-html[data-theme="dark"] .atelier-image-footer {
-  color: #fff8ee;
-}
-
-html[data-theme="dark"] .atelier-meter {
-  background: var(--theme-border);
-}
-
-html[data-theme="dark"] #atelier-meter-fill {
-  background: var(--theme-accent);
-}
-
-html[data-theme="dark"] .atelier-chapter-link {
-  color: var(--theme-text);
-  border-color: var(--theme-control-border);
-}
-
-html[data-theme="dark"] .atelier-chapter-link:hover {
-  color: var(--theme-accent);
-  border-color: var(--theme-accent);
-}
-
-html[data-theme="dark"] .atelier-chapter-link:focus-visible {
-  outline: 2px solid var(--theme-focus);
-  outline-offset: 5px;
-}
-
-/* Enquiry page — after-hours theme */
-html[data-theme="dark"] #cake-studio {
-  background: #17120f;
-  color: #f5ebdd;
-}
-
-html[data-theme="dark"] #cake-studio .studio-panel {
-  background: #241c17;
-  color: #f5ebdd;
-  border: 1px solid #4b392e;
-  border-top: 2px solid #d5aa78;
-  box-shadow: 0 24px 70px rgb(0 0 0 / 18%);
-}
-
-html[data-theme="dark"] #cake-studio :is(
-  h1, legend, .studio-field, .studio-style b
-) {
-  color: #f5ebdd;
-}
-
-html[data-theme="dark"] #cake-studio h1 em {
-  color: #d8a397;
-}
-
-html[data-theme="dark"] #cake-studio :is(
-  .studio-intro > p,
-  .studio-step > p,
-  .studio-disclaimer,
-  .studio-footnote,
-  .studio-field small
-) {
-  color: #c9b9a7;
-}
-
-html[data-theme="dark"] #cake-studio :is(
-  .eyebrow, .studio-topline
-) {
-  color: #d5aa78;
-}
-
-html[data-theme="dark"] #cake-studio .studio-progress {
-  background: #4b392e;
-}
-
-html[data-theme="dark"] #cake-studio .studio-progress > span {
-  background: #d5aa78;
-}
-
-html[data-theme="dark"] #cake-studio .studio-chip > span,
-html[data-theme="dark"] #cake-studio .studio-style > span {
-  background: #2b211c;
-  color: #f5ebdd;
-  border-color: #947b66;
-}
-
-html[data-theme="dark"] #cake-studio
-.studio-chip input:checked + span {
-  background: #e8c49b;
-  border-color: #e8c49b;
-  color: #241916;
-}
-
-html[data-theme="dark"] #cake-studio
-.studio-style input:checked + span {
-  background: #352820;
-  border-color: #e8c49b;
-}
-
-html[data-theme="dark"] #cake-studio
-.studio-field :is(input, select, textarea) {
-  background: #2b211c;
-  color: #f5ebdd;
-  border-color: #947b66;
-  color-scheme: dark;
-  caret-color: #e8c49b;
-}
-
-html[data-theme="dark"] #cake-studio
-.studio-field :is(input, textarea)::placeholder {
-  color: #b7a593;
-  opacity: 1;
-}
-
-html[data-theme="dark"] #cake-studio :is(option, optgroup) {
-  background: #2b211c;
-  color: #f5ebdd;
-}
-
-html[data-theme="dark"] #cake-studio .studio-summary {
-  background: #30251e;
-  color: #c9b9a7;
-  border-color: #4b392e;
-}
-
-html[data-theme="dark"] #cake-studio .studio-summary strong {
-  color: #f5ebdd;
-}
-
-html[data-theme="dark"] #cake-studio .studio-next {
-  background: #e8c49b;
-  border-color: #e8c49b;
-  color: #241916;
-}
-
-html[data-theme="dark"] #cake-studio .studio-back {
-  color: #f5ebdd;
-}
-
-html[data-theme="dark"] #cake-studio
-:is(button, input, select, textarea, a):focus-visible,
-html[data-theme="dark"] #cake-studio
-:is(.studio-chip, .studio-style) input:focus-visible + span {
-  outline: 2px solid #e7bd8b;
-  outline-offset: 4px;
-}
-
-@media (hover: hover) {
-  html[data-theme="dark"] #cake-studio
-  .studio-chip input:not(:checked) + span:hover {
-    background: #352820;
-    border-color: #d5aa78;
-  }
-
-  html[data-theme="dark"] #cake-studio .studio-next:hover {
-    background: #f1d5b4;
-  }
+  :root[data-theme="dark"] .menu #menu-list .flavour-selection__link:hover,
+  :root[data-theme="dark"] .cake-customizer :is(.studio-tools .studio-finish, .flavour-palette__apply, .cta):hover,
+  :root[data-theme="dark"] #cake-studio .studio-next:hover { background: var(--night-highlight); color: var(--theme-action-text); }
 }

@@ -23,7 +23,7 @@ Start with the five HTML pages at the project root. Changes appear on refresh. R
 ## Project notes
 
 - The header and footer live directly in each HTML page. Keep the current navigation link unique in each menu. Shared navigation behaviour lives in `js/site.js`.
-- `js/features.js` keeps the optional after-hours theme off. Its styles and behaviour remain in `css/theme.css` and `js/theme-enabled.js`.
+- `js/features.js` applies the saved or system theme before the page is painted. The header switch and dark palette are in `css/theme.css` and `js/theme-enabled.js`.
 - `js/customizer.js` manages editing, undo, browser saves and links. `js/enquiry-cakes.js` loads the selected cake into the brief.
 - `art/render.py` is optional. The 17 collection renders and four assembly frames are already in `assets/`. The script can replace these files when run.
 - The tests use local files. See README.md for commands and the publishing checklist.
