@@ -1,0 +1,712 @@
+/* Rose Atelier — daylight */
+:root[data-atmosphere] {
+  --mood-bg: #fff9f3;
+  --mood-section: #f6e7e3;
+  --mood-surface: #fff9f3;
+  --mood-raised: #f4dce2;
+  --mood-ink: #491127;
+  --mood-muted: #70545b;
+  --mood-accent: #932040;
+  --mood-line: #dfcac8;
+  --mood-control: #9c737d;
+  --mood-glow: #efbeca;
+  --mood-footer: #421026;
+  --mood-on-footer: #edc2c7;
+  --mood-action: #491127;
+  --mood-on-action: #fff9f3;
+}
+
+/* Botanical — daylight */
+:root[data-atmosphere="botanical"] {
+  --mood-bg: #f3f5ed;
+  --mood-section: #e4eada;
+  --mood-surface: #fafbf5;
+  --mood-raised: #dae5cc;
+  --mood-ink: #243b2e;
+  --mood-muted: #526450;
+  --mood-accent: #365c3c;
+  --mood-line: #c1cebb;
+  --mood-control: #778b70;
+  --mood-glow: #cedbb0;
+  --mood-footer: #1a3025;
+  --mood-on-footer: #d5e1c9;
+  --mood-action: #365c3c;
+  --mood-on-action: #fafbf5;
+}
+
+/* Blue Hour — daylight */
+:root[data-atmosphere="blue"] {
+  --mood-bg: #f0f3fa;
+  --mood-section: #e2e8f4;
+  --mood-surface: #f8faff;
+  --mood-raised: #dce4f5;
+  --mood-ink: #23304f;
+  --mood-muted: #53627e;
+  --mood-accent: #344d85;
+  --mood-line: #c4cde0;
+  --mood-control: #7a87a5;
+  --mood-glow: #c7d5f0;
+  --mood-footer: #18233e;
+  --mood-on-footer: #d1dcef;
+  --mood-action: #344d85;
+  --mood-on-action: #f8faff;
+}
+
+/* Rose Atelier — after hours */
+:root[data-atmosphere][data-theme="dark"] {
+  --mood-bg: #171219;
+  --mood-section: #211a22;
+  --mood-surface: #29212a;
+  --mood-raised: #392b37;
+  --mood-ink: #fff2e9;
+  --mood-muted: #d6bdc9;
+  --mood-accent: #f3adbf;
+  --mood-line: #513e4c;
+  --mood-control: #977e8f;
+  --mood-glow: #553849;
+  --mood-footer: #100d12;
+  --mood-on-footer: #d6bdc9;
+  --mood-action: #f3b0c4;
+  --mood-on-action: #341627;
+}
+
+/* Botanical — after hours */
+:root[data-atmosphere="botanical"][data-theme="dark"] {
+  --mood-bg: #101a16;
+  --mood-section: #18251e;
+  --mood-surface: #213128;
+  --mood-raised: #304438;
+  --mood-ink: #f0f4e8;
+  --mood-muted: #c7d5bf;
+  --mood-accent: #c5daa1;
+  --mood-line: #415548;
+  --mood-control: #859c83;
+  --mood-glow: #3b5940;
+  --mood-footer: #0b120f;
+  --mood-on-footer: #c7d5bf;
+  --mood-action: #c5daa1;
+  --mood-on-action: #203020;
+}
+
+/* Blue Hour — after hours */
+:root[data-atmosphere="blue"][data-theme="dark"] {
+  --mood-bg: #111726;
+  --mood-section: #192238;
+  --mood-surface: #212d45;
+  --mood-raised: #303e59;
+  --mood-ink: #f2f3fd;
+  --mood-muted: #c3cde3;
+  --mood-accent: #bbcef9;
+  --mood-line: #40516e;
+  --mood-control: #8598b9;
+  --mood-glow: #3e5078;
+  --mood-footer: #0c111e;
+  --mood-on-footer: #c3cde3;
+  --mood-action: #bbcef9;
+  --mood-on-action: #1b2947;
+}
+
+/* Connect each atmosphere to the existing site theme. */
+:root[data-atmosphere] {
+  --theme-background: var(--mood-bg);
+  --theme-section: var(--mood-section);
+  --theme-surface: var(--mood-surface);
+  --theme-raised: var(--mood-raised);
+  --theme-text: var(--mood-ink);
+  --theme-muted: var(--mood-muted);
+  --theme-border: var(--mood-line);
+  --theme-control-border: var(--mood-control);
+  --theme-accent: var(--mood-accent);
+  --theme-rose: var(--mood-accent);
+  --theme-focus: var(--mood-accent);
+  --theme-action-background: var(--mood-action);
+  --theme-action-text: var(--mood-on-action);
+  --theme-header-glass:
+    color-mix(in srgb, var(--mood-bg) 94%, transparent);
+  --theme-footer-background: var(--mood-footer);
+  --theme-footer-text: var(--mood-on-footer);
+  --theme-footer-muted: var(--mood-on-footer);
+  --theme-footer-border: var(--mood-control);
+  --theme-selection-background: var(--mood-action);
+  --theme-selection-text: var(--mood-on-action);
+
+  --paper: var(--mood-surface);
+  --cream: var(--mood-bg);
+  --editorial: var(--mood-bg);
+  --ink: var(--mood-ink);
+  --muted: var(--mood-muted);
+  --rose: var(--mood-accent);
+  --line: var(--mood-line);
+  --night-highlight: var(--mood-ink);
+  --night-stage: var(--mood-raised);
+}
+
+:root[data-atmosphere][data-theme="dark"] .header .wordmark img {
+  content: url("../assets/mark-night.svg");
+}
+
+:root[data-atmosphere] :is(.menu, .atelier, #cake-studio) {
+  background: var(--mood-section);
+}
+
+:root[data-atmosphere] :is(
+  .atelier-chapter p,
+  .atelier-heading p,
+  .menu .menu-footnote,
+  .menu .menu-aside
+) {
+  color: var(--mood-muted);
+}
+
+:root[data-atmosphere] .atelier-chapter-num {
+  color: var(--mood-accent);
+}
+
+/* Homepage: coordinated light, backdrop and floor. */
+:root[data-atmosphere] .hero,
+:root[data-atmosphere] .hero[data-feature] {
+  --wash: var(--mood-section);
+  --floor: var(--mood-glow);
+  --lit: var(--mood-glow);
+  --feature: var(--mood-accent);
+}
+
+:root[data-atmosphere] .hero::before {
+  background:
+    radial-gradient(
+      ellipse at 76% 40%,
+      var(--mood-glow),
+      transparent 60%
+    );
+}
+
+:root[data-atmosphere="botanical"] .hero::before {
+  background:
+    linear-gradient(
+      116deg,
+      transparent 48%,
+      #aac28c13 49%,
+      #aac28c13 56%,
+      transparent 57%
+    ),
+    radial-gradient(
+      ellipse at 75% 30%,
+      var(--mood-glow),
+      transparent 64%
+    );
+}
+
+:root[data-atmosphere="blue"] .hero::before {
+  background:
+    radial-gradient(
+      circle at 78% 38%,
+      var(--mood-glow) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      110deg,
+      transparent 62%,
+      #9fb9ee16 62.1%,
+      transparent 62.3%
+    );
+}
+
+:root[data-atmosphere] .hero .hero-copy > p {
+  color: var(--mood-muted);
+}
+
+:root[data-atmosphere] .hero .pill-dark {
+  background: var(--mood-action);
+  color: var(--mood-on-action);
+}
+
+:root[data-atmosphere] .hero .pill-dark:hover {
+  background: var(--mood-ink);
+  color: var(--mood-bg);
+}
+
+/* Variables pass into the cake assembly's Shadow DOM. */
+:root[data-atmosphere] #cake-scroll-story {
+  --assembly-background: var(--mood-section);
+  --assembly-ink: var(--mood-ink);
+  --assembly-light: var(--mood-glow);
+  --assembly-mid: var(--mood-section);
+  --assembly-edge: var(--mood-bg);
+  --assembly-muted: var(--mood-muted);
+  --assembly-accent: var(--mood-accent);
+  --assembly-link: var(--mood-accent);
+  --assembly-watermark: var(--mood-accent);
+  --assembly-track: var(--mood-line);
+}
+
+/* Cake studio and gallery stages. */
+:root[data-atmosphere] .cake-customizer {
+  --studio-bg: var(--mood-bg);
+  --studio-paper: var(--mood-surface);
+  --studio-ink: var(--mood-ink);
+  --studio-muted: var(--mood-muted);
+  --studio-rose: var(--mood-accent);
+  --studio-line: var(--mood-line);
+}
+
+:root[data-atmosphere] :is(
+  .cake-customizer .art,
+  .atelier-frame
+) {
+  background:
+    radial-gradient(
+      ellipse at 52% 44%,
+      var(--mood-glow),
+      var(--mood-bg) 88%
+    );
+}
+
+:root[data-atmosphere] :is(
+  .cake-image,
+  .cake-dialog .dialog-img,
+  #inspiration-gallery .inspiration-slide,
+  .enquiry-cake-preview img,
+  .enquiry-favourite img
+) {
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      color-mix(
+        in srgb,
+        var(--tone, #d59cae) 20%,
+        var(--mood-raised)
+      ),
+      var(--mood-section)
+    );
+}
+
+:root[data-atmosphere] .menu #menu-list .flavour-selection {
+  background: var(--mood-raised);
+}
+
+/* Header control. */
+:root[data-atmosphere] .header .atmosphere-trigger {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 13px 'DM Sans', sans-serif;
+}
+
+.atmosphere-symbol {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid var(--mood-control);
+  background:
+    conic-gradient(
+      var(--mood-accent) 0 33%,
+      var(--mood-glow) 33% 66%,
+      var(--mood-bg) 66%
+    );
+}
+
+/* Atmosphere settings panel. */
+.atmosphere-panel {
+  position: fixed;
+  inset: 88px 20px auto auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(430px, calc(100vw - 32px));
+  max-height: calc(100dvh - 108px);
+  overflow: auto;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 90px #100b1838;
+}
+
+.atmosphere-panel::backdrop {
+  background: #100b182b;
+}
+
+.atmosphere-panel h2 {
+  margin: 8px 28px 12px 0;
+  font: 400 42px/1.05 'Instrument Serif', serif;
+  letter-spacing: -.025em;
+}
+
+.atmosphere-intro {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.atmosphere-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-size: 26px;
+}
+
+.atmosphere-options {
+  display: grid;
+  gap: 10px;
+}
+
+.atmosphere-option {
+  display: grid;
+  grid-template-columns: 84px 1fr 18px;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 7px 14px 7px 7px;
+  min-height: 102px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.atmosphere-option:hover {
+  border-color: var(--mood-control);
+}
+
+.atmosphere-option[aria-pressed="true"] {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 1px var(--rose);
+  background: var(--mood-raised);
+}
+
+.atmosphere-art {
+  display: grid;
+  place-items: center;
+  height: 86px;
+  border-radius: 6px;
+  background: radial-gradient(ellipse, #f4d6df, #ae748a);
+  overflow: hidden;
+}
+
+.atmosphere-option[data-mood="botanical"] .atmosphere-art {
+  background: radial-gradient(ellipse, #dce6bc, #759478);
+}
+
+.atmosphere-option[data-mood="blue"] .atmosphere-art {
+  background: radial-gradient(ellipse, #d1def4, #778fae);
+}
+
+.atmosphere-art img {
+  width: 100%;
+  height: 86px;
+  object-fit: contain;
+}
+
+.atmosphere-copy strong {
+  display: block;
+  font: 400 26px/1.12 'Instrument Serif', serif;
+}
+
+.atmosphere-copy small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.atmosphere-check {
+  color: var(--rose);
+  visibility: hidden;
+}
+
+.atmosphere-option[aria-pressed="true"] .atmosphere-check {
+  visibility: visible;
+}
+
+.atmosphere-lighting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 14px;
+}
+
+.atmosphere-lighting > div {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+}
+
+.atmosphere-lighting button {
+  min-height: 40px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 24px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 13px;
+}
+
+.atmosphere-lighting button[aria-pressed="true"] {
+  color: var(--mood-on-action);
+  background: var(--mood-action);
+}
+
+.atmosphere-status {
+  margin: 20px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Responsive header and panel. */
+@media (min-width: 1101px) and (max-width: 1400px) {
+  .header-inner {
+    gap: 14px;
+  }
+
+  .desktop-nav {
+    gap: 17px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header .atmosphere-trigger {
+    width: 44px;
+    padding: 0;
+  }
+
+  .atmosphere-trigger > span:last-child {
+    display: none;
+  }
+
+  .atmosphere-panel {
+    inset: 86px 16px auto auto;
+    padding: 22px;
+    max-height: calc(100dvh - 102px);
+  }
+}
+
+/* Respect the visitor's motion preference. */
+@media (prefers-reduced-motion: no-preference) {
+  .atmosphere-changing :is(
+    body,
+    .header,
+    .hero,
+    .atelier,
+    .menu,
+    .menu-board,
+    .cake-customizer,
+    .studio-panel,
+    .atmosphere-panel,
+    .atmosphere-option,
+    .footer
+  ) {
+    transition:
+      background-color 500ms ease,
+      color 350ms ease,
+      border-color 350ms ease;
+  }
+
+  .atmosphere-panel[open] {
+    animation: atmosphere-open 220ms ease-out;
+  }
+
+  @keyframes atmosphere-open {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Carry the atmosphere through the editable studio controls. */
+:root[data-atmosphere] .cake-customizer :is(
+  .flavour-edit,
+  .cake-price,
+  .colour-editor,
+  .flavour-card
+) {
+  background: var(--mood-surface);
+  color: var(--mood-ink);
+  border-color: var(--mood-line);
+}
+
+:root[data-atmosphere] .cake-customizer :is(
+  .flavour-card__category,
+  .flavour-card__price,
+  .colour-editor__value,
+  .flavour-edit__price,
+  .appearance-note,
+  .palette-chip
+) {
+  color: var(--mood-muted);
+}
+
+:root[data-atmosphere]
+  .cake-customizer
+  .flavour-card[aria-pressed="true"] {
+  background: var(--mood-raised);
+  border-color: var(--mood-accent);
+}
+
+@media (max-width: 500px) {
+  .header-inner {
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  .header .wordmark {
+    font-size: 1.8rem;
+  }
+}
+
+/* Automatic atmosphere: a gentle dissolve while browsing. */
+.atmosphere-trigger,
+.atmosphere-panel {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.atmosphere-dissolve::view-transition-group(root) {
+    animation: none;
+  }
+
+  html.atmosphere-dissolve::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+    z-index: 1;
+  }
+
+  html.atmosphere-dissolve::view-transition-new(root) {
+    animation: atmosphere-dissolve-in 1800ms ease-in-out both;
+    mix-blend-mode: normal;
+    z-index: 2;
+  }
+
+  html.atmosphere-dissolve::view-transition {
+    pointer-events: none;
+  }
+
+  html.atmosphere-dissolve *,
+  html.atmosphere-dissolve *::before,
+  html.atmosphere-dissolve *::after {
+    transition: none !important;
+  }
+
+  .atmosphere-changing :is(
+    body,
+    .header,
+    .hero,
+    .atelier,
+    .menu,
+    .menu-board,
+    .cake-customizer,
+    .studio-panel,
+    .footer
+  ) {
+    transition:
+      background-color 3700ms ease,
+      color 3700ms ease,
+      border-color 3700ms ease;
+  }
+
+  @keyframes atmosphere-dissolve-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Cocoa Studio — taupe, chocolate and muted copper. */
+:root[data-atmosphere="cocoa"] {
+  --mood-bg: #f6f0eb;
+  --mood-section: #e9ded4;
+  --mood-surface: #fcf7f1;
+  --mood-raised: #e3d2c4;
+  --mood-ink: #3b2822;
+  --mood-muted: #695347;
+  --mood-accent: #75482f;
+  --mood-line: #cfbbaa;
+  --mood-control: #8a6853;
+  --mood-glow: #d9b99e;
+  --mood-footer: #2c1d17;
+  --mood-on-footer: #e9d5c3;
+  --mood-action: #75482f;
+  --mood-on-action: #fcf7f1;
+}
+
+:root[data-atmosphere="cocoa"][data-theme="dark"] {
+  --mood-bg: #1c1613;
+  --mood-section: #28201b;
+  --mood-surface: #332822;
+  --mood-raised: #443329;
+  --mood-ink: #f8ede2;
+  --mood-muted: #dbc5b5;
+  --mood-accent: #dfb38e;
+  --mood-line: #5b4638;
+  --mood-control: #aa8b74;
+  --mood-glow: #654938;
+  --mood-footer: #120e0c;
+  --mood-on-footer: #dbc5b5;
+  --mood-action: #dfb38e;
+  --mood-on-action: #362015;
+}
+
+/* Apricot Glow — softened peach and terracotta. */
+:root[data-atmosphere="apricot"] {
+  --mood-bg: #fcf3e9;
+  --mood-section: #f4e3d3;
+  --mood-surface: #fff8ef;
+  --mood-raised: #efd7c2;
+  --mood-ink: #4c2b23;
+  --mood-muted: #795447;
+  --mood-accent: #92462e;
+  --mood-line: #d9bba3;
+  --mood-control: #956548;
+  --mood-glow: #edbc97;
+  --mood-footer: #38231b;
+  --mood-on-footer: #f0d1b9;
+  --mood-action: #92462e;
+  --mood-on-action: #fff8ef;
+}
+
+:root[data-atmosphere="apricot"][data-theme="dark"] {
+  --mood-bg: #211713;
+  --mood-section: #30211a;
+  --mood-surface: #3b2920;
+  --mood-raised: #4b3428;
+  --mood-ink: #fff1e4;
+  --mood-muted: #ebc6af;
+  --mood-accent: #ffc19b;
+  --mood-line: #674936;
+  --mood-control: #bd9072;
+  --mood-glow: #75472f;
+  --mood-footer: #160f0c;
+  --mood-on-footer: #ebc6af;
+  --mood-action: #ffc19b;
+  --mood-on-action: #43281c;
+}
