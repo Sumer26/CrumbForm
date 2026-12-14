@@ -137,21 +137,11 @@ const appearanceStudio = createAppearanceStudio(
     render();
   }
 );
-const sliceReveal = createSliceReveal(
-  toolbar,
-  () => state,
-  flavour => {
-    snapshot();
-
-    state = validate({
-      ...state,
-      flavour
-    });
-
-    saveFlavour(flavour);
-    render();
-  }
-);
+const sliceReveal = createSliceReveal(toolbar, () => state, {
+  host: $('.art'),
+  getScene: () => scene,
+  rotate: () => setView('rotate')
+});
 
 const pdfButton = document.createElement('button');
 pdfButton.type = 'button';

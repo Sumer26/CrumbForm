@@ -3,6 +3,7 @@ import { writingColour } from './lettering.js';
 import { outline } from './outline.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createCakeCutaway } from './cake-cutaway.js';
 
 export function createCakeScene(
   host,
@@ -1099,7 +1100,79 @@ export function createCakeScene(
     return canvas.toDataURL('image/png');
   }
 
-  return { update, view, capture };
+  let cutaway = null;
+let savedSliceView = null;
+
+function beginSlice(profile) {
+  if (cutaway || state.shape !== 'Round') return false;
+
+  savedSliceView = {
+    mode,
+    position: camera.position.clone(),
+    target: controls.target.clone(),
+    zoom: controls.enableZoom,
+    minDistance: controls.minDistance,
+    maxDistance: controls.maxDistance
+  };
+
+  transition = null;
+
+  mode = 'rotate';
+  host.dataset.mode = mode;
+
+  controls.enabled = true;
+  controls.enableZoom = true;
+  controls.minDistance = 4;
+  controls.maxDistance = 13;
+
+  cutaway = createCakeCutaway({
+    renderer,
+    scene,
+    cake,
+    decorations,
+    lettering,
+    profile
+  });
+
+  return true;
+}
+
+function endSlice() {
+  cutaway?.dispose();
+  cutaway = null;
+
+  if (!savedSliceView) return;
+
+  mode = savedSliceView.mode;
+  host.dataset.mode = mode;
+
+  camera.position.copy(savedSliceView.position);
+  controls.target.copy(savedSliceView.target);
+
+  controls.enableZoom = savedSliceView.zoom;
+  controls.minDistance = savedSliceView.minDistance;
+  controls.maxDistance = savedSliceView.maxDistance;
+  controls.enabled = mode === 'rotate';
+
+  controls.update();
+
+  savedSliceView = null;
+}
+
+return {
+  update,
+  view,
+  capture,
+  resize,
+  beginSlice,
+
+  setSlice(value) {
+    cutaway?.set(value);
+  },
+
+  endSlice
+};
+
 }
 
 function makeIcingTexture() {

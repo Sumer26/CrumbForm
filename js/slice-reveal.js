@@ -1,307 +1,10 @@
-import {
-  flavours,
-  findFlavour
-} from './data/flavours.js';
-
-import {
-  getInterior
-} from './data/cake-interiors.js';
-
-import {
-  colours,
-  dripColours
-} from './config.js';
-
-const escape = value => String(value).replace(
-  /[&<>"']/g,
-  character => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[character]
-);
-
-// Project a circular cake into an illustrated perspective.
-const point = (angle, depth = 0) => [
-  300 + 185 * Math.cos(angle),
-  205 + 76 * Math.sin(angle) + depth
-];
-
-const arc = (from, to, depth = 0) => Array.from(
-  { length: 65 },
-  (_, index) => point(
-    from + (to - from) * index / 64,
-    depth
-  )
-);
-
-const path = points => (
-  `M${points.map(
-    coordinates => coordinates.map(
-      value => value.toFixed(2)
-    ).join(',')
-  ).join(' L')} Z`
-);
-
-const a = -0.35;
-const b = 1.12;
-const height = 166;
-
-function illustration(profile, state) {
-  const icing =
-    state.appearance?.icingColour ||
-    colours[state.colour] ||
-    colours.Ivory;
-
-  const glaze = dripColours[state.finish]
-    ? state.appearance?.dripColour || dripColours[state.finish]
-    : icing;
-
-  const bandSizes = profile.bands.length === 2
-    ? [0.06, 0.94]
-    : [0.26, 0.055, 0.055, 0.26, 0.055, 0.055, 0.26];
-
-  function face(angle) {
-    let depth = 0;
-
-    return profile.bands.map((part, index) => {
-      const next = depth + height * bandSizes[index];
-
-      const d = path([
-        [300, 205 + depth],
-        point(angle, depth),
-        point(angle, next),
-        [300, 205 + next]
-      ]);
-
-      depth = next;
-
-      return `
-        <g data-part="${part}">
-          <path
-            d="${d}"
-            fill="${profile.parts[part].colour}"
-          />
-          <path
-            d="${d}"
-            fill="url(#slice-crumb)"
-            opacity="${part === 0 ? '0.34' : '0.06'}"
-          />
-        </g>
-      `;
-    }).join('');
-  }
-
-  function skirt(from, to) {
-    const d = path([
-      ...arc(from, to),
-      ...arc(to, from, height)
-    ]);
-
-    return `
-      <path d="${d}" fill="${icing}" />
-      <path d="${d}" fill="url(#slice-shade)" />
-    `;
-  }
-
-  function top(from, to) {
-    const d = path([
-      [300, 205],
-      ...arc(from, to)
-    ]);
-
-    return `
-      <path d="${d}" fill="${glaze}" />
-      <path
-        d="${d}"
-        fill="url(#slice-toplight)"
-        stroke="${glaze}"
-        stroke-width="3"
-        stroke-linejoin="round"
-      />
-    `;
-  }
-
-  function finish(from, to) {
-    if (state.finish === 'Piping') {
-      const count = Math.ceil((to - from) * 11);
-
-      return Array.from({ length: count }, (_, index) => {
-        const angle =
-          from + (index + 0.5) * (to - from) / count;
-
-        const [x, y] = point(angle);
-
-        const piping =
-          state.appearance?.pipingColour || icing;
-
-        return `
-          <ellipse
-            cx="${x}"
-            cy="${y - 2}"
-            rx="7"
-            ry="5"
-            fill="${piping}"
-            stroke="#6a4c321f"
-          />
-        `;
-      }).join('');
-    }
-
-    if (!dripColours[state.finish]) return '';
-
-    const count = Math.ceil((to - from) * 7);
-
-    return Array.from({ length: count }, (_, index) => {
-      const angle =
-        from + (index + 0.5) * (to - from) / count;
-
-      const [x, y] = point(angle);
-
-      const length =
-        12 + (Math.sin(angle * 19) + 1) * 17;
-
-      return `
-        <path
-          d="M${x - 5},${y}
-             Q${x},${y + 8} ${x},${y + length}"
-          fill="none"
-          stroke="${glaze}"
-          stroke-width="7"
-          stroke-linecap="round"
-        />
-      `;
-    }).join('');
-  }
-
-  return `
-    <svg
-      viewBox="0 0 720 540"
-      role="img"
-      aria-label="Illustrated cake cross-section with a removable slice"
-    >
-      <defs>
-        <linearGradient id="slice-shade">
-          <stop stop-color="#24170c" stop-opacity="0.22" />
-          <stop
-            offset="0.6"
-            stop-color="#fff"
-            stop-opacity="0.05"
-          />
-          <stop
-            offset="1"
-            stop-color="#24170c"
-            stop-opacity="0.18"
-          />
-        </linearGradient>
-
-        <linearGradient
-          id="slice-toplight"
-          x2="0"
-          y2="1"
-        >
-          <stop stop-color="#fff" stop-opacity="0.23" />
-          <stop
-            offset="1"
-            stop-color="#fff"
-            stop-opacity="0"
-          />
-        </linearGradient>
-
-        <pattern
-          id="slice-crumb"
-          width="19"
-          height="17"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle
-            cx="4" cy="5" r="1.2"
-            fill="#3c251b"
-          />
-          <circle
-            cx="14" cy="11" r="0.8"
-            fill="#3c251b"
-          />
-          <circle
-            cx="9" cy="2" r="0.7"
-            fill="#fff8e9"
-          />
-          <path
-            d="M2 13l3 1"
-            stroke="#fff8e9"
-            stroke-width="1.3"
-          />
-        </pattern>
-
-        <filter id="slice-shadow">
-          <feGaussianBlur stdDeviation="10" />
-        </filter>
-      </defs>
-
-      <ellipse
-        cx="332"
-        cy="406"
-        rx="248"
-        ry="75"
-        fill="#000"
-        opacity="0.14"
-        filter="url(#slice-shadow)"
-      />
-
-      <ellipse
-        cx="325"
-        cy="393"
-        rx="250"
-        ry="93"
-        fill="#b9a992"
-      />
-
-      <ellipse
-        cx="325"
-        cy="387"
-        rx="250"
-        ry="93"
-        fill="#eee7db"
-      />
-
-      <g class="slice-cut">
-        ${face(a)}
-        ${face(b)}
-      </g>
-
-      <g class="slice-wedge">
-        <ellipse
-          cx="368"
-          cy="375"
-          rx="105"
-          ry="25"
-          fill="#000"
-          opacity="0.13"
-          filter="url(#slice-shadow)"
-        />
-
-        <g class="slice-cut">
-          ${face(b)}
-        </g>
-
-        ${skirt(0, b)}
-        ${top(a, b)}
-        ${finish(0, b)}
-      </g>
-
-      ${top(b, a + Math.PI * 2)}
-      ${skirt(b, Math.PI)}
-      ${finish(b, Math.PI)}
-    </svg>
-  `;
-}
+import { findFlavour } from './data/flavours.js';
+import { getInterior } from './data/cake-interiors.js';
 
 export function createSliceReveal(
   toolbar,
   getState,
-  applyFlavour
+  { host, getScene, rotate }
 ) {
   const entry = document.createElement('div');
   entry.className = 'slice-entry';
@@ -309,10 +12,8 @@ export function createSliceReveal(
   entry.innerHTML = `
     <div>
       <span class="slice-eyebrow">BEYOND THE ICING</span>
-      <p>Beauty, all the way through.</p>
-      <small id="slice-availability">
-        A closer look at your cake’s layers.
-      </small>
+      <p>Your cake. A closer look.</p>
+      <small id="slice-availability"></small>
     </div>
 
     <button
@@ -331,7 +32,7 @@ export function createSliceReveal(
   const launch = entry.querySelector('button');
   const dialog = document.createElement('dialog');
 
-  dialog.className = 'slice-dialog';
+  dialog.className = 'slice-dialog slice-live';
   dialog.setAttribute('aria-labelledby', 'slice-title');
 
   dialog.innerHTML = `
@@ -340,23 +41,27 @@ export function createSliceReveal(
       class="slice-close"
       aria-label="Close slice reveal"
       autofocus
-    >
-      ×
-    </button>
+    >×</button>
 
     <div class="slice-layout">
       <div class="slice-stage">
         <div class="slice-stage-head">
-          <span class="slice-eyebrow">THE INSIDE STORY</span>
+          <span class="slice-eyebrow">
+            YOUR DESIGN, INSIDE & OUT
+          </span>
           <span class="slice-tier"></span>
         </div>
 
         <div class="slice-art"></div>
 
+        <p class="slice-interaction">
+          Drag the cake to rotate · Scroll to zoom
+        </p>
+
         <div class="slice-scrub">
           <div>
             <label for="slice-distance">
-              Pull a little closer
+              Open your cake
             </label>
 
             <button type="button" class="slice-return">
@@ -381,39 +86,30 @@ export function createSliceReveal(
       </div>
 
       <div class="slice-copy">
-        <span class="slice-eyebrow">A STUDY IN FLAVOUR</span>
+        <span class="slice-eyebrow">THE INSIDE STORY</span>
 
         <h2 id="slice-title">
-          Worth a<br><em>closer look.</em>
+          Every layer.<br>
+          <em>Still yours.</em>
         </h2>
 
-        <label
-          class="slice-select-label"
-          for="slice-flavour"
-        >
-          Explore a flavour
-        </label>
+        <p class="slice-select-label">
+          Your selected flavour
+        </p>
 
-        <select id="slice-flavour"></select>
-
+        <h3 class="slice-flavour-name"></h3>
         <p class="slice-description"></p>
 
-        <div
-          class="slice-parts"
-          aria-label="Illustrated layers"
-        ></div>
-
-        <button type="button" class="slice-apply">
-          Use this flavour
-        </button>
-
-        <p class="slice-feedback" role="status"></p>
+        <div class="slice-parts"></div>
 
         <p class="slice-note">
-          Illustrative interiors for our concept menu.
-          Colours and layers are an artistic interpretation,
-          not a recipe. Decorations stay in your studio preview.
+          The exterior is your actual studio design, including
+          its tiers, colours, piping, decorations and message.
+          Interior layers are an illustrative interpretation
+          of the selected flavour.
         </p>
+
+        <p class="slice-feedback" role="status"></p>
       </div>
     </div>
   `;
@@ -421,47 +117,26 @@ export function createSliceReveal(
   document.body.append(dialog);
 
   const $ = selector => dialog.querySelector(selector);
-
-  const select = $('select');
   const range = $('input');
-  const art = $('.slice-art');
-  const apply = $('.slice-apply');
-
-  for (const [category, label] of [
-    ['cream', 'Layer cakes'],
-    ['dry', 'Tea cakes']
-  ]) {
-    const group = document.createElement('optgroup');
-    group.label = label;
-
-    flavours
-      .filter(flavour => flavour.category === category)
-      .forEach(flavour => {
-        group.append(new Option(flavour.name, flavour.id));
-      });
-
-    select.append(group);
-  }
-
-  let progress = 0;
-  let frame = 0;
-  let target = 1;
 
   const reduced = matchMedia(
     '(prefers-reduced-motion: reduce)'
   );
 
+  let progress = 0;
+  let frame = 0;
+  let busy = false;
+  let available = false;
+
+  let placeholder;
+  let homeParent;
+  let homeNext;
+  let currentScene;
+
   function position(value) {
     progress = Math.max(0, Math.min(1, value));
 
-    const x = progress * 118;
-    const y =
-      progress * 52 - Math.sin(progress * Math.PI) * 7;
-
-    $('.slice-wedge')?.setAttribute(
-      'transform',
-      `translate(${x} ${y})`
-    );
+    currentScene?.setSlice?.(progress);
 
     range.value = String(Math.round(progress * 100));
 
@@ -470,97 +145,205 @@ export function createSliceReveal(
       `${Math.round(progress * 100)} percent separated`
     );
 
-    $('.slice-return').textContent = progress > 0.5
+    $('.slice-return').textContent = progress > .5
       ? 'Return slice'
       : 'Reveal slice';
   }
 
-  function animate(to) {
+  function animateSlice(to) {
     cancelAnimationFrame(frame);
-    target = to;
 
     if (reduced.matches) {
       position(to);
-      return;
+      return Promise.resolve();
     }
 
-    const start = performance.now();
     const from = progress;
+    const start = performance.now();
 
-    function tick(now) {
-      const time = Math.min(1, (now - start) / 1500);
+    return new Promise(resolve => {
+      function tick(now) {
+        const t = Math.min(1, (now - start) / 1300);
+        const eased = t * t * (3 - 2 * t);
 
-      const eased = time < 0.5
-        ? 4 * time * time * time
-        : 1 - Math.pow(-2 * time + 2, 3) / 2;
+        position(from + (to - from) * eased);
 
-      position(from + (to - from) * eased);
-
-      if (time < 1 && dialog.open) {
-        frame = requestAnimationFrame(tick);
+        if (t < 1 && dialog.open) {
+          frame = requestAnimationFrame(tick);
+        } else {
+          resolve();
+        }
       }
-    }
 
-    frame = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
+    });
   }
 
-  function draw() {
-    const flavour = findFlavour(select.value);
-    const profile = getInterior(flavour);
-    const state = getState();
+  async function travel(from, to, reverse = false) {
+    if (reduced.matches || !from.width || !to.width) return;
 
-    art.innerHTML = illustration(profile, state);
+    const transform = `
+      translate(
+        ${from.left - to.left}px,
+        ${from.top - to.top}px
+      )
+      scale(
+        ${from.width / to.width},
+        ${from.height / to.height}
+      )
+    `;
+
+    const frames = [
+      { transform },
+      { transform: 'none' }
+    ];
+
+    const animation = host.animate(
+      reverse ? frames.reverse() : frames,
+      {
+        duration: 850,
+        easing: 'cubic-bezier(.22,1,.36,1)',
+        fill: 'both'
+      }
+    );
+
+    try {
+      await animation.finished;
+    } catch {
+      // A cancelled transition should still allow cleanup.
+    }
+
+    animation.cancel();
+  }
+
+  function restore() {
+    cancelAnimationFrame(frame);
+    currentScene?.endSlice?.();
+
+    if (placeholder?.isConnected) {
+      placeholder.replaceWith(host);
+    } else if (homeParent) {
+      homeParent.insertBefore(
+        host,
+        homeNext?.parentNode === homeParent ? homeNext : null
+      );
+    }
+
+    currentScene?.resize?.();
+
+    dialog.classList.remove('is-arriving', 'is-leaving');
+
+    busy = false;
+    launch.focus({ preventScroll: true });
+  }
+
+  async function close() {
+    if (busy || !dialog.open) return;
+
+    busy = true;
+    range.disabled = true;
+    $('.slice-return').disabled = true;
+
+    if (available) {
+      await animateSlice(0);
+    }
+
+    currentScene?.endSlice?.();
+    dialog.classList.add('is-leaving');
+
+    await travel(
+      placeholder.getBoundingClientRect(),
+      host.getBoundingClientRect(),
+      true
+    );
+
+    dialog.close();
+  }
+
+  launch.addEventListener('click', async () => {
+    const state = getState();
+    const flavour = findFlavour(state.flavour);
+
+    if (busy || state.shape !== 'Round' || !flavour) return;
+
+    busy = true;
+    currentScene = getScene();
+
+    homeParent = host.parentNode;
+    homeNext = host.nextSibling;
+
+    const origin = host.getBoundingClientRect();
+
+    // Preserve the studio layout while its live canvas is in the dialog.
+    placeholder = document.createElement('div');
+    placeholder.style.height = `${origin.height}px`;
+    placeholder.setAttribute('aria-hidden', 'true');
+
+    host.before(placeholder);
+    $('.slice-art').append(host);
+
+    const profile = getInterior(flavour);
+
+    $('.slice-flavour-name').textContent = flavour.name;
 
     $('.slice-tier').textContent = state.tiers === 'Two'
-      ? 'Inside the upper tier'
-      : 'Your round cake';
+      ? 'Both tiers · Your complete design'
+      : 'Your complete design';
 
     $('.slice-description').textContent =
       flavour.category === 'dry'
-        ? 'A tender crumb, finished with a delicate glaze.'
-        : 'Soft sponge. A ribbon of filling. A little cream between each layer.';
+        ? 'The crumb and finish of your selected flavour.'
+        : 'Sponge, filling and cream, revealed through every tier.';
 
-    $('.slice-parts').innerHTML = profile.parts.map(
-      (part, index) => `
-        <button
-          type="button"
-          data-part="${index}"
-          aria-pressed="false"
-        >
-          <i style="--layer-colour:${part.colour}"></i>
-          <span>${escape(part.name)}</span>
-        </button>
-      `
-    ).join('');
+    $('.slice-parts').replaceChildren(
+      ...profile.parts.map(part => {
+        const row = document.createElement('div');
+        const swatch = document.createElement('i');
+        const label = document.createElement('span');
 
-    apply.disabled = state.flavour === select.value;
+        swatch.style.setProperty('--layer-colour', part.colour);
+        label.textContent = part.name;
 
-    apply.textContent = apply.disabled
-      ? 'Your current flavour'
-      : 'Use this flavour';
+        row.append(swatch, label);
 
-    $('.slice-feedback').textContent = '';
+        return row;
+      })
+    );
 
-    position(progress);
-  }
+    dialog.classList.add('is-arriving');
+    dialog.showModal();
 
-  launch.addEventListener('click', () => {
-    if (getState().shape !== 'Round') return;
+    currentScene?.resize?.();
 
-    select.value =
-      findFlavour(getState().flavour)?.id ||
-      flavours[0].id;
+    // Keep the existing camera angle and cake appearance.
+    available = !!currentScene?.beginSlice?.(profile);
+
+    if (!available) {
+      rotate();
+    }
+
+    range.disabled = !available;
+    $('.slice-return').disabled = !available;
+
+    $('.slice-feedback').textContent = available
+      ? ''
+      : 'Your browser is using the 2D preview. You can rotate this same cake, but the cutaway needs WebGL.';
+
+    $('.slice-interaction').textContent = available
+      ? 'Drag the cake to rotate · Scroll to zoom'
+      : 'Drag the cake to rotate';
 
     progress = 0;
-    draw();
-    dialog.showModal();
-    animate(1);
-  });
+    position(0);
 
-  select.addEventListener('change', () => {
-    cancelAnimationFrame(frame);
-    draw();
-    animate(1);
+    await travel(origin, host.getBoundingClientRect());
+
+    dialog.classList.remove('is-arriving');
+    busy = false;
+
+    if (available) {
+      animateSlice(1);
+    }
   });
 
   range.addEventListener('input', () => {
@@ -569,47 +352,19 @@ export function createSliceReveal(
   });
 
   $('.slice-return').addEventListener('click', () => {
-    animate(progress > 0.5 ? 0 : 1);
+    if (!busy && available) {
+      animateSlice(progress > .5 ? 0 : 1);
+    }
   });
 
-  $('.slice-parts').addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button) return;
+  $('.slice-close').addEventListener('click', close);
 
-    const active =
-      button.getAttribute('aria-pressed') !== 'true';
-
-    $('.slice-parts')
-      .querySelectorAll('button')
-      .forEach(item => {
-        item.setAttribute(
-          'aria-pressed',
-          String(active && item === button)
-        );
-      });
-
-    art.querySelectorAll('[data-part]').forEach(group => {
-      const dimmed =
-        active &&
-        group.dataset.part !== button.dataset.part;
-
-      group.style.opacity = dimmed ? '0.25' : '1';
-    });
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    close();
   });
 
-  apply.addEventListener('click', () => {
-    applyFlavour(select.value);
-
-    apply.disabled = true;
-    apply.textContent = 'Your current flavour';
-
-    $('.slice-feedback').textContent =
-      `${findFlavour(select.value).name} is now in your design.`;
-  });
-
-  $('.slice-close').addEventListener('click', () => {
-    dialog.close();
-  });
+  dialog.addEventListener('close', restore);
 
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -622,29 +377,22 @@ export function createSliceReveal(
       event.clientY < rect.top ||
       event.clientY > rect.bottom;
 
-    if (outside) dialog.close();
-  });
-
-  dialog.addEventListener('close', () => {
-    cancelAnimationFrame(frame);
-    launch.focus({ preventScroll: true });
-  });
-
-  reduced.addEventListener('change', () => {
-    if (reduced.matches && dialog.open) {
-      cancelAnimationFrame(frame);
-      position(target);
-    }
+    if (outside) close();
   });
 
   return {
     update(state) {
-      launch.disabled = state.shape !== 'Round';
+      const hasFlavour = !!findFlavour(state.flavour);
+
+      launch.disabled =
+        state.shape !== 'Round' || !hasFlavour;
 
       entry.querySelector('small').textContent =
-        launch.disabled
-          ? 'Choose Round to explore the interior.'
-          : 'A closer look at your cake’s layers.';
+        state.shape !== 'Round'
+          ? 'Choose Round to explore its layers.'
+          : !hasFlavour
+            ? 'Choose a flavour in the studio first.'
+            : 'The same cake, from a different perspective.';
     }
   };
 }

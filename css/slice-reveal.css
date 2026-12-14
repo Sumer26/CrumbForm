@@ -344,3 +344,133 @@
     transition: none !important;
   }
 }
+
+/* Live studio canvas inside the reveal window. */
+
+.slice-live {
+  overflow: visible;
+}
+
+.slice-live .slice-layout {
+  max-height: calc(100dvh - 50px);
+}
+
+.slice-live .slice-stage {
+  min-height: 570px;
+}
+
+.slice-live .slice-art {
+  display: block;
+  position: relative;
+  min-height: 340px;
+}
+
+.slice-live .slice-art .art {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+
+  overflow: hidden;
+  transform-origin: top left;
+
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    color-mix(in srgb, var(--rose) 10%, var(--paper)),
+    var(--paper) 80%
+  );
+}
+
+.slice-live .slice-art canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  touch-action: none;
+  cursor: grab;
+}
+
+.slice-live .slice-art canvas:active {
+  cursor: grabbing;
+}
+
+.slice-live .slice-copy {
+  overflow-y: auto;
+}
+
+.slice-interaction {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.slice-flavour-name {
+  font: 36px/1.1 'Instrument Serif', Georgia, serif;
+  margin: 10px 0 20px;
+}
+
+.slice-live .slice-parts > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.slice-live .slice-copy,
+.slice-live .slice-scrub,
+.slice-live .slice-stage-head,
+.slice-live .slice-interaction {
+  transition: opacity .45s ease;
+}
+
+.slice-live.is-arriving .slice-copy,
+.slice-live.is-arriving .slice-scrub,
+.slice-live.is-arriving .slice-stage-head,
+.slice-live.is-arriving .slice-interaction,
+.slice-live.is-leaving .slice-copy,
+.slice-live.is-leaving .slice-scrub,
+.slice-live.is-leaving .slice-stage-head,
+.slice-live.is-leaving .slice-interaction {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slice-live.is-arriving .slice-art,
+.slice-live.is-leaving .slice-art {
+  z-index: 5;
+}
+
+@media (max-height: 740px) and (min-width: 801px) {
+  .slice-live {
+    overflow: auto;
+  }
+
+  .slice-live .slice-layout {
+    max-height: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .slice-live {
+    overflow: auto;
+  }
+
+  .slice-live .slice-layout {
+    max-height: none;
+  }
+
+  .slice-live .slice-stage {
+    min-height: 540px;
+  }
+
+  .slice-live .slice-art {
+    height: 340px;
+    flex: none;
+  }
+}
