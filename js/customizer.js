@@ -12,6 +12,7 @@ import { createCakeScene } from './cake-scene.js';
 import { createPricePanel } from './cake-pricing.js';
 import { downloadDesignPDF } from './design-pdf.js';
 import { createAppearanceStudio } from './studio-appearance.js';
+import { createSliceReveal } from './slice-reveal.js';
 
 import {
   findFlavour,
@@ -133,6 +134,21 @@ const appearanceStudio = createAppearanceStudio(
 
     if (state.flavour) saveFlavour(state.flavour);
 
+    render();
+  }
+);
+const sliceReveal = createSliceReveal(
+  toolbar,
+  () => state,
+  flavour => {
+    snapshot();
+
+    state = validate({
+      ...state,
+      flavour
+    });
+
+    saveFlavour(flavour);
     render();
   }
 );
@@ -315,6 +331,7 @@ function designURL() {
 
 function render() {
   appearanceStudio.update(state);
+  sliceReveal.update(state);
 
   updatePrice(state);
   scene?.update(state, colours[state.colour]);
