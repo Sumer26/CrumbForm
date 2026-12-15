@@ -1,5 +1,6 @@
 import { findFlavour } from './data/flavours.js';
 import { getInterior } from './data/cake-interiors.js';
+import { previewTransform } from './slice-motion.js';
 
 export function createSliceReveal(
   toolbar,
@@ -123,37 +124,67 @@ export function createSliceReveal(
     '(prefers-reduced-motion: reduce)'
   );
 
-  let progress = 0;
+    let progress = 0;
   let frame = 0;
-  let busy = false;
   let available = false;
+
+  let phase = 'closed';
+  let closeRequested = false;
+  let revealTimer = 0;
+
+  let finishSlice;
+  let flightAnimation;
 
   let placeholder;
   let homeParent;
   let homeNext;
   let currentScene;
 
+  function setPhase(value) {
+    phase = value;
+    dialog.dataset.phase = value;
+  }
+
   function position(value) {
     progress = Math.max(0, Math.min(1, value));
 
     currentScene?.setSlice?.(progress);
 
-    range.value = String(Math.round(progress * 100));
+    range.value = String(
+      Math.round(progress * 100)
+    );
 
     range.setAttribute(
       'aria-valuetext',
       `${Math.round(progress * 100)} percent separated`
     );
 
-    $('.slice-return').textContent = progress > .5
-      ? 'Return slice'
-      : 'Reveal slice';
+    $('.slice-return').textContent =
+      progress > 0.5
+        ? 'Return slice'
+        : 'Reveal slice';
   }
 
-  function animateSlice(to) {
+  function stopSlice() {
+    clearTimeout(revealTimer);
     cancelAnimationFrame(frame);
 
-    if (reduced.matches) {
+    frame = 0;
+
+    const done = finishSlice;
+    finishSlice = null;
+
+    done?.();
+  }
+
+  // Smooth acceleration and deceleration.
+  function animateSlice(to) {
+    stopSlice();
+
+    if (
+      reduced.matches ||
+      Math.abs(progress - to) < 0.001
+    ) {
       position(to);
       return Promise.resolve();
     }
@@ -161,16 +192,30 @@ export function createSliceReveal(
     const from = progress;
     const start = performance.now();
 
-    return new Promise(resolve => {
-      function tick(now) {
-        const t = Math.min(1, (now - start) / 1300);
-        const eased = t * t * (3 - 2 * t);
+    const duration = to === 0 ? 680 : 1450;
 
-        position(from + (to - from) * eased);
+    return new Promise(resolve => {
+      finishSlice = resolve;
+
+      function tick(now) {
+        const t = Math.min(
+          1,
+          (now - start) / duration
+        );
+
+        // Smootherstep easing.
+        const eased =
+          t * t * t * (t * (t * 6 - 15) + 10);
+
+        position(
+          from + (to - from) * eased
+        );
 
         if (t < 1 && dialog.open) {
           frame = requestAnimationFrame(tick);
         } else {
+          frame = 0;
+          finishSlice = null;
           resolve();
         }
       }
@@ -179,78 +224,119 @@ export function createSliceReveal(
     });
   }
 
+  // Move the actual cake between the studio and reveal.
   async function travel(from, to, reverse = false) {
-    if (reduced.matches || !from.width || !to.width) return;
+    if (reduced.matches) return;
 
-    const transform = `
-      translate(
-        ${from.left - to.left}px,
-        ${from.top - to.top}px
-      )
-      scale(
-        ${from.width / to.width},
-        ${from.height / to.height}
-      )
-    `;
+    const transform = previewTransform(
+      from,
+      to,
+      currentScene?.sliceZoom === false
+    );
+
+    if (transform === 'none') return;
 
     const frames = [
-      { transform },
-      { transform: 'none' }
+      {
+        transform
+      },
+      {
+        transform: 'translate3d(0,0,0) scale(1)'
+      }
     ];
 
-    const animation = host.animate(
+    host.classList.add('slice-in-flight');
+
+    flightAnimation = host.animate(
       reverse ? frames.reverse() : frames,
       {
-        duration: 850,
-        easing: 'cubic-bezier(.22,1,.36,1)',
+        duration: reverse ? 820 : 1050,
+        easing: 'cubic-bezier(.32,.05,.16,1)',
         fill: 'both'
       }
     );
 
     try {
-      await animation.finished;
+      await flightAnimation.finished;
     } catch {
-      // A cancelled transition should still allow cleanup.
+      // Animation was interrupted.
     }
-
-    animation.cancel();
   }
 
+  function finishFlight() {
+    flightAnimation?.cancel();
+    flightAnimation = null;
+
+    host.classList.remove('slice-in-flight');
+  }
+
+  // Return the live cake to its original location.
   function restore() {
-    cancelAnimationFrame(frame);
-    currentScene?.endSlice?.();
+    stopSlice();
+
+    currentScene?.endSlice?.({
+      keepView: true
+    });
 
     if (placeholder?.isConnected) {
       placeholder.replaceWith(host);
     } else if (homeParent) {
       homeParent.insertBefore(
         host,
-        homeNext?.parentNode === homeParent ? homeNext : null
+        homeNext?.parentNode === homeParent
+          ? homeNext
+          : null
       );
     }
 
+    finishFlight();
+
     currentScene?.resize?.();
 
-    dialog.classList.remove('is-arriving', 'is-leaving');
+    dialog.classList.remove(
+      'is-arriving',
+      'is-leaving'
+    );
 
-    busy = false;
-    launch.focus({ preventScroll: true });
+    closeRequested = false;
+
+    setPhase('closed');
+
+    launch.focus({
+      preventScroll: true
+    });
   }
 
+  // Reverse the experience when closing.
   async function close() {
-    if (busy || !dialog.open) return;
+    if (!dialog.open || phase === 'closing') {
+      return;
+    }
 
-    busy = true;
+    if (phase === 'opening') {
+      closeRequested = true;
+      return;
+    }
+
+    setPhase('closing');
+
     range.disabled = true;
     $('.slice-return').disabled = true;
 
+    stopSlice();
+
+    // First return the slice into the cake.
     if (available) {
       await animateSlice(0);
     }
 
-    currentScene?.endSlice?.();
+    currentScene?.endSlice?.({
+      keepView: true
+    });
+
     dialog.classList.add('is-leaving');
 
+    // Then move the complete cake back into the studio.
     await travel(
       placeholder.getBoundingClientRect(),
       host.getBoundingClientRect(),
@@ -258,15 +344,41 @@ export function createSliceReveal(
     );
 
     dialog.close();
+
+    restore();
   }
 
+  // Open the Slice Reveal.
   launch.addEventListener('click', async () => {
     const state = getState();
     const flavour = findFlavour(state.flavour);
 
-    if (busy || state.shape !== 'Round' || !flavour) return;
+    if (
+      phase !== 'closed' ||
+      state.shape !== 'Round'
+    ) {
+      return;
+    }
 
-    busy = true;
+    if (!flavour) {
+      const browser = document.querySelector(
+        '.flavour-browser'
+      );
+
+      if (browser) {
+        browser.open = true;
+      }
+
+      document
+        .getElementById('studio-flavour-search')
+        ?.focus();
+
+      return;
+    }
+
+    setPhase('opening');
+
+    closeRequested = false;
     currentScene = getScene();
 
     homeParent = host.parentNode;
@@ -274,21 +386,30 @@ export function createSliceReveal(
 
     const origin = host.getBoundingClientRect();
 
-    // Preserve the studio layout while its live canvas is in the dialog.
+    // Preserve the original preview's space.
     placeholder = document.createElement('div');
+
     placeholder.style.height = `${origin.height}px`;
-    placeholder.setAttribute('aria-hidden', 'true');
+
+    placeholder.setAttribute(
+      'aria-hidden',
+      'true'
+    );
 
     host.before(placeholder);
+
+    // Move the existing live canvas.
     $('.slice-art').append(host);
 
     const profile = getInterior(flavour);
 
-    $('.slice-flavour-name').textContent = flavour.name;
+    $('.slice-flavour-name').textContent =
+      flavour.name;
 
-    $('.slice-tier').textContent = state.tiers === 'Two'
-      ? 'Both tiers · Your complete design'
-      : 'Your complete design';
+    $('.slice-tier').textContent =
+      state.tiers === 'Two'
+        ? 'Both tiers · Your complete design'
+        : 'Your complete design';
 
     $('.slice-description').textContent =
       flavour.category === 'dry'
@@ -298,10 +419,16 @@ export function createSliceReveal(
     $('.slice-parts').replaceChildren(
       ...profile.parts.map(part => {
         const row = document.createElement('div');
+
         const swatch = document.createElement('i');
+
+        swatch.style.setProperty(
+          '--layer-colour',
+          part.colour
+        );
+
         const label = document.createElement('span');
 
-        swatch.style.setProperty('--layer-colour', part.colour);
         label.textContent = part.name;
 
         row.append(swatch, label);
@@ -311,81 +438,136 @@ export function createSliceReveal(
     );
 
     dialog.classList.add('is-arriving');
+
     dialog.showModal();
+
+    dialog.scrollTop = 0;
+    $('.slice-copy').scrollTop = 0;
+
+    // Expand the window from the original cake position.
+    const panel =
+      $('.slice-layout').getBoundingClientRect();
+
+    dialog.style.setProperty(
+      '--slice-origin',
+      `${origin.left + origin.width / 2 - panel.left}px
+       ${origin.top + origin.height / 2 - panel.top}px`
+    );
 
     currentScene?.resize?.();
 
-    // Keep the existing camera angle and cake appearance.
-    available = !!currentScene?.beginSlice?.(profile);
+    available = !!currentScene?.beginSlice?.(
+      profile
+    );
 
     if (!available) {
       rotate();
     }
 
+    range.disabled = true;
+    $('.slice-return').disabled = true;
+
+    $('.slice-feedback').textContent =
+      available
+        ? ''
+        : 'The preview is not ready. Close this window and try again.';
+
+    $('.slice-interaction').textContent =
+      available && currentScene.sliceZoom !== false
+        ? 'Drag the cake to rotate · Scroll to zoom'
+        : 'Drag the cake to rotate';
+
+    progress = 0;
+
+    position(0);
+
+    // Cinematic expansion.
+    await travel(
+      origin,
+      host.getBoundingClientRect()
+    );
+
+    finishFlight();
+
+    dialog.classList.remove('is-arriving');
+
+    setPhase('open');
+
     range.disabled = !available;
     $('.slice-return').disabled = !available;
 
-    $('.slice-feedback').textContent = available
-      ? ''
-      : 'Your browser is using the 2D preview. You can rotate this same cake, but the cutaway needs WebGL.';
+    if (closeRequested) {
+      close();
+      return;
+    }
 
-    $('.slice-interaction').textContent = available
-      ? 'Drag the cake to rotate · Scroll to zoom'
-      : 'Drag the cake to rotate';
-
-    progress = 0;
-    position(0);
-
-    await travel(origin, host.getBoundingClientRect());
-
-    dialog.classList.remove('is-arriving');
-    busy = false;
-
+    // Allow the cake to settle before revealing its interior.
     if (available) {
-      animateSlice(1);
+      revealTimer = setTimeout(() => {
+        if (phase === 'open') {
+          animateSlice(1);
+        }
+      }, reduced.matches ? 0 : 320);
     }
   });
 
+  // Manual slider interaction.
   range.addEventListener('input', () => {
-    cancelAnimationFrame(frame);
+    stopSlice();
+
     position(Number(range.value) / 100);
   });
 
-  $('.slice-return').addEventListener('click', () => {
-    if (!busy && available) {
-      animateSlice(progress > .5 ? 0 : 1);
+  // Return or reveal the slice.
+  $('.slice-return').addEventListener(
+    'click',
+    () => {
+      if (phase === 'open' && available) {
+        animateSlice(progress > 0.5 ? 0 : 1);
+      }
     }
-  });
+  );
 
-  $('.slice-close').addEventListener('click', close);
+  $('.slice-close').addEventListener(
+    'click',
+    close
+  );
 
+  // Escape key.
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     close();
   });
 
-  dialog.addEventListener('close', restore);
+  dialog.addEventListener('close', () => {
+    if (!dialog.open && phase !== 'closed') {
+      restore();
+    }
+  });
 
+  // Clicking outside the window.
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
 
     const rect = dialog.getBoundingClientRect();
 
-    const outside =
+    if (
       event.clientX < rect.left ||
       event.clientX > rect.right ||
       event.clientY < rect.top ||
-      event.clientY > rect.bottom;
-
-    if (outside) close();
+      event.clientY > rect.bottom
+    ) {
+      close();
+    }
   });
 
   return {
     update(state) {
-      const hasFlavour = !!findFlavour(state.flavour);
+      const hasFlavour = !!findFlavour(
+        state.flavour
+      );
 
-      launch.disabled =
-        state.shape !== 'Round' || !hasFlavour;
+      launch.disabled = state.shape !== 'Round';
 
       entry.querySelector('small').textContent =
         state.shape !== 'Round'

@@ -1043,8 +1043,12 @@ export function createCakeScene(
     if (!width || !height) return;
 
     camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
+camera.updateProjectionMatrix();
+
+renderer.setSize(width, height, false);
+
+// Immediately redraw when moving between containers.
+renderer.render(scene, camera);
   }
 
   const observer = new ResizeObserver(resize);
@@ -1137,21 +1141,36 @@ function beginSlice(profile) {
   return true;
 }
 
-function endSlice() {
+function endSlice({ keepView = false } = {}) {
   cutaway?.dispose();
+
   cutaway = null;
 
   if (!savedSliceView) return;
 
   mode = savedSliceView.mode;
+
   host.dataset.mode = mode;
 
-  camera.position.copy(savedSliceView.position);
-  controls.target.copy(savedSliceView.target);
+  // Preserve the angle chosen inside the reveal.
+  if (!keepView) {
+    camera.position.copy(
+      savedSliceView.position
+    );
+
+    controls.target.copy(
+      savedSliceView.target
+    );
+  }
 
   controls.enableZoom = savedSliceView.zoom;
-  controls.minDistance = savedSliceView.minDistance;
-  controls.maxDistance = savedSliceView.maxDistance;
+
+  controls.minDistance =
+    savedSliceView.minDistance;
+
+  controls.maxDistance =
+    savedSliceView.maxDistance;
+
   controls.enabled = mode === 'rotate';
 
   controls.update();

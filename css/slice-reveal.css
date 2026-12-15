@@ -351,12 +351,63 @@
   overflow: visible;
 }
 
+/* ==========================================
+   CRUMBFORM — CINEMATIC SLICE REVEAL
+   ========================================== */
+
+.slice-live {
+  overflow: visible;
+  isolation: isolate;
+
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+
+  --settle: cubic-bezier(.25, .8, .2, 1);
+}
+
 .slice-live .slice-layout {
+  position: relative;
+  isolation: isolate;
   max-height: calc(100dvh - 50px);
 }
 
+/* Animated window surface */
+
+.slice-live .slice-layout::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse 44% 67% at 27% 43%,
+    color-mix(
+      in srgb,
+      var(--rose) 12%,
+      var(--paper)
+    ),
+    var(--paper)
+  );
+
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+  box-shadow:
+    0 32px 100px #0005;
+
+  transform-origin:
+    var(--slice-origin, 27% 43%);
+}
+
+/* Cake presentation area */
+
 .slice-live .slice-stage {
   min-height: 570px;
+  background: transparent;
 }
 
 .slice-live .slice-art {
@@ -374,13 +425,9 @@
   min-height: 340px;
 
   overflow: hidden;
-  transform-origin: top left;
 
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    color-mix(in srgb, var(--rose) 10%, var(--paper)),
-    var(--paper) 80%
-  );
+  transform-origin: center;
+  background: transparent;
 }
 
 .slice-live .slice-art canvas {
@@ -396,8 +443,17 @@
   cursor: grabbing;
 }
 
+.slice-live .slice-in-flight {
+  pointer-events: none;
+  will-change: transform;
+}
+
 .slice-live .slice-copy {
   overflow-y: auto;
+}
+
+.slice-live .slice-close {
+  z-index: 6;
 }
 
 .slice-interaction {
@@ -408,37 +464,23 @@
 }
 
 .slice-flavour-name {
-  font: 36px/1.1 'Instrument Serif', Georgia, serif;
+  font: 36px/1.1
+    'Instrument Serif',
+    Georgia,
+    serif;
+
   margin: 10px 0 20px;
 }
 
 .slice-live .slice-parts > div {
   display: flex;
   align-items: center;
-  gap: 14px;
 
+  gap: 14px;
   padding: 15px 0;
+
   border-top: 1px solid var(--line);
   font-size: 14px;
-}
-
-.slice-live .slice-copy,
-.slice-live .slice-scrub,
-.slice-live .slice-stage-head,
-.slice-live .slice-interaction {
-  transition: opacity .45s ease;
-}
-
-.slice-live.is-arriving .slice-copy,
-.slice-live.is-arriving .slice-scrub,
-.slice-live.is-arriving .slice-stage-head,
-.slice-live.is-arriving .slice-interaction,
-.slice-live.is-leaving .slice-copy,
-.slice-live.is-leaving .slice-scrub,
-.slice-live.is-leaving .slice-stage-head,
-.slice-live.is-leaving .slice-interaction {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .slice-live.is-arriving .slice-art,
@@ -446,7 +488,170 @@
   z-index: 5;
 }
 
-@media (max-height: 740px) and (min-width: 801px) {
+/* ==========================================
+   OPENING AND CLOSING CHOREOGRAPHY
+   ========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .slice-live.is-arriving {
+    overflow: visible;
+  }
+
+  /* Expand the window */
+
+  .slice-live.is-arriving
+  .slice-layout::before {
+    animation:
+      slice-expand 960ms
+      var(--settle) both;
+  }
+
+  /* Collapse the window */
+
+  .slice-live.is-leaving
+  .slice-layout::before {
+    animation:
+      slice-expand 730ms
+      cubic-bezier(.55, 0, .75, .4)
+      reverse both;
+  }
+
+  /* Background dimming */
+
+  .slice-live.is-arriving::backdrop {
+    animation:
+      slice-dim 740ms ease both;
+  }
+
+  .slice-live.is-leaving::backdrop {
+    animation:
+      slice-dim 820ms ease reverse both;
+  }
+
+  /* Close button entrance */
+
+  .slice-live.is-arriving .slice-close {
+    animation:
+      slice-dim 340ms 460ms both;
+  }
+
+  .slice-live .slice-copy {
+    transition: border-color .4s;
+  }
+
+  /* Text and controls */
+
+  .slice-live :is(
+    .slice-copy > *,
+    .slice-scrub,
+    .slice-stage-head,
+    .slice-interaction
+  ) {
+    transition:
+      opacity .5s ease,
+      transform .65s var(--settle);
+  }
+
+  .slice-live:is(
+    .is-arriving,
+    .is-leaving
+  ) .slice-copy {
+    border-color: transparent;
+  }
+
+  /* First group of elements */
+
+  .slice-live.is-arriving :is(
+    .slice-copy > *,
+    .slice-scrub,
+    .slice-stage-head,
+    .slice-interaction
+  ) {
+    animation:
+      slice-detail 450ms
+      var(--settle) 420ms both;
+  }
+
+  /* Flavour information */
+
+  .slice-live.is-arriving
+  .slice-copy > :nth-child(n+3) {
+    animation-delay: 500ms;
+  }
+
+  /* Layer information and slider */
+
+  .slice-live.is-arriving :is(
+    .slice-copy > :nth-child(n+6),
+    .slice-scrub
+  ) {
+    animation-delay: 580ms;
+  }
+
+  /* Graceful exit */
+
+  .slice-live.is-leaving :is(
+    .slice-copy > *,
+    .slice-scrub,
+    .slice-stage-head,
+    .slice-interaction
+  ),
+  .slice-live.is-leaving .slice-close {
+    opacity: 0;
+
+    transform: translateY(10px);
+
+    pointer-events: none;
+    transition-duration: .22s;
+  }
+}
+
+/* ==========================================
+   ANIMATION KEYFRAMES
+   ========================================== */
+
+@keyframes slice-expand {
+  from {
+    opacity: 0;
+    transform: scale(.52, .78);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slice-dim {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slice-detail {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-height: 740px)
+and (min-width: 801px) {
+
   .slice-live {
     overflow: auto;
   }
@@ -457,6 +662,7 @@
 }
 
 @media (max-width: 800px) {
+
   .slice-live {
     overflow: auto;
   }

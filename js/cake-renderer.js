@@ -1,6 +1,7 @@
 import { outline } from './outline.js';
 import { colours, dripColours as glazes } from './config.js';
 import { writingColour } from './lettering.js';
+import { drawCanvasCutaway } from './canvas-cutaway.js';
 
 const tau = Math.PI * 2;
 const radius = { Cherries: .11, Candles: .05, Pearls: .045, Sprinkles: .075 };
@@ -35,6 +36,11 @@ export function createCanvasScene(host, place, move, reject) {
   host.replaceChildren(canvas);
   let state, mode, start, layers, pitch, vertical, frame, centre, scale;
   let angle = 0;
+
+  let sliceProfile = null;
+  let sliceProgress = 0;
+  let sliceView = null;
+
   let points = [];
   const at = (x, z, r, y) => ({
     x, z,
@@ -205,9 +211,62 @@ export function createCanvasScene(host, place, move, reject) {
     ctx.beginPath();ctx.ellipse(300,plateY,size,size*pitch,0,0,tau);ctx.fill();
     ctx.restore();
     ctx.strokeStyle='#9b664b55';ctx.lineWidth=2;ctx.stroke();
-    const top=layer(0,159,centre,two?87:111);
-    if(two) layer(1,108,top,83);
-    canvas.setAttribute('aria-label',state.tiers+' tier '+state.shape.toLowerCase()+' cake, '+state.finish+', '+state.placements.length+(state.placements.length === 1 ? ' decoration.' : ' decorations.'));
+    // Render the selected cake with its interior when revealed.
+if (sliceProfile && sliceProgress > 0) {
+
+  drawCanvasCutaway(
+    ctx,
+    state,
+    sliceProfile,
+    sliceProgress,
+    {
+      angle,
+      centre,
+      pitch,
+      vertical
+    },
+    ball
+  );
+
+} else {
+
+  // Standard complete cake.
+  const top = layer(
+    0,
+    159,
+    centre,
+    two ? 87 : 111
+  );
+
+  if (two) {
+    layer(1, 108, top, 83);
+  }
+}
+
+// Accessible preview description.
+canvas.setAttribute(
+  'aria-label',
+
+  state.tiers +
+  ' tier ' +
+  state.shape.toLowerCase() +
+  ' cake, ' +
+  state.finish +
+  ', ' +
+  state.placements.length +
+
+  (
+    state.placements.length === 1
+      ? ' decoration.'
+      : ' decorations.'
+  ) +
+
+  (
+    sliceProfile
+      ? ` Slice ${Math.round(sliceProgress * 100)} percent revealed.`
+      : ''
+  )
+);
   }
   function cursor(e) {
     const rect=canvas.getBoundingClientRect();
@@ -268,23 +327,142 @@ export function createCanvasScene(host, place, move, reject) {
     deposit(e,p.index);
   });
   canvas.addEventListener('pointercancel',()=>{start=null;});
+    // ==========================================
+  // RESPONSIVE CANVAS
+  // ==========================================
+
   function resize() {
-    const rect=host.getBoundingClientRect();
-    const pixelRatio=Math.min(2,window.devicePixelRatio||1);
-    canvas.width=Math.max(1,rect.width*pixelRatio);
-    canvas.height=Math.max(1,rect.height*pixelRatio);
+    const pixelRatio = Math.min(
+      2,
+      window.devicePixelRatio || 1
+    );
+
+    canvas.width = Math.max(
+      1,
+      host.clientWidth * pixelRatio
+    );
+
+    canvas.height = Math.max(
+      1,
+      host.clientHeight * pixelRatio
+    );
+
     draw();
   }
+
   new ResizeObserver(resize).observe(host);
+
   resize();
+
+  // ==========================================
+  // PUBLIC CAKE RENDERER CONTROLS
+  // ==========================================
+
   return {
-    update(next) { state=next; draw(); },
-    view(next) {
-      mode=next;
-      host.dataset.mode=mode;
-      if (mode==='write') angle=0;
+
+    resize,
+
+    // The software renderer supports rotation.
+    sliceZoom: false,
+
+    // ========================================
+    // BEGIN SLICE REVEAL
+    // ========================================
+
+    beginSlice(profile) {
+      if (
+        sliceProfile ||
+        state.shape !== 'Round'
+      ) {
+        return false;
+      }
+
+      // Remember the current studio view.
+      sliceView = {
+        mode,
+        angle
+      };
+
+      sliceProfile = profile;
+      sliceProgress = 0;
+
+      mode = 'rotate';
+
+      host.dataset.mode = mode;
+
+      draw();
+
+      return true;
+    },
+
+    // ========================================
+    // ANIMATE SLICE SEPARATION
+    // ========================================
+
+    setSlice(value) {
+      sliceProgress = Math.max(
+        0,
+        Math.min(1, value)
+      );
+
       draw();
     },
-    capture() { return canvas.toDataURL('image/png'); }
+
+    // ========================================
+    // RETURN THE CAKE TO THE STUDIO
+    // ========================================
+
+    endSlice({ keepView = false } = {}) {
+      if (!sliceView) return;
+
+      mode = sliceView.mode;
+
+      // Preserve the user's rotation when closing.
+      if (!keepView) {
+        angle = sliceView.angle;
+      }
+
+      host.dataset.mode = mode;
+
+      sliceView = null;
+      sliceProfile = null;
+      sliceProgress = 0;
+
+      draw();
+    },
+
+    // ========================================
+    // UPDATE CAKE DESIGN
+    // ========================================
+
+    update(next) {
+      state = next;
+      draw();
+    },
+
+    // ========================================
+    // CHANGE VIEWING MODE
+    // ========================================
+
+    view(next) {
+      mode = next;
+
+      host.dataset.mode = mode;
+
+      if (mode === 'write') {
+        angle = 0;
+      }
+
+      draw();
+    },
+
+    // ========================================
+    // CAPTURE FOR PDF EXPORT
+    // ========================================
+
+    capture() {
+      return canvas.toDataURL('image/png');
+    }
+
   };
 }
