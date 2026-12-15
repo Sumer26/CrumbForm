@@ -1147,7 +1147,6 @@ renderer.render(scene, camera);
   let cutaway = null;
 let savedSliceView = null;
 
-function beginSlice(profile) {
   function beginSlice(profile) {
   if (cutaway) return false;
   savedSliceView = {
@@ -1262,5 +1261,4 @@ function makeIcingTexture() {
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
 
   return texture;
-}
 }

@@ -295,7 +295,10 @@ canvas.setAttribute(
       if (state.message.trim() && tier===layers.at(-1) && Math.abs(x)<.7+margin/2 && Math.abs(z)<.263+margin/2) return fail('Leave room for the message.');
       if (tier!==layers.at(-1) && layers[1].ring.some(p=>Math.hypot(x-p.x*.68,z-p.z*.68)<margin+.035)) return fail('Keep the upper tier clear.');
     } else {
-      if (!['Pearls','Sprinkles'].includes(type)) return finishAnimationEarly('For side details, choose pearls or sprinkles.');
+      if (!['Pearls','Sprinkles'].includes(type))
+      return fail(
+        'For side details, choose pearls or sprinkles.'
+      );
       const near=edgeAt(ring,u);
       if (!near) return;
       x=near.x;z=near.z;y=1-(v-near.v)/height;
@@ -311,7 +314,7 @@ canvas.setAttribute(
     } else {
       move(index, x, z, placement);
     }
-
+  }
   // Continuous sprinkle painting
 
 const paint = sprinkleBrush(
@@ -522,6 +525,4 @@ canvas.addEventListener(
     }
 
   };
-}
-
 }
