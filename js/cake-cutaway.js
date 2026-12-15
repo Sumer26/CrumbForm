@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { sliceOutline } from './outline.js';
 
 // Reuse the existing cake geometry, textures and decoration positions.
 export function createCakeCutaway({
@@ -7,8 +8,11 @@ export function createCakeCutaway({
   cake,
   decorations,
   lettering,
-  profile
+  profile,
+  shape
 }) {
+
+  const { right, front } = sliceOutline(shape);
   const wedge = new THREE.Group();
   const fixedFaces = new THREE.Group();
   const movingFaces = new THREE.Group();
@@ -142,25 +146,34 @@ export function createCakeCutaway({
       const geometry = new THREE.PlaneGeometry(radius, h);
       geometries.add(geometry);
 
-      const face = new THREE.Mesh(geometry, material);
+      const face = new THREE.Mesh(
+  geometry,
+  material
+);
 
-      face.position.set(
-        radius / 2,
-        y - h / 2,
-        0
-      );
+// Calculate the first cut face using the real outline.
+face.scale.x = right.x;
 
-      face.userData.part = part;
+face.position.set(
+  radius * right.x / 2,
+  y - h / 2,
+  0
+);
 
-      const other = face.clone();
+face.userData.part = part;
 
-      other.rotation.y = Math.PI / 2;
+// Calculate the perpendicular cut face independently.
+const other = face.clone();
 
-      other.position.set(
-        0,
-        y - h / 2,
-        radius / 2
-      );
+other.scale.x = front.z;
+
+other.rotation.y = Math.PI / 2;
+
+other.position.set(
+  0,
+  y - h / 2,
+  radius * front.z / 2
+);
 
       fixedFaces.add(face, other);
       movingFaces.add(face.clone(), other.clone());

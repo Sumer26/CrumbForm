@@ -370,12 +370,9 @@ canvas.setAttribute(
     // ========================================
 
     beginSlice(profile) {
-      if (
-        sliceProfile ||
-        state.shape !== 'Round'
-      ) {
-        return false;
-      }
+      if (sliceProfile) {
+  return false;
+}
 
       // Remember the current studio view.
       sliceView = {

@@ -1108,8 +1108,8 @@ renderer.render(scene, camera);
 let savedSliceView = null;
 
 function beginSlice(profile) {
-  if (cutaway || state.shape !== 'Round') return false;
-
+  function beginSlice(profile) {
+  if (cutaway) return false;
   savedSliceView = {
     mode,
     position: camera.position.clone(),
@@ -1130,13 +1130,14 @@ function beginSlice(profile) {
   controls.maxDistance = 13;
 
   cutaway = createCakeCutaway({
-    renderer,
-    scene,
-    cake,
-    decorations,
-    lettering,
-    profile
-  });
+  renderer,
+  scene,
+  cake,
+  decorations,
+  lettering,
+  profile,
+  shape: state.shape
+});
 
   return true;
 }
@@ -1221,4 +1222,5 @@ function makeIcingTexture() {
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
 
   return texture;
+}
 }

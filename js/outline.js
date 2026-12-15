@@ -44,3 +44,116 @@ export function outline(type, radius) {
 
   return shape;
 }
+
+// ==========================================
+// CRUMBFORM — SHAPE-AWARE SLICE GEOMETRY
+// ==========================================
+
+const sections = new Map();
+
+export function sliceOutline(type) {
+  if (sections.has(type)) {
+    return sections.get(type);
+  }
+
+  const shape = outline(type, 1);
+
+  const ring = shape
+    .getSpacedPoints(480)
+    .slice(0, -1)
+    .map(({ x, y }, i) => ({
+      x,
+      z: -y,
+      along: i / 480
+    }));
+
+  const angle = p =>
+    (Math.atan2(p.z, p.x) + 2 * Math.PI)
+    % (2 * Math.PI);
+
+  ring.sort((a, b) => angle(a) - angle(b));
+
+  // Find the exact intersection with a cut line.
+  const axis = key => {
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i];
+      const b = ring[(i + 1) % ring.length];
+
+      if (
+        a[key] * b[key] > 0 ||
+        a[key] === b[key]
+      ) {
+        continue;
+      }
+
+      const t = a[key] / (a[key] - b[key]);
+
+      const other = key === 'x' ? 'z' : 'x';
+
+      const d =
+        a[other] +
+        t * (b[other] - a[other]);
+
+      if (d > 0) {
+        return {
+          [key]: 0,
+          [other]: d,
+
+          along:
+            a.along +
+            t * (
+              b.along -
+              a.along -
+              Math.round(b.along - a.along)
+            )
+        };
+      }
+    }
+  };
+
+  const right = axis('z');
+  const front = axis('x');
+
+  const piece = p =>
+    p.x > 0 && p.z > 0;
+
+  const result = {
+    right,
+    front,
+
+    // The removable portion.
+    moving: [
+      right,
+      ...ring.filter(piece),
+      front
+    ],
+
+    // The remaining cake.
+    fixed: [
+      front,
+
+      ...ring.filter(p =>
+        !piece(p) &&
+        !(
+          (p.x === 0 && p.z > 0) ||
+          (p.z === 0 && p.x > 0)
+        )
+      ),
+
+      right
+    ],
+
+    // Piping follows the selected silhouette.
+    piping: shape
+      .getSpacedPoints(50)
+      .slice(0, -1)
+      .map(p => ({
+        x: p.x,
+        z: -p.y
+      }))
+  };
+
+  sections.set(type, result);
+
+  return result;
+}

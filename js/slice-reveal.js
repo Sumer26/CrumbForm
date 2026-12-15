@@ -353,11 +353,8 @@ export function createSliceReveal(
     const state = getState();
     const flavour = findFlavour(state.flavour);
 
-    if (
-      phase !== 'closed' ||
-      state.shape !== 'Round'
-    ) {
-      return;
+    if (phase !== 'closed') {
+  return;
     }
 
     if (!flavour) {
@@ -567,14 +564,12 @@ export function createSliceReveal(
         state.flavour
       );
 
-      launch.disabled = state.shape !== 'Round';
+      launch.disabled = false;
 
       entry.querySelector('small').textContent =
-        state.shape !== 'Round'
-          ? 'Choose Round to explore its layers.'
-          : !hasFlavour
-            ? 'Choose a flavour in the studio first.'
-            : 'The same cake, from a different perspective.';
+        !hasFlavour
+          ? 'Choose a flavour in the studio first.'
+          : 'The same cake, from a different perspective.';
     }
   };
 }
