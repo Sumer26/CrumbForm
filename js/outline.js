@@ -1,57 +1,102 @@
 import * as THREE from 'three';
 
+// ==========================================
+// CRUMBFORM — CAKE SHAPE GEOMETRY
+// ==========================================
+
 export function outline(type, radius) {
   const shape = new THREE.Shape();
 
+  // HEART
   if (type === 'Heart') {
+
     shape.moveTo(0, -radius);
+
     shape.bezierCurveTo(
       -0.3 * radius, -0.65 * radius,
       -radius, -0.15 * radius,
       -radius, 0.38 * radius
     );
+
     shape.bezierCurveTo(
       -radius, radius,
       -0.25 * radius, 1.13 * radius,
       0, 0.58 * radius
     );
+
     shape.bezierCurveTo(
       0.25 * radius, 1.13 * radius,
       radius, radius,
       radius, 0.38 * radius
     );
+
     shape.bezierCurveTo(
       radius, -0.15 * radius,
       0.3 * radius, -0.65 * radius,
       0, -radius
     );
+
+  // SQUARE
   } else if (type === 'Square') {
+
     const r = radius * 0.82;
     const corner = radius * 0.14;
 
     shape.moveTo(-r + corner, -r);
+
     shape.lineTo(r - corner, -r);
-    shape.quadraticCurveTo(r, -r, r, -r + corner);
+
+    shape.quadraticCurveTo(
+      r, -r,
+      r, -r + corner
+    );
+
     shape.lineTo(r, r - corner);
-    shape.quadraticCurveTo(r, r, r - corner, r);
+
+    shape.quadraticCurveTo(
+      r, r,
+      r - corner, r
+    );
+
     shape.lineTo(-r + corner, r);
-    shape.quadraticCurveTo(-r, r, -r, r - corner);
+
+    shape.quadraticCurveTo(
+      -r, r,
+      -r, r - corner
+    );
+
     shape.lineTo(-r, -r + corner);
-    shape.quadraticCurveTo(-r, -r, -r + corner, -r);
+
+    shape.quadraticCurveTo(
+      -r, -r,
+      -r + corner, -r
+    );
+
+  // ROUND
   } else {
-    shape.absarc(0, 0, radius, 0, Math.PI * 2, false);
+
+    shape.absarc(
+      0,
+      0,
+      radius,
+      0,
+      Math.PI * 2,
+      false
+    );
   }
 
   return shape;
 }
 
 // ==========================================
-// CRUMBFORM — SHAPE-AWARE SLICE GEOMETRY
+// CRUMBFORM — SLICE REVEAL GEOMETRY
 // ==========================================
 
+// Cache calculated shapes for smoother animation.
 const sections = new Map();
 
 export function sliceOutline(type) {
+
   if (sections.has(type)) {
     return sections.get(type);
   }
@@ -67,15 +112,20 @@ export function sliceOutline(type) {
       along: i / 480
     }));
 
+  // Calculate the angle of every outline point.
   const angle = p =>
-    (Math.atan2(p.z, p.x) + 2 * Math.PI)
-    % (2 * Math.PI);
+    (
+      Math.atan2(p.z, p.x) +
+      2 * Math.PI
+    ) % (2 * Math.PI);
 
   ring.sort((a, b) => angle(a) - angle(b));
 
-  // Find the exact intersection with a cut line.
+  // Find the exact intersection with each cut.
   const axis = key => {
+
     for (let i = 0; i < ring.length; i++) {
+
       const a = ring[i];
       const b = ring[(i + 1) % ring.length];
 
@@ -86,15 +136,18 @@ export function sliceOutline(type) {
         continue;
       }
 
-      const t = a[key] / (a[key] - b[key]);
+      const t =
+        a[key] / (a[key] - b[key]);
 
-      const other = key === 'x' ? 'z' : 'x';
+      const other =
+        key === 'x' ? 'z' : 'x';
 
       const d =
         a[other] +
         t * (b[other] - a[other]);
 
       if (d > 0) {
+
         return {
           [key]: 0,
           [other]: d,
@@ -118,17 +171,18 @@ export function sliceOutline(type) {
     p.x > 0 && p.z > 0;
 
   const result = {
+
     right,
     front,
 
-    // The removable portion.
+    // Removable cake slice.
     moving: [
       right,
       ...ring.filter(piece),
       front
     ],
 
-    // The remaining cake.
+    // Remaining cake body.
     fixed: [
       front,
 
@@ -143,7 +197,7 @@ export function sliceOutline(type) {
       right
     ],
 
-    // Piping follows the selected silhouette.
+    // Shape-specific piping positions.
     piping: shape
       .getSpacedPoints(50)
       .slice(0, -1)
