@@ -93,3 +93,7 @@ if (
     location.replace(destination);
   }
 }
+
+// Crumbform — The Studio Pointer
+
+import('./cursor.js').catch(() => {});

@@ -9,6 +9,16 @@ export function initialiseCakeDialog(dialog) {
     remix.className = 'link-line remix';
     remix.textContent = 'Use colours in studio';
     action.after(remix);
+    const study = document.createElement('a');
+
+    study.className = 'link-line remix';
+
+    study.textContent =
+      'Explore three variations ↗';
+
+    study.id = 'study-link';
+
+    remix.after(study);
   } else {
     action.addEventListener('click', event => {
       event.preventDefault();
@@ -51,6 +61,11 @@ export function initialiseCakeDialog(dialog) {
     action.href = 'brief.html?cake=' + encodeURIComponent(file);
     action.dataset.cake = file;
     remix.href = remixURL(cake);
+    if (!form) {
+      dialog.querySelector('#study-link').href =
+        'design.html?inspire=' +
+        encodeURIComponent(file);
+}
     dialog.style.setProperty('--tone', cake[4]);
     dialog.showModal();
   };

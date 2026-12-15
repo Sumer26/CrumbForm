@@ -2,6 +2,7 @@ import { outline } from './outline.js';
 import { colours, dripColours as glazes } from './config.js';
 import { writingColour } from './lettering.js';
 import { drawCanvasCutaway } from './canvas-cutaway.js';
+import {sprinkleBrush} from './sprinkle-brush.js';
 
 const tau = Math.PI * 2;
 const radius = { Cherries: .11, Candles: .05, Pearls: .045, Sprinkles: .075 };
@@ -273,47 +274,106 @@ canvas.setAttribute(
     return { u:300+(e.clientX-rect.left-rect.width/2)*canvas.width/rect.width/scale,
              v:230+(e.clientY-rect.top-rect.height/2)*canvas.height/rect.height/scale };
   }
-  function deposit(e,index) {
+  function deposit(e, index, stroke) {
+  const fail = message =>
+    stroke ? message : reject(message);
     const {u,v}=cursor(e);
     const type=state.placements[index]?.type || state.topping;
-    if (!radius[type]) return reject('Choose a decoration first.');
+    if (!radius[type]) return fail('Choose a decoration first.');
     ctx.save();ctx.resetTransform();
     const tier=[...layers].reverse().find(t=>ctx.isPointInPath(t.face,u,v));
     const isTop=tier && ctx.isPointInPath(tier.path,u,v);
     ctx.restore();
-    if (!tier || isTop===(mode==='side')) return reject(mode==='side'?'Tap a visible side of the cake.':'Tap a flat top surface.');
+    if (!tier || isTop===(mode==='side')) return fail(mode==='side'?'Tap a visible side of the cake.':'Tap a flat top surface.');
     const {r,ring,height}=tier;
     const a=(u-300)/r, b=(v-tier.y)/r/pitch;
     let x=a*Math.cos(angle)+b*Math.sin(angle), z=b*Math.cos(angle)-a*Math.sin(angle);
     let y=1, nx=0, nz=0;
     if (isTop) {
       const margin=(radius[type]+(state.finish === 'Piping' ? .11 : .035))*106/r;
-      if (ring.some(p=>Math.hypot(x-p.x,z-p.z)<margin)) return reject('Keep the rim clear.');
-      if (state.message.trim() && tier===layers.at(-1) && Math.abs(x)<.7+margin/2 && Math.abs(z)<.263+margin/2) return reject('Leave room for the message.');
-      if (tier!==layers.at(-1) && layers[1].ring.some(p=>Math.hypot(x-p.x*.68,z-p.z*.68)<margin+.035)) return reject('Keep the upper tier clear.');
+      if (ring.some(p=>Math.hypot(x-p.x,z-p.z)<margin)) return fail('Keep the rim clear.');
+      if (state.message.trim() && tier===layers.at(-1) && Math.abs(x)<.7+margin/2 && Math.abs(z)<.263+margin/2) return fail('Leave room for the message.');
+      if (tier!==layers.at(-1) && layers[1].ring.some(p=>Math.hypot(x-p.x*.68,z-p.z*.68)<margin+.035)) return fail('Keep the upper tier clear.');
     } else {
-      if (!['Pearls','Sprinkles'].includes(type)) return reject('For side details, choose pearls or sprinkles.');
+      if (!['Pearls','Sprinkles'].includes(type)) return finishAnimationEarly('For side details, choose pearls or sprinkles.');
       const near=edgeAt(ring,u);
       if (!near) return;
       x=near.x;z=near.z;y=1-(v-near.v)/height;
-      if (y<.19 || y>(glazes[state.finish] ? .4 : .74)) return reject('Place details away from borders and drips.');
+      if (y<.19 || y>(glazes[state.finish] ? .4 : .74)) return fail('Place details away from borders and drips.');
       const length=Math.hypot(x,z);
       nx=x/length;nz=z/length;
     }
     if(state.placements.some((p,i)=>i!==index && p.tier===tier.tier &&
-      Math.hypot((x-p.x)*r,(z-p.z)*r,(y-p.y)*height)<106*(radius[p.type]+radius[type]))) return reject('Leave space between decorations.');
+      Math.hypot((x-p.x)*r,(z-p.z)*r,(y-p.y)*height)<106*(radius[p.type]+radius[type]))) return fail('Leave space between decorations.');
     const placement={tier:tier.tier, surface:isTop?'top':'side', y, nx, nz};
-    if (index===undefined) place(x,z,placement);
-    else move(index,x,z,placement);
-  }
+    if (index === undefined) {
+      place(x, z, placement, stroke);
+    } else {
+      move(index, x, z, placement);
+    }
 
-  canvas.addEventListener('pointerdown',e=>{
-    if (!e.isPrimary) return;
-    canvas.setPointerCapture(e.pointerId);
-    const {u,v}=cursor(e);
-    const point=points.find(p=>Math.hypot(p.x-u,p.z-v)<15);
-    start={x:e.clientX,y:e.clientY,angle,index:point?.index};
-  });
+  // Continuous sprinkle painting
+
+const paint = sprinkleBrush(
+  canvas,
+
+  (event, stroke) => {
+    if (
+      (
+        mode === 'decorate' ||
+        mode === 'side'
+      ) &&
+      state.topping === 'Sprinkles'
+    ) {
+      return deposit(
+        event,
+        undefined,
+        stroke
+      );
+    }
+  },
+
+  reject
+);
+
+canvas.addEventListener(
+  'pointerdown',
+  event => {
+    if (!event.isPrimary) return;
+
+    const { u, v } = cursor(event);
+
+    const point = points.find(
+      item =>
+        Math.hypot(
+          item.x - u,
+          item.z - v
+        ) < 15
+    );
+
+    if (
+      !point &&
+      state.topping === 'Sprinkles' &&
+      (
+        mode === 'decorate' ||
+        mode === 'side'
+      )
+    ) {
+      return paint(event);
+    }
+
+    canvas.setPointerCapture(
+      event.pointerId
+    );
+
+    start = {
+      x: event.clientX,
+      y: event.clientY,
+      angle,
+      index: point?.index
+    };
+  }
+);
   canvas.addEventListener('pointermove',e=>{
     if (!start || !e.isPrimary || mode!=='rotate') return;
     angle=start.angle+(e.clientX-start.x)/90;
@@ -462,4 +522,6 @@ canvas.setAttribute(
     }
 
   };
+}
+
 }

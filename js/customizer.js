@@ -385,32 +385,72 @@ function setView(nextMode) {
     side: 'Use pearls or sprinkles on the sides. Rotate first to choose a different side, then return here.'
   };
 
-  hint.textContent = hints[mode];
+  hint.textContent =
+  state.topping === 'Sprinkles' &&
+  ['decorate', 'side'].includes(mode)
+
+    ? 'Drag across the cake to scatter sprinkles. Tap for one cluster. Undo removes one stroke.'
+
+    : hints[mode];
 }
 
-function placeTopping(x, z, placement) {
+function placeTopping(
+  x,
+  z,
+  placement,
+  stroke
+) {
   if (!TOPPINGS.includes(state.topping)) {
-    hint.textContent = 'Choose a topping first.';
+    hint.textContent =
+      'Choose a topping first.';
+
     return;
   }
+
+  // Preserve the existing decoration limit.
 
   if (state.placements.length >= 60) {
-    hint.textContent = 'You have reached 60 decorations. Undo or clear some first.';
+    if (stroke) {
+      stroke.full = true;
+    }
+
+    hint.textContent =
+      'You have reached 60 decorations. Undo or clear some first.';
+
     return;
   }
 
-  snapshot();
+  // Save one undo point per complete stroke.
+
+  if (!stroke?.count) {
+    snapshot();
+  }
+
+  if (stroke) {
+    stroke.count++;
+  }
 
   state.placements.push({
     ...placement,
+
     type: state.topping,
+
     x,
     z
   });
 
   render();
 
-  hint.textContent = `${state.topping} added. Your estimate has updated.`;
+  if (stroke) {
+    hint.textContent =
+      `${stroke.count} sprinkle cluster${
+        stroke.count === 1 ? '' : 's'
+      } · Undo removes this stroke.`;
+
+  } else {
+    hint.textContent =
+      `${state.topping} added. Your estimate has updated.`;
+  }
 }
 
 function moveTopping(index, x, z, placement) {
@@ -561,4 +601,26 @@ $('#cake-message').addEventListener('focus', () => {
 $('#cake-message').addEventListener('input', event => {
   state.message = event.target.value.slice(0, 28);
   render();
+});
+
+// CRUMBFORM — INSPIRATION TO CAKE
+
+import('./inspire.js').then(({ inspire }) => {
+  inspire(
+    () => state,
+
+    design => {
+      snapshot();
+
+      state = validate(design);
+
+      render();
+
+      setView('rotate');
+
+      $('#preview').scrollIntoView({
+        block: 'start'
+      });
+    }
+  );
 });

@@ -1,0 +1,220 @@
+/* =====================================
+   CRUMBFORM — THE STUDIO POINTER
+   ===================================== */
+
+@media
+  (hover: hover) and
+  (pointer: fine) and
+  (prefers-reduced-motion: no-preference) and
+  (forced-colors: none) {
+
+  html body [data-cf-point]:hover {
+    cursor: none !important;
+  }
+
+  .art:is(
+    [data-mode="side"],
+    [data-mode="decorate"]
+  ) canvas {
+    cursor: crosshair !important;
+  }
+
+  /* Shared pointer properties */
+
+  #cf-ring,
+  #cf-dot {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    z-index: 2147483647;
+
+    pointer-events: none;
+    user-select: none;
+
+    border-radius: 50%;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--mood-accent, #9e4158);
+
+    transition:
+      width .26s,
+      height .26s,
+      background .25s,
+      color .55s,
+      border-color .3s,
+      opacity .15s;
+  }
+
+  /* Precision centre dot */
+
+  #cf-dot {
+    width: 6px;
+    height: 6px;
+
+    background: currentColor;
+
+    box-shadow:
+      0 0 0 1px #fff9,
+      0 1px 4px #0005;
+  }
+
+  /* Floating outer ring */
+
+  #cf-ring {
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid color-mix(
+      in srgb,
+      currentColor 68%,
+      transparent
+    );
+
+    box-shadow: 0 0 0 1px #fff2;
+
+    font: 500 11px/1
+      'DM Mono', monospace;
+
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+
+  /* Buttons and navigation */
+
+  #cf-ring[data-mode="link"] {
+    width: 44px;
+    height: 44px;
+
+    background: color-mix(
+      in srgb,
+      currentColor 9%,
+      transparent
+    );
+  }
+
+  /* Colour swatches */
+
+  #cf-ring[data-mode="chip"] {
+    width: 40px;
+    height: 40px;
+
+    border: 3px solid var(--chip);
+
+    box-shadow:
+      0 0 0 1px #8888,
+      inset 0 0 0 1px #8888;
+  }
+
+  /* Gallery and rotation */
+
+  #cf-ring:is(
+    [data-mode="view"],
+    [data-mode="drag"]
+  ) {
+    width: 78px;
+    height: 78px;
+
+    color: white;
+    border-color: #fff9;
+
+    background: #21151a88;
+
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+  }
+
+  #cf-dot:is(
+    [data-mode="view"],
+    [data-mode="drag"],
+    [data-mode="lens"]
+  ) {
+    opacity: 0;
+  }
+
+  /* Mouse held down */
+
+  #cf-ring[data-mode="hold"] {
+    width: 23px;
+    height: 23px;
+    border-color: currentColor;
+  }
+
+  /* =====================================
+     INSPIRATION COLOUR LENS
+     ===================================== */
+
+  #cf-ring canvas {
+    display: none;
+  }
+
+  #cf-ring[data-mode="lens"] {
+    width: 68px;
+    height: 68px;
+
+    border: 2px solid white;
+
+    transition: none;
+
+    background: #23161c;
+
+    box-shadow: 0 4px 20px #0005;
+  }
+
+  #cf-ring[data-mode="lens"] canvas {
+    display: block;
+
+    width: 64px;
+    height: 64px;
+
+    border-radius: 50%;
+  }
+
+  /* Centre sampling indicator */
+
+  #cf-ring[data-mode="lens"]::after {
+    content: '';
+
+    position: absolute;
+
+    width: 6px;
+    height: 6px;
+
+    border: 1px solid white;
+
+    box-shadow: 0 0 0 1px #0009;
+
+    border-radius: 50%;
+  }
+
+  /* HEX colour label */
+
+  #cf-ring[data-mode="lens"] span {
+    position: absolute;
+    top: 72px;
+
+    color: white;
+    background: #23161c;
+
+    border-radius: 20px;
+
+    padding: 7px 10px;
+
+    white-space: nowrap;
+  }
+}
+
+/* Prevent cursor appearing in print */
+
+@media print {
+  #cf-ring,
+  #cf-dot {
+    display: none !important;
+  }
+}

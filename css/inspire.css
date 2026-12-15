@@ -1,0 +1,335 @@
+/* CRUMBFORM — INSPIRATION TO CAKE */
+
+#inspire,
+#muse button,
+#muse select {
+  font:500 14px 'DM Sans',sans-serif;
+  cursor:pointer;
+  color:inherit;
+  background:transparent;
+  border:1px solid var(--mood-control);
+  border-radius:30px;
+  padding:11px 18px;
+  transition:
+    background .35s,
+    transform .35s;
+}
+
+#inspire {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:16px;
+  color:var(--ink);
+}
+
+#inspire i {
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#eca399;
+
+  box-shadow:
+    8px 0 #ecd095,
+    16px 0 #859e98;
+
+  margin-right:16px;
+}
+
+#inspire:hover,
+#muse button:hover {
+  transform:translateY(-2px);
+  background:var(--mood-raised);
+}
+
+/* Main window */
+
+#muse {
+  width:min(1120px,94vw);
+  max-width:none;
+  max-height:92dvh;
+  padding:0;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:12px;
+}
+
+#muse::backdrop {
+  background:#150911bb;
+  backdrop-filter:blur(12px);
+}
+
+#muse[open] {
+  animation:m-open .55s
+    cubic-bezier(.2,.7,.2,1);
+}
+
+@keyframes m-open {
+  from {
+    opacity:0;
+    transform:translateY(20px) scale(.97);
+  }
+
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.m-grid {
+  display:grid;
+  grid-template-columns:36% 1fr;
+}
+
+/* Inspiration photograph */
+
+.m-source {
+  position:relative;
+  background:#21161b;
+}
+
+.m-source img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  cursor:crosshair;
+}
+
+#muse .m-upload {
+  position:absolute;
+  bottom:30px;
+  left:50%;
+  translate:-50%;
+  white-space:nowrap;
+  background:#fff7ed;
+  color:#351a25;
+  border:none;
+}
+
+#muse .m-source small {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:white;
+  text-shadow:0 1px 4px black;
+  font:11px/25px 'DM Sans',sans-serif;
+  letter-spacing:0;
+  background:linear-gradient(
+    transparent,
+    #0009
+  );
+}
+
+/* Editorial content */
+
+#muse section {
+  min-width:0;
+  padding:clamp(20px,3vw,48px);
+}
+
+#muse .m-close {
+  position:absolute;
+  right:12px;
+  top:12px;
+  width:44px;
+  height:44px;
+  padding:0;
+  background:var(--paper);
+  font-size:24px;
+  z-index:3;
+}
+
+#muse small {
+  font:11px 'DM Mono',monospace;
+  letter-spacing:.1em;
+  color:var(--rose);
+}
+
+#muse h2 {
+  font:400 clamp(38px,4.6vw,68px)/1
+    'Instrument Serif',serif;
+  letter-spacing:-.035em;
+  margin:20px 0 26px;
+  color:inherit;
+}
+
+#muse em {
+  color:var(--rose);
+}
+
+#muse select {
+  width:100%;
+  background:var(--paper);
+  font-size:16px;
+  border-radius:5px;
+}
+
+#muse p {
+  font-size:13px;
+  line-height:1.55;
+  color:var(--muted);
+  margin:12px 0;
+}
+
+/* Extracted colour palette */
+
+.m-inks,
+.m-inks label {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+}
+
+.m-inks {
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+
+#muse .m-reset {
+  padding:4px;
+  border:none;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  font-size:12px;
+}
+
+.m-inks input {
+  width:38px;
+  height:38px;
+  border:0;
+  padding:0;
+  border-radius:50%;
+  overflow:hidden;
+  cursor:pointer;
+  background:none;
+}
+
+.m-inks input::-webkit-color-swatch-wrapper {
+  padding:0;
+}
+
+.m-inks input::-webkit-color-swatch {
+  border:1px solid #77665555;
+  border-radius:50%;
+}
+
+/* Cake interpretations */
+
+.m-cards {
+  display:grid;
+  grid-template-columns:repeat(
+    3,
+    minmax(0,1fr)
+  );
+  gap:10px;
+  margin:22px 0;
+}
+
+#muse .m-cards button {
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:0 0 16px;
+
+  font:clamp(23px,2vw,32px)
+    'Instrument Serif',serif;
+
+  background:linear-gradient(
+    color-mix(
+      in srgb,
+      var(--tint) 24%,
+      var(--paper)
+    ),
+    transparent
+  );
+}
+
+#muse .m-cards [aria-pressed="true"] {
+  border-color:var(--ink);
+  box-shadow:0 0 0 1px var(--ink);
+}
+
+.m-cards [aria-pressed="true"]::after {
+  content:'✓';
+  position:absolute;
+  right:6px;
+  top:6px;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:50%;
+  width:22px;
+  font:14px/22px sans-serif;
+}
+
+.m-cards span {
+  display:block;
+  aspect-ratio:1;
+  pointer-events:none;
+}
+
+.m-cards canvas {
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+#muse .m-cards small {
+  display:block;
+  font:12px 'DM Sans',sans-serif;
+  letter-spacing:0;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+/* Studio handoff */
+
+#muse .m-apply {
+  width:100%;
+  background:var(--mood-action);
+  color:var(--mood-on-action);
+  padding:16px;
+}
+
+/* Mobile */
+
+@media(max-width:800px) {
+  .m-grid {
+    grid-template-columns:1fr;
+  }
+
+  .m-source {
+    height:25dvh;
+  }
+
+  .m-cards {
+    gap:6px;
+    margin:14px 0;
+  }
+
+  #muse .m-cards button {
+    font-size:20px;
+  }
+
+  #muse .m-cards small {
+    font-size:10px;
+  }
+
+  .m-inks label {
+    flex-direction:column;
+    gap:3px;
+  }
+
+  #muse section {
+    padding:18px 12px;
+  }
+
+  #muse h2 {
+    margin:10px 0 16px;
+  }
+}

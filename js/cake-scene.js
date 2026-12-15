@@ -4,6 +4,7 @@ import { outline } from './outline.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createCakeCutaway } from './cake-cutaway.js';
+import {sprinkleBrush} from './sprinkle-brush.js';
 
 export function createCakeScene(
   host,
@@ -933,6 +934,40 @@ export function createCakeScene(
 
     return { placement, world };
   }
+  // Continuous sprinkle painting
+
+const paint = sprinkleBrush(
+  renderer.domElement,
+
+  (event, stroke) => {
+    if (
+      mode !== 'decorate' ||
+      transition ||
+      state.topping !== 'Sprinkles'
+    ) return;
+
+    const {
+      placement,
+      error
+    } = hitSurface(
+      event,
+      'Sprinkles'
+    );
+
+    if (!placement) {
+      return error;
+    }
+
+    onPlace(
+      placement.x,
+      placement.z,
+      placement,
+      stroke
+    );
+  },
+
+  onReject
+);
 
   renderer.domElement.addEventListener('pointerdown', event => {
     if (mode !== 'decorate' || transition || !event.isPrimary) return;
@@ -953,7 +988,12 @@ export function createCakeScene(
     while (object && object.parent !== decorations) {
       object = object.parent;
     }
-
+    if (
+      !object &&
+      state.topping === 'Sprinkles'
+    ) {
+      return paint(event);
+    }
     pointerStart = {
       id: event.pointerId,
       x: event.clientX,
