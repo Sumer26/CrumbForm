@@ -39,6 +39,9 @@ export function createCanvasScene(host, place, move, reject) {
   canvas.setAttribute('role', 'img');
   host.replaceChildren(canvas);
   let state, mode, start, layers, pitch, vertical, frame, centre, scale;
+  let filmShot;
+  let savedAngle;
+
   let angle = 0;
 
   let sliceProfile = null;
@@ -173,7 +176,7 @@ export function createCanvasScene(host, place, move, reject) {
       ctx.translate(x,z);
       ctx.shadowColor='#4a1c2140';ctx.shadowBlur=3*scale;ctx.shadowOffsetY=2*scale;
       drawTopping(ctx, p, index, a, angle, pitch);
-      
+
       if (p.type==='Cherries') {
         ball(0,-6,11,a.cherryColour||'#8f1223');
         ctx.beginPath();ctx.moveTo(0,-13);ctx.quadraticCurveTo(0,-24,9,-27);
@@ -207,9 +210,21 @@ export function createCanvasScene(host, place, move, reject) {
     points=[];layers=[];
     const two=state.tiers==='Two';
     pitch = mode === 'write' ? 1 : mode === 'decorate' ? .78 : mode === 'side' ? .23 : .47;
+    if (filmShot) {
+      pitch = filmShot.pitch;
+    }
     vertical=Math.sqrt(1-pitch*pitch);
     centre = Math.min(450 - 222 * pitch - 5, 230 + (two ? 113 : 78) * vertical);
     scale=Math.min(canvas.width/600,canvas.height/460);
+        if (filmShot) {
+      scale *= filmShot.zoom;
+
+      centre =
+        230 +
+        (two ? 170 : 111) *
+        vertical *
+        filmShot.focus;
+    }
     ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.translate(canvas.width/2,canvas.height/2);
     ctx.scale(scale,scale);ctx.translate(-300,-230);
@@ -430,8 +445,21 @@ canvas.addEventListener(
   // ==========================================
 
   return {
+  resize,
 
-    resize,
+  film(shot) {
+    if (shot && !filmShot) {
+      savedAngle = angle;
+    }
+
+    filmShot = shot;
+
+    angle = shot
+      ? shot.angle
+      : savedAngle;
+
+    draw();
+  },
 
     // The software renderer supports rotation.
     sliceZoom: false,

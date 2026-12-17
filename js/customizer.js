@@ -13,6 +13,7 @@ import { createPricePanel } from './cake-pricing.js';
 import { downloadDesignPDF } from './design-pdf.js';
 import { createAppearanceStudio } from './studio-appearance.js';
 import { createSliceReveal } from './slice-reveal.js';
+import { installFilm } from './film.js';
 
 import {
   findFlavour,
@@ -629,61 +630,75 @@ import('./inspire.js').then(({ inspire }) => {
 // CRUMBFORM — STUDIO ZOOM
 // ==========================================
 
+// ==========================================
+// CRUMBFORM — PRECISION ZOOM
+// ==========================================
+
 const stage = $('.art');
 
 const zoomBar = document.createElement('div');
 
 zoomBar.className = 'cake-zoom';
 
-zoomBar.setAttribute('role', 'group');
-zoomBar.setAttribute('aria-label', 'Preview zoom');
-
 zoomBar.innerHTML = `
-  <button
-    type="button"
-    aria-label="Zoom out"
-  >−</button>
+  <label for="cake-zoom">Zoom</label>
+
+  <input
+    id="cake-zoom"
+    type="range"
+    min="100"
+    max="180"
+    step="1"
+    value="100"
+  >
 
   <button
     type="button"
     title="Reset zoom"
-  >100%</button>
-
-  <button
-    type="button"
-    aria-label="Zoom in"
-  >+</button>
+  >
+    100%
+  </button>
 `;
 
 stage.append(zoomBar);
 
-const [minus, resetZoom, plus] = zoomBar.children;
+const slider = zoomBar.querySelector('input');
+const resetZoom = zoomBar.querySelector('button');
 
-function zoomTo(value) {
-  const pct = Math.max(
-    100,
-    Math.min(180, value)
-  );
+function updateZoom() {
+  const pct = slider.valueAsNumber;
 
   stage.style.setProperty(
     '--cake-zoom',
     pct / 100
   );
 
+  slider.setAttribute(
+    'aria-valuetext',
+    pct + '%'
+  );
+
   resetZoom.textContent = pct + '%';
 
-  minus.disabled = pct === 100;
-  plus.disabled = pct === 180;
+  resetZoom.setAttribute(
+    'aria-label',
+    'Reset zoom to 100%, currently ' + pct + '%'
+  );
 }
 
-minus.onclick = () => {
-  zoomTo(parseInt(resetZoom.textContent) - 20);
-};
+slider.addEventListener('input', updateZoom);
 
-plus.onclick = () => {
-  zoomTo(parseInt(resetZoom.textContent) + 20);
-};
+resetZoom.addEventListener('click', () => {
+  slider.value = '100';
+  updateZoom();
+});
 
-resetZoom.onclick = () => zoomTo(100);
+updateZoom();
 
-zoomTo(100);
+// Crumbform cinematic presentation
+
+installFilm(
+  $('.art'),
+  scene,
+  () => state
+);

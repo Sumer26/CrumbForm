@@ -1106,7 +1106,18 @@ renderer.render(scene, camera);
   controls.update();
   resize();
 
-  renderer.setAnimationLoop(() => {
+  let filmCamera;
+
+renderer.setAnimationLoop(() => {
+
+  if (filmCamera) {
+    filmCamera.aspect = camera.aspect;
+    filmCamera.updateProjectionMatrix();
+
+    renderer.render(scene, filmCamera);
+
+    return;
+  }
     if (transition) {
       const elapsed = performance.now() - transition.start;
       const t = reducedMotion.matches ? 1 : Math.min(elapsed / 850, 1);
@@ -1226,6 +1237,41 @@ function endSlice({ keepView = false } = {}) {
 }
 
 return {
+  film(shot) {
+  if (!shot) {
+    filmCamera = null;
+    return;
+  }
+
+  // Independent camera preserves editing position.
+
+  filmCamera ??= camera.clone();
+
+  const c = filmCamera;
+
+  c.aspect = camera.aspect;
+  c.updateProjectionMatrix();
+
+  const distance =
+    8.6 / (
+      shot.zoom *
+      Math.min(1, c.aspect / 1.2)
+    );
+
+  const y = topY * shot.focus;
+
+  const r =
+    distance *
+    Math.sqrt(1 - shot.pitch ** 2);
+
+  c.position.set(
+    r * Math.sin(shot.angle),
+    y + distance * shot.pitch,
+    r * Math.cos(shot.angle)
+  );
+
+  c.lookAt(0, y, 0);
+},
   update,
   view,
   capture,
