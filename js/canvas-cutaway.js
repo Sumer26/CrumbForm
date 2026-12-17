@@ -1,4 +1,5 @@
 import { sliceOutline } from './outline.js';
+import { drawTopping } from './toppings.js';
 
 import {
   colours,
@@ -544,7 +545,7 @@ export function drawCanvasCutaway(
       // CUSTOMER DECORATIONS
       // ====================================
 
-      state.placements.forEach(p => {
+      state.placements.forEach((p, index) => {
 
         if (
           p.tier !== tier ||
@@ -583,7 +584,7 @@ export function drawCanvasCutaway(
               screen.u,
               screen.v
             );
-
+        drawTopping(ctx, p, index, a, angle, pitch);
             if (p.type === 'Cherries') {
 
               ball(
@@ -628,38 +629,14 @@ export function drawCanvasCutaway(
                 7
               );
 
-            } else if (p.type === 'Sprinkles') {
-
-              for (const c of [
-                '#ce473c',
-                '#f7ef9c',
-                '#47999b',
-                '#d590d8',
-                '#783b55'
-              ]) {
-
-                ctx.rotate(1.257);
-
-                ctx.fillStyle =
-                  a.sprinkleColour || c;
-
-                ctx.fillRect(
-                  -3,
-                  -7,
-                  6,
-                  2.5
-                );
-              }
-
-            } else {
-
-              ball(
-                0,
-                0,
-                4.6,
-                a.pearlColour || '#fff2db'
-              );
-            }
+            } else if (p.type === 'Pearls') {
+  ball(
+    0,
+    0,
+    4.6,
+    a.pearlColour || '#fff2db'
+  );
+}
 
             ctx.restore();
           }

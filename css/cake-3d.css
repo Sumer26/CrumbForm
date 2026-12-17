@@ -309,3 +309,73 @@
     transform: none;
   }
 }
+
+/* ==========================================
+   CRUMBFORM — STUDIO ZOOM
+   ========================================== */
+
+#preview .art canvas {
+  scale: var(--cake-zoom, 1);
+
+  transition:
+    scale 260ms cubic-bezier(.2,.75,.25,1);
+}
+
+.cake-zoom {
+  display: none;
+}
+
+#preview .cake-zoom {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+
+  display: flex;
+  align-items: center;
+
+  background: var(--paper, #faf8f3);
+
+  border: 1px solid var(--line, #dfd2c9);
+  border-radius: 30px;
+
+  box-shadow: 0 4px 18px #170b101a;
+
+  z-index: 2;
+}
+
+#preview .cake-zoom button {
+  border: 0;
+  border-radius: 24px;
+
+  background: transparent;
+  color: var(--ink, #302622);
+
+  min-width: 44px;
+  min-height: 44px;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    opacity .25s ease;
+}
+
+#preview .cake-zoom button:nth-child(2) {
+  font: 12px 'DM Mono', monospace;
+}
+
+#preview .cake-zoom button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+#preview .cake-zoom button:enabled:hover {
+  background: #bc807733;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #preview .art canvas {
+    transition: none;
+  }
+}

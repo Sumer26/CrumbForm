@@ -624,3 +624,66 @@ import('./inspire.js').then(({ inspire }) => {
     }
   );
 });
+
+// ==========================================
+// CRUMBFORM — STUDIO ZOOM
+// ==========================================
+
+const stage = $('.art');
+
+const zoomBar = document.createElement('div');
+
+zoomBar.className = 'cake-zoom';
+
+zoomBar.setAttribute('role', 'group');
+zoomBar.setAttribute('aria-label', 'Preview zoom');
+
+zoomBar.innerHTML = `
+  <button
+    type="button"
+    aria-label="Zoom out"
+  >−</button>
+
+  <button
+    type="button"
+    title="Reset zoom"
+  >100%</button>
+
+  <button
+    type="button"
+    aria-label="Zoom in"
+  >+</button>
+`;
+
+stage.append(zoomBar);
+
+const [minus, resetZoom, plus] = zoomBar.children;
+
+function zoomTo(value) {
+  const pct = Math.max(
+    100,
+    Math.min(180, value)
+  );
+
+  stage.style.setProperty(
+    '--cake-zoom',
+    pct / 100
+  );
+
+  resetZoom.textContent = pct + '%';
+
+  minus.disabled = pct === 100;
+  plus.disabled = pct === 180;
+}
+
+minus.onclick = () => {
+  zoomTo(parseInt(resetZoom.textContent) - 20);
+};
+
+plus.onclick = () => {
+  zoomTo(parseInt(resetZoom.textContent) + 20);
+};
+
+resetZoom.onclick = () => zoomTo(100);
+
+zoomTo(100);

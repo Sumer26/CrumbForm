@@ -99,10 +99,13 @@ export function sprinkleBrush(canvas, stamp, reject) {
       gap: Math.max(
         9,
         Math.min(
-          canvas.clientWidth,
-          canvas.clientHeight
-        ) * 0.03
-      )
+            canvas.clientWidth,
+            canvas.clientHeight
+        ) * .04
+        ) * (
+        canvas.getBoundingClientRect().width /
+        canvas.clientWidth || 1
+        )
     };
 
     dab(event);

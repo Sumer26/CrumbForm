@@ -3,10 +3,13 @@ import { colours, dripColours as glazes } from './config.js';
 import { writingColour } from './lettering.js';
 import { drawCanvasCutaway } from './canvas-cutaway.js';
 import {sprinkleBrush} from './sprinkle-brush.js';
+import {
+  drawTopping,
+  radius,
+  spacing
+} from './toppings.js';
 
 const tau = Math.PI * 2;
-const radius = { Cherries: .11, Candles: .05, Pearls: .045, Sprinkles: .075 };
-
 function shapePath(points) {
   const path = new Path2D();
   for (const p of points) path.lineTo(p.u, p.v);
@@ -169,6 +172,8 @@ export function createCanvasScene(host, place, move, reject) {
       ctx.save();
       ctx.translate(x,z);
       ctx.shadowColor='#4a1c2140';ctx.shadowBlur=3*scale;ctx.shadowOffsetY=2*scale;
+      drawTopping(ctx, p, index, a, angle, pitch);
+      
       if (p.type==='Cherries') {
         ball(0,-6,11,a.cherryColour||'#8f1223');
         ctx.beginPath();ctx.moveTo(0,-13);ctx.quadraticCurveTo(0,-24,9,-27);
@@ -177,11 +182,14 @@ export function createCanvasScene(host, place, move, reject) {
         ctx.fillStyle=a.candleColour||'#fff0cf';
         ctx.fillRect(-4,-5-vertical*35,8,6+vertical*35);
         ctx.fillStyle='#43262f';ctx.fillRect(-1,-10-vertical*35,2,7);
-      } else if (p.type==='Sprinkles') {
-        for (const c of ['#ce473c','#f7ef9c','#47999b','#d590d8','#783b55']) {
-          ctx.rotate(1.257);ctx.fillStyle=a.sprinkleColour||c;ctx.fillRect(-3,-7,6,2.5);
-        }
-      } else ball(0,0,4.6,a.pearlColour||'#fff2db');
+      } else if (p.type === 'Pearls') {
+        ball(
+          0,
+          0,
+          4.6,
+          a.pearlColour || '#fff2db'
+        );
+      }
       ctx.restore();
     });
     if (tier===+(state.tiers==='Two') && state.message) {
@@ -307,7 +315,7 @@ canvas.setAttribute(
       nx=x/length;nz=z/length;
     }
     if(state.placements.some((p,i)=>i!==index && p.tier===tier.tier &&
-      Math.hypot((x-p.x)*r,(z-p.z)*r,(y-p.y)*height)<106*(radius[p.type]+radius[type]))) return fail('Leave space between decorations.');
+      Math.hypot((x-p.x)*r,(z-p.z)*r,(y-p.y)*height)<106 * spacing(p.type, type))) return fail('Leave space between decorations.');
     const placement={tier:tier.tier, surface:isTop?'top':'side', y, nx, nz};
     if (index === undefined) {
       place(x, z, placement, stroke);

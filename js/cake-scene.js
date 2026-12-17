@@ -5,6 +5,12 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createCakeCutaway } from './cake-cutaway.js';
 import {sprinkleBrush} from './sprinkle-brush.js';
+import {
+  sizes,
+  radius as bounds,
+  spacing,
+  scatter
+} from './toppings.js';
 
 export function createCakeScene(
   host,
@@ -533,6 +539,8 @@ export function createCakeScene(
           placement.normal
         );
       }
+      group.scale.setScalar(sizes[item.type] || 1);
+
       decorations.add(group);
 
       if (item.type === 'Cherries') {
@@ -573,34 +581,42 @@ export function createCakeScene(
 
         wick.position.y = 0.44;
         } else if (item.type === 'Pearls') {
-        const pearl = mesh(
+
+          const pearl = mesh(
             new THREE.SphereGeometry(0.035, 18, 14),
             pearlMaterial,
             group
-        );
+          );
 
-        pearl.position.y = 0.025;
-
-      } else if (item.type === 'Sprinkles') {
+          pearl.position.y = 0.025;
+        } else if (item.type === 'Sprinkles') {
         // A repeatable little scatter; it does not jump when redrawn.
-        for (let i = 0; i < 9; i++) {
-          const angle = i * 2.399;
-          const radius = 0.015 * Math.sqrt(i);
+        for (const d of scatter(index)) {
 
-          const sprinkle = mesh(
-            new THREE.CapsuleGeometry(0.009, 0.034, 2, 6),
-            sprinkleMaterials[i % sprinkleMaterials.length],
-            group
-          );
+    const piece = mesh(
+      new THREE.CapsuleGeometry(
+        .014,
+        d.length,
+        3,
+        8
+      ),
+      sprinkleMaterials[d.colour],
+      group
+    );
 
-          sprinkle.position.set(
-            Math.cos(angle) * radius,
-            0.014,
-            Math.sin(angle) * radius
-          );
+    piece.position.set(
+      d.x,
+      .014,
+      d.z
+    );
 
-          sprinkle.rotation.set(Math.PI / 2, 0, angle);
-        }
+    piece.rotation.set(
+      0,
+      -d.angle,
+      Math.PI / 2,
+      'YXZ'
+    );
+  }
       }
     });
   }
@@ -777,15 +793,6 @@ export function createCakeScene(
     return { point, normal };
   }
 
-  function decorationRadius(type) {
-    return {
-      Cherries: 0.11,
-      Candles: 0.05,
-      Pearls: 0.045,
-      Sprinkles: 0.075
-    }[type] || 0.08;
-  }
-
   function distanceToEdge(point, shape) {
     const points = shape.getPoints(80);
     let closest = Infinity;
@@ -853,7 +860,7 @@ export function createCakeScene(
       return { error: 'Keep the edge of the drip coating clear.' };
     }
 
-    const radius = decorationRadius(type);
+    const radius = bounds[type];
     const localHeight = hit.point.y - info.base;
 
     if (isTop) {
@@ -874,7 +881,7 @@ export function createCakeScene(
           distanceToEdge(
             hit.point,
             outline(state.shape, 1.02)
-          ) < radius + 0.1
+          ) < radius + 0.07
         ) {
           return { error: 'Leave a little space around the upper tier.' };
         }
@@ -925,7 +932,7 @@ export function createCakeScene(
       if (index === ignoreIndex) return false;
 
       return placementWorld(item).point.distanceTo(world.point) <
-        radius + decorationRadius(item.type);
+        spacing(type, item.type);
     });
 
     if (overlaps) {
