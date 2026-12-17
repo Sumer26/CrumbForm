@@ -1269,7 +1269,9 @@ return {
     y + distance * shot.pitch,
     r * Math.cos(shot.angle)
   );
-
+  if (host.closest?.('.recording')) {
+  renderer.render(scene, c);
+}
   c.lookAt(0, y, 0);
 },
   update,

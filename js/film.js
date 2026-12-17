@@ -1,3 +1,4 @@
+import { addExport } from './film-export.js';
 import { findFlavour } from './data/flavours.js';
 import { colours } from './config.js';
 
@@ -241,7 +242,20 @@ export function installFilm(stage, scene, read) {
       run();
     }
   };
+  // Connect cinematic playback to film export.
 
+addExport(d, () => {
+
+  pause();
+
+  return {
+    seek,
+    elapsed,
+    titles,
+    resize: () => scene.resize()
+  };
+
+});
   d.onclose = () => {
     pause();
 
