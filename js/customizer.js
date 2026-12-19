@@ -14,6 +14,8 @@ import { downloadDesignPDF } from './design-pdf.js';
 import { createAppearanceStudio } from './studio-appearance.js';
 import { createSliceReveal } from './slice-reveal.js';
 import { installFilm } from './film.js';
+import { cleanPlan } from './cake-pricing.js';
+import { installPlanner } from './planner.js';
 
 import {
   findFlavour,
@@ -118,6 +120,22 @@ function addChoiceButtons(key) {
 addChoiceButtons('colour');
 addChoiceButtons('finish');
 addChoiceButtons('topping');
+
+// Serving and budget planner
+
+const updatePlan = installPlanner(
+  $('.layout'),
+
+  () => state,
+
+  plan => {
+    snapshot();
+
+    state.plan = plan;
+
+    render();
+  }
+);
 
 const updatePrice = createPricePanel($('.controls'));
 $('.controls').insertBefore($('.cake-price'), $('#enquire'));
@@ -261,6 +279,7 @@ function validate(value) {
       }
     });
   }
+  safe.plan = cleanPlan(value.plan);
   safe.flavour = findFlavour(value.flavour)?.id || '';
   return safe;
 }
@@ -325,6 +344,8 @@ function render() {
   sliceReveal.update(state);
 
   updatePrice(state);
+
+  updatePlan();
   scene?.update(state, colours[state.colour]);
 
   root.querySelectorAll('[data-key]').forEach(button => {

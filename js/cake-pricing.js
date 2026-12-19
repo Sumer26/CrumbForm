@@ -15,6 +15,82 @@ export const PRICING = {
   toppings: { Cherries: 2, Candles: 1, Sprinkles: 1, Pearls: 1 },
   message: 5
 };
+  // ========================================
+// CRUMBFORM — SERVING INTELLIGENCE
+// Illustrative portfolio calculations
+// ========================================
+
+export const portions = {
+  Dessert: 8,
+  Party: 12,
+  Tasting: 16
+};
+
+export function cleanPlan(p) {
+  if (
+    Number.isInteger(p?.guests) &&
+    p.guests >= 1 &&
+    p.guests <= 300 &&
+    Object.keys(portions).includes(p.cut)
+  ) {
+    return {
+      guests: p.guests,
+      cut: p.cut,
+      spare: p.spare === true
+    };
+  }
+
+  return null;
+}
+
+export function servings(state) {
+  const p = cleanPlan(state.plan);
+
+  if (!p) return null;
+
+  const units = {
+    Round: 12,
+    Heart: 10,
+    Square: 15
+  }[state.shape] + (
+    state.tiers === 'Two' ? 16 : 0
+  );
+
+  const batch = portions[p.cut];
+
+  const base = Math.floor(
+    units * batch / 12
+  );
+
+  const target = p.guests + (
+    p.spare
+      ? Math.ceil(p.guests / 10)
+      : 0
+  );
+
+  const count = Math.max(
+    0,
+    Math.ceil((target - base) / batch)
+  );
+
+  const seats = base + count * batch;
+
+  const label =
+    p.guests + ' guests · ' +
+    seats + ' ' +
+    p.cut.toLowerCase() +
+    ' portions' +
+    (p.spare ? ' (10% reserve requested)' : '');
+
+  return {
+    base,
+    count,
+    seats,
+    batch,
+    label,
+    amount: count * 30
+  };
+}
 
 export function calculatePrice(state) {
   const lines = [
@@ -53,6 +129,26 @@ export function calculatePrice(state) {
       amount: PRICING.message
     });
   }
+  const plan = servings(state);
+
+if (plan) {
+  lines.push({
+    label: plan.label,
+    amount: 0
+  });
+
+  if (plan.count) {
+    lines.push({
+      label:
+        plan.count +
+        ' × kitchen cake (' +
+        plan.batch +
+        ' portions each)',
+
+      amount: plan.amount
+    });
+  }
+}
 
   return {
     lines,

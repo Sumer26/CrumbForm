@@ -883,3 +883,251 @@
     background: #f0e5d7;
   }
 }
+
+/* ==========================================
+   CRUMBFORM
+   SERVING & BUDGET PLANNER
+========================================== */
+
+#plan-bar,
+#planner {
+  background:var(--mood-section,var(--paper));
+  color:var(--ink);
+  border:1px solid var(--line);
+
+  font:14px/1.5
+    'DM Sans',sans-serif;
+}
+
+#plan-bar,
+#planner #inputs,
+#cuts button {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px;
+}
+
+/* Launcher */
+
+#plan-bar {
+  width:100%;
+  padding:18px 22px;
+  margin-bottom:20px;
+}
+
+#plan-bar:hover,
+#planner button:hover {
+  border-color:var(--rose);
+}
+
+/* Main window */
+
+#planner {
+  padding:0;
+  width:min(880px,94vw);
+  max-height:90dvh;
+  border-radius:16px;
+}
+
+#planner::backdrop {
+  background:#110912b8;
+  backdrop-filter:blur(7px);
+}
+
+#planner form {
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+}
+
+#planner section {
+  padding:clamp(22px,4vw,44px);
+}
+
+#planner section + section {
+  background:var(--paper);
+  text-align:center;
+}
+
+/* Editorial typography */
+
+#planner small {
+  font:11px 'DM Mono',monospace;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+}
+
+#planner h2,
+#planner strong {
+  font:400 clamp(40px,5vw,58px)/1
+    'Instrument Serif',serif;
+
+  margin:14px 0 26px;
+}
+
+#planner em {
+  color:var(--mood-accent,var(--rose));
+}
+
+#planner p {
+  color:var(--muted);
+  font-size:13px;
+  margin:18px 0 8px;
+}
+
+/* Form controls */
+
+#inputs label {
+  flex:1;
+  min-width:100px;
+}
+
+#planner button,
+#inputs input {
+  background:transparent;
+  color:inherit;
+
+  padding:11px 14px;
+  width:100%;
+
+  border:1px solid
+    var(--mood-control,var(--line));
+
+  border-radius:8px;
+
+  margin-top:6px;
+}
+
+#inputs input {
+  background:var(--paper);
+  margin-bottom:14px;
+  font-size:17px;
+}
+
+#planner input {
+  accent-color:var(--rose);
+}
+
+/* Close button */
+
+#planner #dismiss {
+  position:absolute;
+  top:4px;
+  right:10px;
+
+  width:44px;
+  padding:0;
+
+  font-size:24px;
+  border:none;
+}
+
+#planner #remove {
+  border:none;
+  text-decoration:underline;
+}
+
+/* Selection states */
+
+#planner [aria-pressed=true],
+#planner #apply {
+  background:
+    var(--mood-action,var(--ink));
+
+  color:
+    var(--mood-on-action,var(--paper));
+}
+
+#planner #apply {
+  margin-top:20px;
+  border-radius:40px;
+}
+
+#planner #apply:disabled {
+  opacity:.5;
+}
+
+/* Animated serving visualisation */
+
+#ring {
+  width:184px;
+  aspect-ratio:1;
+
+  margin:26px auto;
+
+  border-radius:50%;
+
+  display:grid;
+  place-content:center;
+
+  background:
+
+    radial-gradient(
+      closest-side,
+      var(--paper) 82%,
+      transparent 84%
+    ),
+
+    conic-gradient(
+      var(--mood-accent,var(--rose))
+      var(--share),
+
+      var(--line) 0
+    );
+}
+
+#planner strong {
+  margin:0;
+}
+
+#planner [role=status] p {
+  margin:6px 0 20px;
+}
+
+/* Responsive layout */
+
+@media(max-width:700px) {
+
+  #planner form {
+    grid-template-columns:1fr;
+  }
+
+  #planner #dismiss {
+    position:sticky;
+    grid-row:1;
+
+    margin-left:auto;
+
+    background:var(--paper);
+  }
+
+  #planner section:first-of-type {
+    padding-top:0;
+  }
+}
+
+/* Smooth motion */
+
+@property --share {
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+
+@media(prefers-reduced-motion:no-preference) {
+
+  #ring {
+    transition:--share .55s ease;
+  }
+
+  #planner[open] {
+    animation:plan-in .32s ease-out;
+  }
+
+  @keyframes plan-in {
+    from {
+      opacity:0;
+      transform:translateY(10px);
+    }
+  }
+}

@@ -1,6 +1,10 @@
 import { cakes } from './data/catalog.js';
 import { getSavedCakes } from './saved-cakes.js';
 import { choices, initial, designKey, toppingName } from './config.js';
+import {
+  cleanPlan,
+  servings
+} from './cake-pricing.js';
 
 import { findFlavour } from './data/flavours.js';
 
@@ -182,9 +186,41 @@ export function initialiseCakePicker(form) {
   if (query.get('source') === 'favourites' && favourites.length) {
     source.value = 'favourites';
     favouriteList.querySelectorAll('input').forEach(input => { input.checked = true; });
-  } else if (query.get('source') === 'design' && design) {
-    source.value = 'design';
-  } else {
+  } else if (
+  query.get('source') === 'design' &&
+  design
+) {
+
+  source.value = 'design';
+
+  if (design.plan) {
+
+    const guests = form.elements.namedItem(
+      'studio-guests'
+    );
+
+    const n = String(design.plan.guests);
+
+    const original = design.plan;
+
+    guests.add(
+      new Option(n, n, true, true)
+    );
+
+    guests.onchange = () => {
+
+      design.plan =
+        guests.value === n
+          ? original
+          : null;
+
+      designPanel.querySelector(
+        '.enquiry-cake-help'
+      ).textContent = describeDesign(design);
+    };
+  }
+}
+ else {
     pickCake(query.get('cake'));
   }
 
@@ -269,6 +305,7 @@ function readDesign() {
 
     return {
       ...initial,
+      plan: cleanPlan(saved.plan),
       flavour: findFlavour(saved.flavour)?.id || '',
       icingColour: /^#[0-9a-f]{6}$/i.test(saved.appearance?.icingColour) ? saved.appearance.icingColour : '',
       placements: Array.isArray(saved.placements)
@@ -290,6 +327,14 @@ function describeDesign(design) {
   const counts = new Map();
   for (const { type } of design.placements) counts.set(type, (counts.get(type) || 0) + 1);
   return [
+    ...(design.plan
+  ? [
+      servings(design).label +
+      ' incl. ' +
+      servings(design).count +
+      ' kitchen cake(s)'
+    ]
+  : []),
     (design.tiers === 'Two' ? 'Two-tier ' : 'Single-tier ') + design.shape.toLowerCase(),
     (design.icingColour || design.colour) + ' icing',
     design.finish.toLowerCase(),
